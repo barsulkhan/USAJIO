@@ -226,6 +226,6 @@ For every future task, append:
 - Validation performed so far: repository source and test assertions reviewed; independent amortization formula checked for default and 0% cases. Automated Playwright/axe and Lighthouse jobs have not yet run. Do not mark QA passed until CI evidence is available.
 - Files: `heloc-calculator.html`, `index.html`, `sitemap.xml`, `tests/browser-qa.cjs`, `HELOC_RESEARCH.md`.
 - Commits: page `ec9f5706e82fcc5beb0a369f4f2f007b8577cd0e`; homepage `5a8edd0ce7111ab0a077b4f8ec530f848884eb31`; browser tests `15be4879fc594afae9f9aa418b603f7859ca56ac`; sitemap `9f56486bfd36beceb4d1f091af582a2c5f067c62`; research status update recorded in GitHub response.
-- PR: not yet opened; bundle remains on the feature branch.
-- Pending: run CI/browser QA and fix any failures; run Lighthouse mobile/desktop; inspect 320px layout and keyboard/axe findings; final diff review; create draft PR; wait for owner review/merge approval before deployment.
+- PR: [Draft PR #88](https://github.com/barsulkhan/USAJIO/pull/88); remains open and unmerged.
+- Pending: run CI/browser QA and fix any failures; run Lighthouse mobile/desktop; inspect 320px layout and keyboard/axe findings; final diff review; keep PR #88 draft until checks are clean and owner review/merge approval is received. No deployment.
 - Owner-dependent outside this feature: custom-domain purchase/connection and Search Console sitemap/indexing actions; dedicated USAJIO GA4 and AdSense setup (never reuse infojano.com GA4); manual Search Console indexing requests.
