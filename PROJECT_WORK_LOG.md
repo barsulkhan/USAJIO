@@ -257,3 +257,11 @@ For every future task, append:
 - [ ] Lighthouse mobile/desktop run #171 still in progress at this update; no Lighthouse result recorded yet.
 - [ ] Final PR diff review remains pending.
 - No merge or deployment.
+
+
+#### Latest-head CI rerun — 2026-11-28
+- After the work-log-only update advanced PR #88 head to `1ecc12a1a5d9753ae8e53ae0f3a9482137b5c764`, GitHub Actions automatically started fresh PR checks against that exact latest head.
+- [ ] Browser QA run #195: https://github.com/barsulkhan/USAJIO/actions/runs/46175284227 (in progress at update).
+- [ ] Lighthouse run #173 mobile + desktop: https://github.com/barsulkhan/USAJIO/actions/runs/46175284301 (both jobs in progress at update).
+- Earlier Browser QA #193 passed on code-equivalent merge ref `ade5412`; latest-head rerun is kept pending so the PR's newest commit has its own evidence.
+- No merge or deployment.
