@@ -74,6 +74,18 @@ const server = http.createServer((req,res) => {
     if(weekly.gross!==1000||weekly.federal!==78.08||weekly.social!==62||weekly.medicare!==14.5||weekly.net!==845.42) throw new Error('Paycheck weekly federal/FICA known answer mismatch: '+JSON.stringify(weekly));
     const crossing=await paycheckCalc({mode:'salary',frequency:'biweekly',status:'single',step2:false,salary:208000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:180000,ytdMedicare:198000,postTax:0});
     if(crossing.social!==279||crossing.medicare!==116||crossing.addMedicare!==54||crossing.net!==6064.31) throw new Error('Paycheck wage-base/Additional Medicare crossing mismatch: '+JSON.stringify(crossing));
+    const mfj=await paycheckCalc({mode:'salary',frequency:'weekly',status:'mfj',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(mfj.federal!==38.08) throw new Error('Paycheck married-filing-jointly withholding schedule mismatch: '+JSON.stringify(mfj));
+    const hoh=await paycheckCalc({mode:'salary',frequency:'weekly',status:'hoh',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(hoh.federal!==57.46) throw new Error('Paycheck head-of-household withholding schedule mismatch: '+JSON.stringify(hoh));
+    const step3=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:2600,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(step3.federal!==28.08) throw new Error('Paycheck W-4 Step 3 annual credit mismatch: '+JSON.stringify(step3));
+    const step4=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:2600,step4b:0,step4c:10,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(step4.federal!==94.08) throw new Error('Paycheck W-4 Step 4(a)/(c) adjustment mismatch: '+JSON.stringify(step4));
+    const deduction=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:2600,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(deduction.federal!==72.08) throw new Error('Paycheck W-4 Step 4(b) deduction mismatch: '+JSON.stringify(deduction));
+    const bracket=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:28500,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(bracket.adjustedAnnual!==19900||bracket.federal!==23.85) throw new Error('Paycheck federal bracket boundary mismatch: '+JSON.stringify(bracket));
     const step2=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:true,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
     if(step2.federal!==135.10) throw new Error('Paycheck W-4 Step 2 checkbox schedule mismatch: '+JSON.stringify(step2));
     const retirement=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:100,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
