@@ -459,3 +459,14 @@ For every future task, append:
 - [x] Updated the roadmap Issue #85 with a link to the current status file.
 - Commit creating the status file: `300204d50cb32537d60f6cb6169f777098b7a5a1`.
 - Follow-up: start next session by reading CURRENT_PROJECT_STATUS.md, then PROJECT_WORK_LOG.md and Issue #85; first verify Paycheck Calculator GitHub Pages deployment/live URL.
+
+
+### 2026-11-29 — Paycheck and HELOC Pages deployment verification attempt
+- Status: Blocked — deployment/live response could not be verified with the connected GitHub and web access available in this session.
+- [x] Reconfirmed the Paycheck Calculator merge commit and reviewed its commit diff; the merge includes `paycheck-calculator.html`, homepage listing, sitemap route, and browser QA coverage.
+- [x] Rechecked the recorded Browser QA #206 and Lighthouse #184 evidence in the handoff; both are documented as passed for the PR head.
+- [ ] GitHub Pages deployment run for merge `a6f4d29c06068ffc8de0746ec927320044502453` remains unconfirmed. The connected GitHub actions exposed PR-triggered workflow runs only; the Pages deployment/build endpoints were not accessible through the available GitHub connector.
+- [ ] Direct web fetches of `https://barsulkhan.github.io/USAJIO/paycheck-calculator.html` and `https://barsulkhan.github.io/USAJIO/heloc-calculator.html` returned inaccessible errors. This is not evidence that either deployment failed; live status remains unknown.
+- [x] Added a transparent verification note to Roadmap Issue #85 (comment ID 7244187313).
+- No source code, branch, Pages settings, or production deployment was changed. No speculative redeploy was triggered.
+- Next step: repository owner or an authorized browser session should open GitHub `Actions` → `pages build and deployment`, verify the successful run/deployed commit, then open both live URLs. If the latest deployment is failed, inspect its run logs before retrying.
