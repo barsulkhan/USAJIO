@@ -24,22 +24,22 @@ The following list is the complete 50-state + DC scope. Unless named in the veri
 | Jurisdiction | 2026 official employer withholding source | State algorithm | Local / employee payroll programs |
 |---|---|---|---|
 | Alabama | [AL DOR — Withholding Tax Tables and Instructions, revised Jan. 2026](https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf) | Source captured; algorithm/local tax review pending | Local occupational taxes excluded pending review |
-| Alaska | Pending discovery | Not validated | Not validated |
+| Alaska | [Alaska state treasury report](https://treasury.dor.alaska.gov/docs/treasurydivisionlibraries/ambba/meeting-minutes/2025_05_15_ambba_packet.pdf) — official state source lead states no personal income tax; employer/payroll confirmation still pending | No state wage income-tax estimate may be $0 only after final authority confirmation | Employee UI program source/rate pending |
 | Arizona | [AZ Form A-4 (2026), official ADOR PDF](https://azdor.gov/sites/default/files/document/FORMS_WITHHOLDING_2026_A-4_f.pdf) — official URL located; reader returned 403 | Source located; extraction/tests pending | Not validated |
-| Arkansas | Pending discovery (a third-party lead pointed to a legacy PDF, not accepted as 2026 source) | Not validated | Not validated |
+| Arkansas | [AR DFA 2026 Regular Income Tax Tables](https://www.dfa.arkansas.gov/wp-content/uploads/withholdTaxTablesRegularIncome_2026.pdf); [2026 employer instructions](https://www.dfa.arkansas.gov/wp-content/uploads/withholdInstructions_2026.pdf) | Official 2026 tables and instructions located; formula/table algorithm extraction pending | Not validated |
 | California | EDD 2026 schedules captured above | Pending extraction/tests | Pending review |
 | Colorado | [CO DR 1098 — 2026 withholding worksheet](https://tax.colorado.gov/sites/default/files/documents/DR_1098_Colorado_Withholding_Worksheet_for_Employees.pdf) | Source captured; algorithm/tests pending | Not validated |
 | Connecticut | [CT DRS TPG-211 — 2026 withholding calculation rules](https://portal.ct.gov/-/media/drs/forms/2025/wth/tpg-211_1225.pdf) | Source captured; algorithm/tests pending | Not validated |
-| Delaware | Pending discovery | Not validated | Not validated |
+| Delaware | [DE Division of Revenue Employer's Guide — withholding tables](https://revenue.delaware.gov/employers-guide-withholding-tables/) and [employer rules guide](https://revenue.delaware.gov/employers-guide-withholding-regulations-employers-duties/) | Official guide found but published tax table content references 2025; 2026 rates/version must be verified before use | DE Paid Leave payroll deduction needs separate source/tests |
 | District of Columbia | [DC OTR 2026 D-40ES booklet](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2026_D40ES_Book_wLinks04012026.pdf) | Official 2026 individual-tax booklet captured; employer withholding-specific method still needs confirmation | Not validated |
-| Florida | [Florida DOR](https://floridarevenue.com/taxes/) — official landing page; no individual wage-income tax lead, specific employer-payroll confirmation pending | No state income-tax result not yet enabled | Other payroll programs/local rules not validated |
+| Florida | [Florida DOR FAQ — no personal income tax](https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1466) | Official no-personal-income-tax statement captured; no state wage withholding income tax result subject to final payroll review | Other payroll programs/local rules not validated |
 | Georgia | [GA DOR 2026 Employer's Withholding Tax Guide](https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download) | Source captured; algorithm/tests pending | Not validated |
 | Hawaii | [Hawaii Revised Statutes §235-51](https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0051.htm) | Official statute located; reader returned 403; withholding guide still needed | Not validated |
-| Idaho | Pending discovery | Not validated | Not validated |
+| Idaho | [Idaho State Tax Commission — 2026 withholding tables updated July 31, 2026](https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/) | Official 2026 percentage and wage-bracket tables confirmed; table extraction/tests pending | Not validated |
 | Illinois | IDOR IL-700-T 2026 captured above | Pending extraction/tests | Pending review |
 | Indiana | [IN DOR Departmental Notice #1 (2026)](https://www.in.gov/dor/files/dn01.pdf) | Official 2026 rate/exemption notice captured; employer method still needs confirmation | County tax treatment needs source/test review |
 | Iowa | [Iowa DOR 2026 withholding formula](https://revenue.iowa.gov/media/53/download?inline=) | Source captured; algorithm/tests pending | Not validated |
-| Kansas | Pending discovery | Not validated | Not validated |
+| Kansas | [Kansas DOR KW-100](https://www.ksrevenue.gov/kw100.html) | Employer guide located but page states withholding rates effective July 1, 2024; not accepted as verified 2026 rates | 2026 rate/table refresh required |
 | Kentucky | [KY 2026 Withholding Tax Formula](https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf) | Source captured; algorithm/tests pending | Local occupational tax coverage not validated |
 | Louisiana | [LA DOR R-1306 (1/26)](https://dam.ldr.la.gov/taxforms/1306-1-26.pdf) | Source captured; algorithm/tests pending | Not validated |
 | Maine | [Maine Revenue Services 2026 withholding tables](https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_wh_tab_instr.pdf) — official URL located; reader returned 403 | Source located; extraction/tests pending | Not validated |
@@ -51,29 +51,29 @@ The following list is the complete 50-state + DC scope. Unless named in the veri
 | Missouri | [MO DOR 2026 Withholding Formula](https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf) | Source captured; algorithm/tests pending | Not validated |
 | Montana | [Montana Employer and Information Agent Guide](https://revenuefiles.mt.gov/files/Forms/Montana_Employer_and_Information_Agent_Guide_with_Tax_Tables.pdf) | Official guide captured; confirm exact 2026 table/version and algorithm before use | Not validated |
 | Nebraska | [NE DOR Circular EN 2026 percentage method tables](https://revenue.nebraska.gov/sites/revenue.nebraska.gov/files/doc/business/Cir_En_2025/2026_percent.pdf) | Source captured; algorithm/tests pending | Not validated |
-| Nevada | Pending primary employer-tax source verification; no individual wage income tax lead only | Not validated | Not validated |
-| New Hampshire | Pending primary employer-tax source verification; no wage income tax lead only | Not validated | Not validated |
+| Nevada | [Nevada Department of Taxation — Income Tax in Nevada](https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/) | Official source confirms no individual income tax on wages/salaries | No wage income-tax result only; other employer payroll taxes excluded |
+| New Hampshire | [NH DRA — Interest & Dividends Tax](https://www.revenue.nh.gov/taxes-glance/interest-and-dividends-tax) | Official source confirms no W-2 wage income tax and I&D repeal after 2024 | No wage income-tax result only; other payroll programs excluded |
 | New Jersey | [NJ DOL 2026 benefit-rate notice](https://www.nj.gov/labor/lwdhome/press/2025/20251229_newbenefitrates2026.shtml) | Employee payroll-program source captured; NJ income-tax withholding guide still pending | UI/TDI/FLI wage bases; formula/rates/tests pending |
 | New Mexico | [NM TRD FYI-104 (rev. 11/2025; effective Jan. 1, 2026)](https://realfile.tax.newmexico.gov/FYI-104.pdf) — official file located; reader could not decode content type | Source located; extraction/tests pending | Not validated |
 | New York | NYS / NYC / Yonkers official 2026 sources captured above | Pending extraction/tests | NYC and Yonkers sources found; address logic pending |
 | North Carolina | [NC DOR NC-30 2026](https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open) | Source captured; algorithm/tests pending | Not validated |
 | North Dakota | [ND Office of State Tax Commissioner 2026 withholding booklet](https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2026-iit/2026-income-tax-withholding-rates-booklet.pdf) | Source captured; algorithm/tests pending | Not validated |
 | Ohio | Ohio Department of Taxation 2026 tables captured above | Pending extraction/tests | Municipal/local scope not validated |
-| Oklahoma | Pending discovery | Not validated | Not validated |
+| Oklahoma | [Oklahoma Tax Commission — 2026 OW-2 withholding tables](https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/withholding-tables/WHTables-2026.pdf); [withholding tax page](https://oklahoma.gov/tax/businesses/withholding.html) | Official 2026 payroll-period tables captured; extraction/tests pending | Not validated |
 | Oregon | [Oregon DOR 2026 Withholding Tax Formulas, 150-206-436](https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf) | Source captured; algorithm/tests pending | Statewide Transit Tax/other payroll deductions need separate tests |
 | Pennsylvania | [PA DCED Municipal Statistics — local withholding lookup](https://apps.dced.pa.gov/munstats-public/findlocaltax.aspx) | Local-tax official register captured; PA state withholding method still pending | Local EIT/LST lookup is address-specific; local coverage not implemented |
 | Rhode Island | [RI Division of Taxation ADV 2025-22](https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf) | Official 2026 inflation-adjusted income thresholds located; employer withholding guide still pending | Not validated |
 | South Carolina | [SC DOR WH-1603F (2026)](https://dor.sc.gov/sites/dor/files/forms/WH1603F_2026.pdf) | Source captured; algorithm/tests pending | Not validated |
 | South Dakota | [SD DOR — Individual Taxes](https://dor.sd.gov/individuals/taxes/) | Official state tax page captured; wage withholding no-income-tax conclusion requires payroll-specific confirmation | Not validated |
-| Tennessee | Pending primary employer-tax source verification; no wage income tax lead only | Not validated | Not validated |
+| Tennessee | [Tennessee DOR GEN-34](https://revenue.support.tn.gov/hc/en-us/articles/360057595051-GEN-34-Income-Tax-Withholding) | Official source confirms no state income tax on earned income and no withholding requirements | No wage income-tax result only; other payroll programs excluded |
 | Texas | [Texas Comptroller — Taxes](https://comptroller.texas.gov/taxes/) | Official tax landing page captured; employer/payroll no-income-tax scope needs final confirmation | Not validated |
 | Utah | [Utah Tax Commission Publication 14](https://tax.utah.gov/forms-pubs/pub-14/) | Official withholding guide captured; algorithm/tests pending | Not validated |
-| Vermont | Pending discovery | Not validated | Not validated |
+| Vermont | [Vermont Department of Taxes — Withholding for Employers](https://tax.vermont.gov/business/withholding) | Official 2026 GB-1210-2026 instructions/tables listed; document extraction/tests pending | Child Care Contribution payroll deduction needs separate source/tests |
 | Virginia | [Virginia employer withholding instructions](https://www.tax.virginia.gov/sites/default/files/vatax-pdf/employer-withholding-instructions.pdf) — official URL located; reader timed out | Source located; extraction/tests pending | Not validated |
 | Washington | [WA Paid Leave Employer Wage Reporting and Premiums Toolkit (2026 update)](https://paidleave.wa.gov/app/uploads/2021/12/Employer-Wage-Reporting-and-Premiums-Toolkit-v25.1-2026.06.26.pdf) | Employee payroll-program source captured; state income-tax withholding not applicable but confirm other payroll items | Paid Leave and WA Cares employee shares/wage caps require test fixtures |
 | West Virginia | [WV IT-100.2A, March 2026](https://tax.wv.gov/Documents/Withholding/it100.2a.pdf) | Source captured; algorithm/tests pending | Not validated |
 | Wisconsin | [WI DOR Publication W-166 (Jan. 2026)](https://www.revenue.wi.gov/DOR%20Publications/pb166.pdf) | Source captured; algorithm/tests pending | Not validated |
-| Wyoming | Pending primary employer-tax source verification; no wage income tax lead only | Not validated | Not validated |
+| Wyoming | [Wyoming State Auditor 2025 ACFR](https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf) — official state report states no wage/income tax; direct revenue authority confirmation still desirable | No wage income-tax result only after final authority cross-check | Other employer payroll programs excluded pending review |
 
 ## Cross-jurisdiction payroll items to validate separately
 
@@ -86,9 +86,9 @@ The following list is the complete 50-state + DC scope. Unless named in the veri
 
 ## Research snapshot and next actions
 
-- Official 2026 withholding sources or closely related payroll-source material captured/located across 30+ jurisdictions; source types and fetch limitations are individually marked in the inventory. Direct employer withholding guides are captured for multiple states, but only four were in the initial fully reviewed subset.
+- Official 2026 withholding or relevant payroll-source material is now captured/located for most jurisdictions. Direct current-year employer withholding guides are available for multiple states; a source link is not yet an implementation approval.
 - Complete inventory created: 50 states + DC.
-- Source discovery remains incomplete for a smaller subset; several other jurisdictions have partial sources (e.g. payroll-program notices or income-tax booklets) but still lack verified employer withholding algorithms.
+- Source discovery remains incomplete for Alaska, Delaware (current-year table version), Kansas (current-year rate version), and Wyoming (direct revenue-authority confirmation). Several other jurisdictions have official sources located but still need algorithm extraction, local/payroll-program review and regression tests.
 - No withholding formula has yet been implemented or independently validated for any state. “Source found” is not the same as calculation support.
 - Next: capture official sources for the remaining jurisdictions in batches; record publication title, URL, effective date, method, filing-status inputs, pay-frequency tables, locality coverage, and source retrieval date. Then transcribe formulas/tables into versioned data with test fixtures and reviewer sign-off.
 - Do not start state withholding code, state landing pages, sitemap changes, or all-state marketing claims until owner approval and source/test readiness.
