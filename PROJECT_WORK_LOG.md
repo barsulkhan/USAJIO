@@ -272,3 +272,12 @@ For every future task, append:
 - [ ] Extract and independently test state withholding methods, filing-status/pay-frequency rules, local taxes and employee payroll deductions before enabling any state.
 - Evidence: Delaware 2026 lookback thresholds https://revenue.delaware.gov/business-tax-forms/lookback-period/ ; Delaware withholding tables https://revenue.delaware.gov/employers-guide-withholding-tables/ ; Kansas KW-100 https://www.ksrevenue.gov/kw100.html ; Wyoming DOR https://revenue.wyo.gov/.
 - No paycheck calculator code, homepage, sitemap, live site, merge or deployment changes.
+
+
+#### Alaska and Wyoming official no-wage-income-tax evidence — 2026-11-28
+- [x] Alaska: verified the Alaska Office of the State Assessor Tax Facts page (revised Nov. 4, 2026), which explicitly states there is no personal state income tax. This only clears state wage-income-tax withholding; UI and other payroll programs remain separate.
+- [x] Wyoming: verified the Wyoming State Auditor's 2025 ACFR Note 1, which explicitly states Wyoming does not impose income, earnings or other taxes based on wages or other income. This only clears state wage-income-tax withholding; employee payroll programs remain separate.
+- [x] Updated the matrix with official evidence and retained separate payroll-program gates.
+- [ ] Delaware 2026 employee withholding table and Kansas current-year effective schedule remain unverified.
+- Sources: https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts ; https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf.
+- No paycheck calculator code or public website content changes.
