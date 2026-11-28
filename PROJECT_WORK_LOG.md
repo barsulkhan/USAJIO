@@ -191,3 +191,22 @@ For every future task, append:
 - Commit: `b46626e74dc708062dae4e0ce716f456e16de6e4` (verified direct documentation commit).
 - PR: direct documentation update; no website code change.
 - Follow-up: user approval required before implementing any page or calculator. Owner still needs a separate USAJIO GA4 property and AdSense account/data for real RPM measurement.
+
+
+### 2026-11-28 — HELOC calculator research and product specification
+- Status: Research/specification complete; implementation pending the next approval gate.
+- User authorization: user approved starting the first recommended topic, HELOC Payment Calculator. Scope for this phase is keyword/competitor research, feature specification, formula requirements, content outline and QA plan. No production page or live website change was authorized in this phase.
+- Files reviewed: `sitemap.xml`, `mortgage-calculator.html`, `mortgage-refinance-calculator.html`, current `PROJECT_WORK_LOG.md`, and Issue #85.
+- Inventory: sitemap has 37 URLs. Existing mortgage purchase/refinance/rent-vs-buy pages do not provide a HELOC-specific revolving-credit draw/repayment model. No HELOC page or guide currently listed.
+- [x] Keyword evidence reviewed: KWS Trends US HELOC calculator report updated 2026-11-02. Approx. 41,000 US monthly searches, KD 65, CPC estimate $5.98; Google Ads Keyword Planner 40,500 searches, top-of-page bid $2.67–$9.28 and competition index 71/100. US share 93%; India approx. 110 searches/month for this head term. Related estimates include HELOC loan calculator 27k, HELOC payment calculator 25k and HELOC repayment calculator 12k. Related figures may overlap and must not be summed as unique users.
+- [x] Search intent review: head term informational; related labeled terms 61% informational, 27% commercial, 6% transactional (labels may overlap). Demand estimate down 22% year over year in the report; do not frame it as rising.
+- [x] Competitor review: NerdWallet (borrowing capacity / equity eligibility), Bankrate (payoff target, fees and future draws), Regions Bank (draw/repayment payment methods and amortization schedule), Calculator.net (closing and annual fees), LendingTree (equity/CLTV and lender marketplace). Major publishers/lenders are established competitors; this is not a low-difficulty SERP.
+- [x] Proposed differentiation: single tool with payment mode and borrowing-limit mode; show draw vs repayment payment, payment shock, total interest/entered fees, adjustable CLTV assumption and rate stress scenarios; explain assumptions and lender-specific variation.
+- [x] Formula and risk requirements documented: interest-only draw payment = balance × APR / 12; repayment payment uses standard amortization; estimated available line = max(0, home value × assumed CLTV − existing mortgage − other liens). CLTV is an editable scenario, not a guaranteed lender threshold. Include rate-change and balloon-payment caveats.
+- [x] Tax guardrail: IRS Publication 936 says home-equity interest generally qualifies only when proceeds are used to buy, build or substantially improve the home securing the debt, subject to limits and other rules; never promise deductibility.
+- [x] Created detailed specification and evidence report: [HELOC_RESEARCH.md](https://github.com/barsulkhan/USAJIO/blob/main/HELOC_RESEARCH.md).
+- Validation: checked sitemap and existing mortgage HTML through GitHub; reviewed current competitor calculator pages and official CFPB, CFPB Regulation Z and IRS sources. No website HTML/CSS/JS, sitemap, robots, or deployment files changed.
+- RPM: the previously stated $7–$22 US / $0.80–$2.40 India Page RPM remains a broad planning range only, not a HELOC-specific verified benchmark and not actual USAJIO RPM. CPC is not RPM.
+- Commit: `c861167d5129b5ad6a667926db61bb8bf6e8cfbb` (HELOC_RESEARCH.md).
+- PR: documentation-only direct commit; no production code change.
+- Follow-up: proceed to implementation only after user confirms the detailed feature/formula specification; then create page, tests and QA in a reviewable branch/PR.
