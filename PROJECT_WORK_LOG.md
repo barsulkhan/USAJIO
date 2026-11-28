@@ -210,3 +210,21 @@ For every future task, append:
 - Commit: `c861167d5129b5ad6a667926db61bb8bf6e8cfbb` (HELOC_RESEARCH.md).
 - PR: documentation-only direct commit; no production code change.
 - Follow-up: proceed to implementation only after user confirms the detailed feature/formula specification; then create page, tests and QA in a reviewable branch/PR.
+
+
+### 2026-11-28 — Paycheck Calculator research and specification (next opportunity)
+- Status: Research/specification complete; implementation not started or authorized.
+- Scope: independent research branch while HELOC PR #88 CI runs; no HELOC files, test runs or deployment were changed.
+- Branch: `research/paycheck-calculator-2026-11-28`.
+- [x] Reviewed default-branch homepage, sitemap, calculator inventory and handoff. No dedicated paycheck/payroll/salary calculator exists in the 37-URL sitemap. Weekly Cash Flow planner is related but serves cash-flow timing, not gross-to-net withholding.
+- [x] Researched keyword demand. KWS Trends (2026-10-28): paycheck calculator approx. 550,000 US searches/month, SEO difficulty 70/100, CPC estimate $8.58; Texas paycheck calculator 45,000 / KD26 / CPC $8.75; salary paycheck calculator 37,000 / KD65 / CPC $3.02. These are third-party estimates, not unique audience or revenue. India head-term demand is reported around 260 searches/month.
+- [x] Reviewed competitor feature sets: ADP salary/hourly tools and PaycheckCity salary/hourly/bonus/net-to-gross, state/local withholding, W-4 and deductions.
+- [x] Researched official 2026 payroll sources: IRS Publication 15-T and 505; SSA 2026 Social Security wage base $184,500, employee Social Security 6.2%, Medicare 1.45%, and Additional Medicare context.
+- [x] Specified salary/hourly modes, pay frequencies, W-4 inputs, classified pre-tax/post-tax deductions, YTD wage-base handling, outputs, formula architecture, SEO outline, source matrix requirements and detailed QA/privacy acceptance criteria.
+- [x] Explicitly documented launch gate: do not claim all-50-state coverage or publish state withholding estimates until each jurisdiction's official 2026 data is source-verified and automated regression tested. Federal withholding must follow Pub. 15-T rather than simple marginal-bracket approximations.
+- [x] Created [PAYCHECK_RESEARCH.md](https://github.com/barsulkhan/USAJIO/blob/research/paycheck-calculator-2026-11-28/PAYCHECK_RESEARCH.md).
+- RPM note: broad tax/payroll planning range remains US $4–$12 and India $0.45–$1.30 per 1,000 pageviews only; not paycheck-specific verified RPM and not actual USAJIO earnings. $8.58 CPC is advertiser-side, not publisher RPM.
+- [ ] Owner review/approval of product scope and state coverage approach.
+- [ ] Build official state withholding source matrix for 50 states + DC and locality coverage.
+- [ ] Only after approval/data readiness: implement calculator on a separate feature branch, write tests, run QA and open a draft PR. No live deployment without owner approval.
+- Relationship to current work: HELOC PR #88 remains separate, draft/open/unmerged; its Browser QA and Lighthouse runs are still independently pending.
