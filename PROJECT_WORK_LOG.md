@@ -229,3 +229,16 @@ For every future task, append:
 - [ ] Build official state withholding source matrix for 50 states + DC and locality coverage.
 - [ ] Only after approval/data readiness: implement calculator on a separate feature branch, write tests, run QA and open a draft PR. No live deployment without owner approval.
 - Relationship to current work: HELOC PR #88 remains separate, draft/open/unmerged; its Browser QA and Lighthouse runs are still independently pending.
+
+
+### 2026-11-28 — Paycheck state withholding source matrix (research continuation)
+- Status: Initial official-source register created; not sufficient for state-tax implementation.
+- Added [PAYCHECK_STATE_SOURCE_MATRIX_2026.md](https://github.com/barsulkhan/USAJIO/blob/research/paycheck-calculator-2026-11-28/PAYCHECK_STATE_SOURCE_MATRIX_2026.md) on branch `research/paycheck-calculator-2026-11-28`.
+- Created a complete 50-state + DC inventory and explicit evidence statuses. Four jurisdictions have captured 2026 official source material: California EDD, Illinois Department of Revenue, New York State (including NYC and Yonkers publication references), and Ohio Department of Taxation.
+- Captured source facts: California Method A wage-bracket / Method B exact-calculation distinction; Illinois IL-700-T effective Jan. 1, 2026 and 4.95% withholding rate/formula; NYS/NYC/Yonkers 2026 withholding publications effective Jan. 1, 2026; Ohio new tables effective Aug. 1, 2026.
+- Remaining 47 jurisdictions are explicitly marked pending official source discovery. “No income tax” is not inferred for any state, and no state formula is considered implementation-ready until extracted and regression-tested.
+- Local taxes and employee payroll programs (paid leave, disability, unemployment, long-term care, transit, municipal/occupational taxes) are separately flagged for validation; no all-state or locality coverage claim is authorized.
+- Official federal reference reaffirmed: IRS Pub. 15-T (2026) must be followed for federal withholding; SSA wage base/FICA references remain separate from state withholding.
+- CI recheck at this update: Browser QA run 46175085539 and Lighthouse run 46175085453 still report in_progress; no final QA conclusion available.
+- Commit: `c5988904258b36aee72028bd77e75374325adde8`.
+- Next: continue primary-source discovery for the remaining states in batches; extract and test state methods only after each source is captured. Owner approval remains required before calculator implementation. No production code, sitemap, merge or deployment changes were made.
