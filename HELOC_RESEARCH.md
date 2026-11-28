@@ -1,10 +1,10 @@
 # USAJIO — HELOC Calculator Research & Product Specification
 
 **Research date:** 2026-11-28  
-**Status:** Research/specification complete; development pending implementation approval  
+**Status:** Calculator and guide implemented on a review branch; automated QA and owner review pending  
 **Target market:** United States  
 **Proposed route:** `heloc-calculator.html`  
-**Owner approval:** User approved starting the work and the research/specification phase. No production code or live website was changed in this phase.
+**Owner approval:** User explicitly approved the complete HELOC calculator + guide + SEO + responsive + testing scope on 2026-11-28. Changes are isolated on `feature/heloc-calculator-2026-11-28`; no production deployment has been performed.
 
 ## Executive recommendation
 
@@ -205,17 +205,17 @@ Do not create separate pages for “HELOC loan calculator” and “HELOC paymen
 
 ## Development and QA acceptance criteria (pending)
 
-- [ ] Confirm no existing HELOC route or duplicate page in default branch immediately before implementation.
-- [ ] Implement accessible, responsive calculator UI with Payment and Borrowing Limit modes.
-- [ ] Implement formulas as pure functions and add unit tests with known-answer cases.
-- [ ] Add rate stress-test and fees only if calculations can be validated.
-- [ ] Add a complete, original, US-focused guide with primary citations and update date.
-- [ ] Add internal links from relevant mortgage and home equity content; add the new URL to homepage navigation and sitemap only after the page is implemented and QA passes.
-- [ ] Run calculator known-answer / edge-case browser QA.
-- [ ] Run accessibility checks (axe WCAG 2.1 A/AA), keyboard and mobile width checks.
+- [x] Confirm no existing HELOC route or duplicate page in the default branch immediately before implementation.
+- [x] Implement responsive calculator UI with Payment and Borrowing Limit modes, semantic labels, keyboard-visible focus and live result announcements.
+- [x] Implement monthly amortization, interest-only / principal-plus-interest draw modeling, CLTV estimate and rate scenarios; add browser known-answer and edge-case tests (execution pending).
+- [x] Add editable rate stress test, upfront/annual/monthly fee estimates, and fee disclosure.
+- [x] Add original US-focused guide content with CFPB and IRS primary citations, calculation assumptions, risks, FAQ and review date.
+- [x] Add relevant mortgage/refinance/loan internal links, homepage calculator card, canonical metadata and sitemap entry on the feature branch.
+- [x] Add HELOC known-answer / edge-case browser regression assertions; [ ] run CI and fix any failures.
+- [ ] Run accessibility checks (axe WCAG 2.1 A/AA), keyboard and mobile width checks in CI.
 - [ ] Run Lighthouse mobile and desktop and review findings.
-- [ ] Verify canonical, title, meta description, H1, structured data only where appropriate, internal links, and sitemap entry.
-- [ ] Open a PR; do not deploy until review/merge according to project workflow.
+- [x] Add title, description, canonical, H1, social metadata, internal links and sitemap entry; [ ] verify through the automated site audit.
+- [x] Opened draft PR #88 for owner review; do not merge or deploy until QA is clean and owner approves.
 
 ## Source and evidence caveats
 
@@ -224,3 +224,14 @@ Do not create separate pages for “HELOC loan calculator” and “HELOC paymen
 - The CPC figure is advertiser-side and must never be reported as AdSense RPM.
 - No USAJIO AdSense earnings, GA4 audience distribution, or conversion data was available.
 - Finance is YMYL. The tool must not provide a loan recommendation, guarantee approval, imply a user qualifies, or promise tax deductions.
+
+
+## Implementation notes — 2026-11-28
+- Branch: `feature/heloc-calculator-2026-11-28`.
+- Implemented file: `heloc-calculator.html` (single page with embedded responsive styling and calculation logic).
+- Payment mode: editable draw and repayment terms/rates, interest-only or fixed monthly principal draw scenario, closing/annual/monthly fees, rate stress scenarios, payment shock, first 24 amortization rows.
+- Borrowing-limit mode: home value, first mortgage, other liens and editable CLTV assumption; output is floored at zero and clearly not lender approval.
+- Editorial content: draw/repayment explanation, formulas, limitations, variable-rate and foreclosure risks, HELOC vs home-equity loan/cash-out refinance, tax caveat and official CFPB/IRS sources.
+- Added homepage listing (20th calculator), sitemap URL (now 38 URLs), and browser QA coverage including expected payment values, zero-rate handling, negative-rate rejection, CLTV floor and mode switching.
+- Important modeling scope: no future draws, no index forecast, no contract-specific minimum payment floors, and no balloon-payment simulation. Users are told to check their contract. The draw method is an explicit simplified scenario.
+- No production deployment or merge has occurred. CI results, accessibility, Lighthouse, review and merge remain pending.
