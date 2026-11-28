@@ -102,3 +102,10 @@ The following list is the complete 50-state + DC scope. Unless named in the veri
 - No withholding formula has yet been implemented or independently validated for any state. “Source found” is not the same as calculation support.
 - Next: capture official sources for the remaining jurisdictions in batches; record publication title, URL, effective date, method, filing-status inputs, pay-frequency tables, locality coverage, and source retrieval date. Then transcribe formulas/tables into versioned data with test fixtures and reviewer sign-off.
 - Do not start state withholding code, state landing pages, sitemap changes, or all-state marketing claims until owner approval and source/test readiness.
+
+### 2026-11-28 — Delaware/Kansas recheck and implementation guardrail
+
+- Kansas DOR's live KW-100 page explicitly labels its wage-withholding rates as applicable to wages paid on and after July 1, 2024, and provides the percentage formula, K-4 allowances, payroll-frequency tables and rounding method. This is a usable official *method reference*, but no independently confirmed 2026 revision was found; do not label it a 2026-issued table. Source: https://ksrevenue.gov/kw100.html.
+- Delaware Division of Revenue's official withholding-tables landing page lists daily, weekly, biweekly, semimonthly and monthly bracket tables. The page itself does not establish that these are revised for 2026; the previously observed 2025 effective-date gap remains open. Source: https://revenue.delaware.gov/employers-guide-withholding-tables/.
+- Validation: checked the two current official agency pages on 2026-11-28; no independent known-answer calculation or automated regression test performed.
+- Release gate remains unchanged: no state result is enabled until the relevant current-year effective dates, employer method, state certificate fields, employee payroll deductions and test cases are validated. Research only; no calculator implementation or production deployment.
