@@ -449,3 +449,13 @@ For every future task, append:
 - [ ] Verify GitHub Pages deployment workflow for merge commit and fetch the live calculator URL before claiming it is live.
 - [ ] Continue official state/local source verification. Delaware 2026 employee withholding tables and Kansas 2026 applicability remain unconfirmed; do not enable unsupported jurisdictions or imply zero withholding.
 - [ ] Extract and implement state/local methods only after current-year agency evidence and source-derived regression fixtures are available.
+
+
+### 2026-11-29 — Current project status handoff saved
+- Status: Done.
+- [x] Created [CURRENT_PROJECT_STATUS.md](https://github.com/barsulkhan/USAJIO/blob/main/CURRENT_PROJECT_STATUS.md) as the current consolidated handoff for completed work, exact PR/merge/QA references, limitations and prioritized pending tasks.
+- [x] Recorded Paycheck Calculator PR #91 merge, Browser QA #206 and Lighthouse #184 pass evidence; explicitly marked GitHub Pages live verification as pending.
+- [x] Recorded HELOC PR #88 and research PR #90 milestones, state/local tax blockers, domain/Search Console/GA4/AdSense owner actions and ongoing QA/content follow-ups.
+- [x] Updated the roadmap Issue #85 with a link to the current status file.
+- Commit creating the status file: `300204d50cb32537d60f6cb6169f777098b7a5a1`.
+- Follow-up: start next session by reading CURRENT_PROJECT_STATUS.md, then PROJECT_WORK_LOG.md and Issue #85; first verify Paycheck Calculator GitHub Pages deployment/live URL.
