@@ -290,3 +290,13 @@ For every future task, append:
 - Research commit: `0d374336eb88f42dd26bcc50df5b0eeaef84098e`.
 - PR: #89 (draft, research only).
 - Follow-up: obtain current-year agency confirmation and known-answer test fixtures; do not implement/merge/publish paycheck calculator without owner approval and validated sources. HELOC live GitHub Pages URL remains unverified from this session's web reader.
+
+
+### 2026-11-29 — Delaware withholding table PDF audit
+- [x] Inspected the actual weekly and semi-monthly PDFs linked from Delaware DOR's current employer withholding-table index; both state “EFFECTIVE JANUARY 1, 2000”. The live index therefore links legacy tables, not a verified 2026 schedule.
+- [x] Distinguished the 2026 lookback/remittance thresholds from employee wage-withholding calculation; the former do not establish current employee tax tables.
+- [x] Updated `PAYCHECK_STATE_SOURCE_MATRIX_2026.md` on the research branch to explicitly block Delaware implementation pending written DOR confirmation or a current table.
+- [ ] Obtain Delaware DOR confirmation/current publication and Kansas DOR confirmation that the July 1, 2024 KW-100 remains valid for 2026 (or a newer 2026 schedule).
+- [ ] Build and independently verify known-answer fixtures only after the current jurisdictional method and tables are established.
+- Evidence: https://revenuefiles.delaware.gov/docs/weekly.pdf ; https://revenuefiles.delaware.gov/docs/semi-mth.pdf ; https://revenue.delaware.gov/employers-guide-withholding-tables/ ; https://ksrevenue.gov/kw100.html.
+- Research commit: `25c8d094efb40134dbe94ad7740c0fd5d34460a7`. No calculator code, sitemap, homepage, production, merge or deployment changes.
