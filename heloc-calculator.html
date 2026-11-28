@@ -42,8 +42,8 @@
 <div class="heloc-actions"><button class="primary-btn" id="heloc-calc" type="button">Calculate HELOC payments</button><p id="heloc-status" class="heloc-status" role="status" aria-live="polite"></p></div>
 <div id="heloc-payment-results" class="heloc-results">
 <div class="result-grid" role="status" aria-live="polite" aria-atomic="true">
-<div><small>Estimated draw-period payment</small><strong id="heloc-draw-payment">$354.17</strong></div>
-<div><small>Estimated repayment P&amp;I</small><strong id="heloc-repay-payment">$433.91</strong></div>
+<div><small>Initial draw-period payment</small><strong id="heloc-draw-payment">$354.17</strong></div>
+<div><small>Estimated repayment payment</small><strong id="heloc-repay-payment">$433.91</strong></div>
 <div><small>Payment change at repayment</small><strong id="heloc-payment-shock">$79.74</strong></div>
 <div><small>Estimated interest + fees</small><strong id="heloc-total-cost">$—</strong></div>
 <div><small>Balance entering repayment</small><strong id="heloc-ending-balance">$50,000.00</strong></div>
@@ -74,7 +74,7 @@
 <p>A home equity line of credit (HELOC) is a revolving credit line secured by your home. During a draw period, you may borrow, repay and borrow again within the line limit. After the draw period, you generally can no longer draw funds and must repay the outstanding balance. The terms and payment method depend on your lender agreement.</p>
 <h3>Draw-period payment estimate</h3><p>For an interest-only scenario with a constant balance and rate, the monthly payment is balance × annual rate ÷ 12. In the alternative principal-plus-interest scenario, the calculator adds the monthly principal amount you enter. That principal is applied at the end of each modeled month, and the balance cannot fall below zero. This simple model does not include additional draws or contract-specific minimum-payment floors.</p>
 <h3>Repayment-period payment estimate</h3><p>The repayment estimate uses a fully amortizing monthly payment: M = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where P is the balance entering repayment, r is the monthly rate and n is the number of monthly payments. At 0% interest, the payment is the balance divided by the number of months. Actual HELOC agreements may use different rules.</p>
-<h3>Payment shock and rate scenarios</h3><p>Payment shock is the modeled repayment payment minus the final modeled draw-period payment, excluding fees. The rate stress test adds the selected number of percentage points to the repayment rate while keeping the balance and term unchanged. It is a hypothetical sensitivity test, not a rate forecast or prediction.</p>
+<h3>Payment shock and rate scenarios</h3><p>Payment shock is the modeled repayment payment minus the final modeled draw-period payment. Both include the recurring monthly fee; upfront and annual fees are excluded from this monthly comparison. The rate stress test adds the selected number of percentage points to the repayment rate while keeping the balance and term unchanged. It is a hypothetical sensitivity test, not a rate forecast or prediction.</p>
 <h3>Borrowing limit estimate</h3><p>Estimated available line = max(0, home value × assumed maximum CLTV − first mortgage balance − other liens). The selected CLTV is only a scenario input, not a universal lender rule. Lenders also consider credit history, income, debt-to-income ratio, property value and condition, appraisal, lien position, state law and their own underwriting standards.</p>
 <h3>Fees and total modeled cost</h3><p>The model adds the upfront fee, the annual fee for each modeled year (rounded up to the full modeled period), and monthly fees for each modeled month to estimated draw and repayment interest. Fees are displayed as entered assumptions and are not converted into a statutory APR or lender disclosure.</p>
 <h2>Important risks before opening or using a HELOC</h2>
@@ -150,7 +150,7 @@ function calculate(){
  const stressPayment=payment(remaining,stressRate,repayMonths);
  const fees=upfront+annualFee*(Math.ceil((drawMonths+repayMonths)/12))+monthlyFee*(drawMonths+repayMonths);
  const totalCost=drawInterest+repaymentInterest+fees;
- const shock=repayment.payment-lastDrawPayment;
+ const shock=(repayment.payment+monthlyFee)-lastDrawPayment;
  $('heloc-draw-payment').textContent=money((balance*rate/1200)+Math.min(balance,principalPerMonth)+monthlyFee);
  $('heloc-repay-payment').textContent=money(repayment.payment+monthlyFee);
  $('heloc-payment-shock').textContent=(shock>=0?'+':'')+money(shock);
