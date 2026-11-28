@@ -408,3 +408,14 @@ For every future task, append:
 - [x] Rebased the research artifact set onto latest main via a clean branch to avoid the stale work-log conflict from the original research branch.
 - [ ] This arithmetic check validates transcription/math only. No browser, UI, tax engine, current-year jurisdictional validity, or production behavior tests exist because no calculator implementation is included.
 - [ ] Keep Kansas/Delaware out of 2026 supported jurisdiction scope until agency confirms operative 2026 parameters; full source matrix remains research-only.
+
+
+### 2026-11-29 — Paycheck Calculator research package merged
+- [x] Merged [PR #90](https://github.com/barsulkhan/USAJIO/pull/90) to `main` using squash merge.
+- [x] Merge commit: `ececd6a2ebdcd8b4c3b3ebed4efab193825a1969`.
+- [x] Confirmed `PAYCHECK_RESEARCH.md`, `PAYCHECK_STATE_SOURCE_MATRIX_2026.md`, and `PAYCHECK_KNOWN_ANSWER_FIXTURES.md` are present on `main`.
+- [x] Arithmetic fixture QA independently reproduced with decimal arithmetic: Kansas $41.44 before optional whole-dollar rounding; Delaware $13.88 weekly.
+- [x] Closed superseded draft PR #89 without merging; its research was included in PR #90.
+- [ ] No calculator implementation, browser/UI tests, tax-engine tests, sitemap or homepage changes were part of this merge.
+- [ ] Delaware and Kansas current-year withholding schedules remain unconfirmed; obtain agency confirmation and build source-derived regression tests before implementation.
+- [ ] Live deployment was not intended by this documentation-only merge.
