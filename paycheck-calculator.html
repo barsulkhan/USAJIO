@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate 2026 take-home pay with IRS federal income-tax withholding, Social Security and Medicare. State and local taxes are not included.">
+<link rel="canonical" href="https://barsulkhan.github.io/USAJIO/paycheck-calculator.html">
+<title>2026 Paycheck Calculator: Federal Tax & FICA | USAJIO</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="calculator-pages.css">
+<link rel="stylesheet" href="premium.css">
+<style>
+.paycheck-notice{padding:14px 16px;border:1px solid #b9c9dc;border-left:4px solid #355f88;border-radius:10px;background:#f3f7fb;color:#263b50;margin:16px 0}
+.paycheck-notice strong{display:block;margin-bottom:4px}
+.paycheck-section{margin-top:24px;padding-top:18px;border-top:1px solid #dce3eb}
+.paycheck-section h3{margin:0 0 12px}
+.paycheck-results{margin-top:18px}
+.paycheck-results .result-grid{margin-top:14px}
+.paycheck-results .result-grid strong{font-variant-numeric:tabular-nums}
+.paycheck-small{font-size:.9rem;color:#526174}
+.paycheck-sources li{margin:.5rem 0}
+@media(max-width:600px){.paycheck-fields{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="USAJIO Personal Finance"></a>
+<button class="menu-toggle" aria-label="Open menu" aria-expanded="false" onclick="const n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+<nav class="nav"><a href="index.html#calculators">All calculators</a><a href="index.html#guides">Money Guides</a><a href="index.html#about">About</a><a class="nav-cta" href="index.html#calculators">Explore tools</a></nav>
+</header>
+<main>
+<section class="page-intro">
+<p class="eyebrow">PAYROLL & TAKE-HOME PAY</p>
+<h1>2026 Paycheck Calculator</h1>
+<p>Estimate take-home pay from salary or hourly wages using 2026 federal income-tax withholding and employee payroll-tax rules.</p>
+<a class="back-tools" href="index.html#calculators">← View all calculators</a>
+</section>
+<section class="calculator-page">
+<div class="calc-copy">
+<h2>Estimate your paycheck</h2>
+<p>Enter pay, Form W-4 settings and payroll deductions. Results update when you calculate.</p>
+<div class="paycheck-notice" role="note"><strong>Coverage limitation — federal and FICA only</strong>This first release estimates federal income-tax withholding, Social Security and Medicare. It does not calculate state, city or local income taxes, state disability insurance or paid-leave payroll programs. Your actual take-home pay may be lower where these apply.</div>
+<p class="disclaimer">Educational estimate only. This is not tax, legal or payroll advice and does not reproduce an employer paystub.</p>
+</div>
+<div class="calculator">
+<div class="fields paycheck-fields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<label>Pay type<select id="paycheck-mode"><option value="salary">Annual salary</option><option value="hourly">Hourly pay</option></select></label>
+<label>Pay frequency<select id="paycheck-frequency"><option value="weekly">Weekly (52)</option><option value="biweekly" selected>Biweekly (26)</option><option value="semimonthly">Semimonthly (24)</option><option value="monthly">Monthly (12)</option></select></label>
+</div>
+<div id="paycheck-salary-fields" class="fields paycheck-fields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<label>Annual salary ($)<input id="paycheck-salary" type="number" min="0" step=".01" value="52000"></label>
+<label>Traditional 401(k) per paycheck ($)<input id="paycheck-401k" type="number" min="0" step=".01" value="0"></label>
+</div>
+<div id="paycheck-hourly-fields" class="fields paycheck-fields" style="display:none;grid-template-columns:repeat(2,minmax(0,1fr))">
+<label>Hourly rate ($)<input id="paycheck-rate" type="number" min="0" step=".01" value="25"></label>
+<label>Regular hours this paycheck<input id="paycheck-hours" type="number" min="0" max="1000" step=".01" value="80"></label>
+<label>Overtime hours<input id="paycheck-ot-hours" type="number" min="0" max="1000" step=".01" value="0"></label>
+<label>Overtime hourly rate ($)<input id="paycheck-ot-rate" type="number" min="0" step=".01" value="37.5"></label>
+<label>Traditional 401(k) per paycheck ($)<input id="paycheck-401k-hourly" type="number" min="0" step=".01" value="0"></label>
+</div>
+<div class="paycheck-section">
+<h3>Federal Form W-4 settings</h3>
+<div class="fields paycheck-fields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<label>Filing status<select id="paycheck-status"><option value="single">Single or married filing separately</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+<label class="checkbox-label"><span>Step 2 — multiple jobs / spouse works</span><input id="paycheck-step2" type="checkbox"></label>
+<label>Step 3 annual tax credits ($)<input id="paycheck-step3" type="number" min="0" step=".01" value="0"></label>
+<label>Step 4(a) other annual income ($)<input id="paycheck-step4a" type="number" min="0" step=".01" value="0"></label>
+<label>Step 4(b) annual deductions ($)<input id="paycheck-step4b" type="number" min="0" step=".01" value="0"></label>
+<label>Step 4(c) extra withholding per paycheck ($)<input id="paycheck-step4c" type="number" min="0" step=".01" value="0"></label>
+</div>
+<p class="paycheck-small">The IRS percentage method annualizes this paycheck. Step 4(b) is an annual amount; Step 4(c) is a per-paycheck amount. Use your current 2026 Form W-4.</p>
+</div>
+<div class="paycheck-section">
+<h3>Payroll tax year-to-date and other deductions</h3>
+<div class="fields paycheck-fields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<label>Year-to-date Social Security wages ($)<input id="paycheck-ytd-ss" type="number" min="0" step=".01" value="0"></label>
+<label>Year-to-date Medicare wages ($)<input id="paycheck-ytd-medicare" type="number" min="0" step=".01" value="0"></label>
+<label>Other post-tax deductions this paycheck ($)<input id="paycheck-posttax" type="number" min="0" step=".01" value="0"></label>
+</div>
+<p class="paycheck-small">Enter YTD wages paid by this employer before the current paycheck. Traditional 401(k) contributions reduce federal income-tax wages but generally remain subject to Social Security and Medicare taxes.</p>
+</div>
+<button class="primary-btn" id="paycheck-calc" type="button">Calculate paycheck</button>
+<p id="paycheck-error" class="disclaimer" role="alert" aria-live="polite"></p>
+<div class="paycheck-results">
+<div class="result-grid" role="status" aria-live="polite" aria-atomic="true">
+<div><small>Estimated net pay</small><strong id="paycheck-net">—</strong></div>
+<div><small>Gross pay</small><strong id="paycheck-gross">—</strong></div>
+<div><small>Federal income tax</small><strong id="paycheck-federal">—</strong></div>
+<div><small>Social Security</small><strong id="paycheck-social">—</strong></div>
+<div><small>Medicare + Additional Medicare</small><strong id="paycheck-medicare">—</strong></div>
+<div><small>Traditional 401(k)</small><strong id="paycheck-retirement">—</strong></div>
+<div><small>Other post-tax deductions</small><strong id="paycheck-posttax-result">—</strong></div>
+<div><small>Total estimated deductions</small><strong id="paycheck-deductions">—</strong></div>
+</div>
+<p id="paycheck-detail" class="paycheck-small" aria-live="polite">Your itemized estimate will appear here.</p>
+</div>
+</div>
+</section>
+<section class="methodology">
+<h2>How this paycheck estimate works</h2>
+<p><strong>Federal income-tax withholding:</strong> Uses the IRS 2026 Publication 15-T Percentage Method for automated payroll systems (Worksheet 1A), including filing status, the Step 2 checkbox, Steps 3 and 4, and the applicable annual rate schedule.</p>
+<p><strong>Social Security:</strong> Employee tax is 6.2% of covered wages up to the 2026 wage base of $184,500. Year-to-date wages are used to estimate when the wage base is reached.</p>
+<p><strong>Medicare:</strong> Employee Medicare tax is 1.45% of Medicare wages. Additional Medicare withholding is 0.9% on wages above $200,000 paid by this employer during the calendar year.</p>
+<p><strong>Important 2026 rules:</strong> Qualified overtime and tips may qualify for deductions on a federal income-tax return under current law. Those deductions are not automatically inferred from hours or job type here; the calculator uses the amount entered in Form W-4 Step 4(b). Overtime and tips remain generally subject to Social Security and Medicare taxes.</p>
+<p><strong>Excluded:</strong> State and local income tax, state disability or paid-leave contributions, employer benefits not entered, garnishments, supplemental wage methods, nonresident-alien adjustments and special payroll arrangements. The result is not final annual tax liability.</p>
+<h2>Paycheck calculator questions</h2>
+<details><summary>Why is state tax missing?</summary><p>State and local withholding rules require separate current-year schedules and locality rules. This release deliberately does not guess or show zero state tax. Add state and local deductions from your employer's pay information when comparing the estimate with a real paycheck.</p></details>
+<details><summary>Why enter year-to-date wages?</summary><p>Social Security tax stops after the annual wage base, and employers begin withholding Additional Medicare Tax after wages paid by that employer exceed $200,000. Year-to-date values help estimate those thresholds.</p></details>
+<details><summary>Does a traditional 401(k) reduce every payroll tax?</summary><p>Generally no. Traditional 401(k) elective deferrals usually reduce federal income-tax wages but remain subject to Social Security and Medicare taxes. Roth 401(k) contributions generally do not reduce federal income-tax or FICA wages and are not modeled as pre-tax contributions here.</p></details>
+<p>Use the <a href="cash-flow-planner.html">Weekly Cash Flow planner</a> to project paycheck dates against bills, or the <a href="monthly-budget.html">Monthly Budget calculator</a> to organize monthly income and expenses.</p>
+<h2>Official sources</h2>
+<ul class="paycheck-sources">
+<li><a href="https://www.irs.gov/publications/p15t">IRS Publication 15-T (2026): Federal Income Tax Withholding Methods</a></li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf">IRS Form W-4 and instructions</a></li>
+<li><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html">Social Security Administration: 2026 tax rates and wage base</a></li>
+</ul>
+<p class="paycheck-small">Tax-year rules last reviewed November 29, 2026. Recheck official sources before relying on a later tax year.</p>
+</section>
+<section class="related-tools"><h2>Explore other tools</h2><a href="cash-flow-planner.html">Weekly Cash Flow</a><a href="monthly-budget.html">Monthly Budget</a><a href="index.html#calculators">All calculators</a></section>
+</main>
+<footer><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="USAJIO"></a><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a href="editorial.html">Editorial Policy</a></div><p>© <span id="year"></span> USAJIO. Educational information only.</p></footer>
+<script src="script.js"></script>
+<script>
+(() => {
+'use strict';
+const PERIODS={weekly:52,biweekly:26,semimonthly:24,monthly:12};
+const BASE={
+ mfj:{standard:[[0,0,0],[19300,0,.10],[44100,2480,.12],[120100,11600,.22],[230700,35932,.24],[422850,82048,.32],[531750,116896,.35],[788000,206583.50,.37]],step2:[[0,0,0],[16100,0,.10],[28500,1240,.12],[66500,5800,.22],[121800,17966,.24],[217875,41024,.32],[272325,58448,.35],[400450,103291.75,.37]]},
+ single:{standard:[[0,0,0],[7500,0,.10],[19900,1240,.12],[57900,5800,.22],[113200,17966,.24],[209275,41024,.32],[263725,58448,.35],[648100,192979.25,.37]],step2:[[0,0,0],[8050,0,.10],[14250,620,.12],[33250,2900,.22],[60900,8983,.24],[108938,20512,.32],[136163,29224,.35],[328350,96489.63,.37]]},
+ hoh:{standard:[[0,0,0],[15550,0,.10],[33250,1770,.12],[83000,7740,.22],[121250,16155,.24],[217300,39207,.32],[271750,56631,.35],[656150,191171,.37]],step2:[[0,0,0],[12075,0,.10],[20925,885,.12],[45800,3870,.22],[64925,8077.50,.24],[112950,19603.50,.32],[140175,28315.50,.35],[332375,95585.50,.37]]}
+};
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number.isFinite(n)?n:0);
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+function annualTax(amount,rows){
+ let row=rows[0];
+ for(let i=1;i<rows.length;i++){if(amount>=rows[i][0])row=rows[i];else break;}
+ return row[1]+Math.max(0,amount-row[0])*row[2];
+}
+function calculatePaycheck2026(v){
+ const periods=PERIODS[v.frequency]; if(!periods)throw Error('Choose a supported pay frequency.');
+ const vals=['salary','rate','hours','otHours','otRate','k401','step3','step4a','step4b','step4c','ytdSS','ytdMedicare','postTax'];
+ for(const k of vals)if(!Number.isFinite(v[k])||v[k]<0)throw Error('Enter valid non-negative numbers in all amount and hours fields.');
+ if(!BASE[v.status])throw Error('Choose a valid federal filing status.');
+ const gross=round(v.mode==='salary'?v.salary/periods:(v.rate*v.hours+v.otRate*v.otHours));
+ if(gross<=0)throw Error('Enter salary or hours that produce gross pay above zero.');
+ if(v.k401>gross)throw Error('Traditional 401(k) cannot exceed gross pay for this paycheck.');
+ const fitWages=round(Math.max(0,gross-v.k401));
+ const baseAdjustment=v.step2?0:(v.status==='mfj'?12900:8600);
+ const adjustedAnnual=Math.max(0,fitWages*periods+v.step4a-v.step4b-baseAdjustment);
+ const schedule=annualTax(adjustedAnnual,BASE[v.status][v.step2?'step2':'standard']);
+ const federal=round(Math.max(0,(schedule-v.step3)/periods)+v.step4c);
+ const ssTaxable=Math.min(gross,Math.max(0,184500-v.ytdSS));
+ const social=round(ssTaxable*.062);
+ const medicare=round(gross*.0145);
+ const additionalBase=Math.max(0,v.ytdMedicare-200000);
+ const additional=round(Math.max(0,v.ytdMedicare+gross-200000)-additionalBase)*.009;
+ const addMedicare=round(additional);
+ const medicareTotal=round(medicare+addMedicare);
+ const total=round(federal+social+medicareTotal+v.k401+v.postTax);
+ const net=round(gross-total);
+ return {gross,federal,social,medicare,addMedicare,medicareTotal,k401:v.k401,postTax:v.postTax,total,net,fitWages,adjustedAnnual,periods};
+}
+window.calculatePaycheck2026=calculatePaycheck2026;
+const $=id=>document.getElementById(id);
+function read(){
+ const mode=$('paycheck-mode').value;
+ return {mode,frequency:$('paycheck-frequency').value,status:$('paycheck-status').value,step2:$('paycheck-step2').checked,
+ salary:Number($('paycheck-salary').value),rate:Number($('paycheck-rate').value),hours:Number($('paycheck-hours').value),otHours:Number($('paycheck-ot-hours').value),otRate:Number($('paycheck-ot-rate').value),
+ k401:Number($(mode==='salary'?'paycheck-401k':'paycheck-401k-hourly').value),step3:Number($('paycheck-step3').value),step4a:Number($('paycheck-step4a').value),step4b:Number($('paycheck-step4b').value),step4c:Number($('paycheck-step4c').value),ytdSS:Number($('paycheck-ytd-ss').value),ytdMedicare:Number($('paycheck-ytd-medicare').value),postTax:Number($('paycheck-posttax').value)};
+}
+function render(){
+ $('paycheck-error').textContent='';
+ try{
+  const r=calculatePaycheck2026(read());
+  $('paycheck-net').textContent=money(r.net);$('paycheck-gross').textContent=money(r.gross);$('paycheck-federal').textContent=money(r.federal);$('paycheck-social').textContent=money(r.social);$('paycheck-medicare').textContent=money(r.medicareTotal);$('paycheck-retirement').textContent=money(r.k401);$('paycheck-posttax-result').textContent=money(r.postTax);$('paycheck-deductions').textContent=money(r.total);
+  $('paycheck-detail').textContent='Federal taxable wages this period: '+money(r.fitWages)+'. Annualized adjusted federal wages used by the IRS percentage method: '+money(r.adjustedAnnual)+'. State and local taxes are excluded.';
+ }catch(e){$('paycheck-error').textContent=e.message;}
+}
+$('paycheck-mode').addEventListener('change',()=>{
+ const salary=$('paycheck-mode').value==='salary';
+ $('paycheck-salary-fields').style.display=salary?'grid':'none';
+ $('paycheck-hourly-fields').style.display=salary?'none':'grid';
+});
+$('paycheck-calc').addEventListener('click',render);
+render();
+})();
+</script>
+</body></html>
