@@ -8,7 +8,7 @@ const pages = [
   'compound-interest.html','loan-calculator.html','monthly-budget.html',
   'savings-goal.html','emergency-fund.html','debt-payoff.html',
   'mortgage-calculator.html','mortgage-refinance-calculator.html','auto-loan-calculator.html','heloc-calculator.html','credit-card-payoff.html',
-  'retirement-calculator.html','student-loan-payoff.html','net-worth-calculator.html','credit-card-minimum-payment.html','rent-vs-buy.html','cash-flow-planner.html','debt-to-income.html','rent-affordability.html','credit-utilization.html'
+  'retirement-calculator.html','student-loan-payoff.html','net-worth-calculator.html','credit-card-minimum-payment.html','rent-vs-buy.html','cash-flow-planner.html','debt-to-income.html','rent-affordability.html','credit-utilization.html','paycheck-calculator.html'
 ];
 const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain'};
 const server = http.createServer((req,res) => {
@@ -47,7 +47,7 @@ const server = http.createServer((req,res) => {
     const homeCards=await page.locator('.tool-card a[href]').count();
     if(homeCards<12) throw new Error('Homepage calculator navigation links missing: '+homeCards);
     const directHomeCards=await page.locator('#calculators .tool-grid > .tool-card').count();
-    if(directHomeCards!==20) throw new Error('Homepage must show 20 separate calculator cards; found '+directHomeCards);
+    if(directHomeCards!==21) throw new Error('Homepage must show 20 separate calculator cards; found '+directHomeCards);
 
     for(const file of pages){
       const response=await page.goto('http://127.0.0.1:4173/'+file);
@@ -67,6 +67,39 @@ const server = http.createServer((req,res) => {
     }
 
 
+    // 2026 Paycheck Calculator: IRS Pub. 15-T percentage-method and FICA known answers.
+    await page.goto('http://127.0.0.1:4173/paycheck-calculator.html');
+    const paycheckCalc=async(input)=>await page.evaluate(v=>window.calculatePaycheck2026(v),input);
+    const weekly=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(weekly.gross!==1000||weekly.federal!==78.08||weekly.social!==62||weekly.medicare!==14.5||weekly.net!==845.42) throw new Error('Paycheck weekly federal/FICA known answer mismatch: '+JSON.stringify(weekly));
+    const crossing=await paycheckCalc({mode:'salary',frequency:'biweekly',status:'single',step2:false,salary:208000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:180000,ytdMedicare:198000,postTax:0});
+    if(crossing.social!==279||crossing.medicare!==116||crossing.addMedicare!==54||crossing.net!==6064.31) throw new Error('Paycheck wage-base/Additional Medicare crossing mismatch: '+JSON.stringify(crossing));
+    const mfj=await paycheckCalc({mode:'salary',frequency:'weekly',status:'mfj',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(mfj.federal!==38.08) throw new Error('Paycheck MFJ schedule mismatch: '+JSON.stringify(mfj));
+    const hoh=await paycheckCalc({mode:'salary',frequency:'weekly',status:'hoh',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(hoh.federal!==57.46) throw new Error('Paycheck HOH schedule mismatch: '+JSON.stringify(hoh));
+    const exempt=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,exempt:true,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(exempt.federal!==0) throw new Error('2026 W-4 exemption should zero regular federal withholding');
+    const step3=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:2600,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(step3.federal!==28.08) throw new Error('Paycheck W-4 Step 3 credit mismatch: '+JSON.stringify(step3));
+    const step4=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:2600,step4b:0,step4c:10,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(step4.federal!==94.08) throw new Error('Paycheck W-4 Step 4(a)/(c) mismatch: '+JSON.stringify(step4));
+    const deduction=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:2600,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(deduction.federal!==72.08) throw new Error('Paycheck W-4 Step 4(b) mismatch: '+JSON.stringify(deduction));
+    const bracket=await paycheckCalc({mode:'salary',frequency:'monthly',status:'single',step2:false,salary:28500,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(bracket.adjustedAnnual!==19900||bracket.federal!==103.33) throw new Error('Paycheck federal bracket boundary mismatch: '+JSON.stringify(bracket));
+    const step2=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:true,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(step2.federal!==135.10) throw new Error('Paycheck W-4 Step 2 schedule mismatch: '+JSON.stringify(step2));
+    const retirement=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:100,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(retirement.federal!==66.08||retirement.social!==62||retirement.medicare!==14.5) throw new Error('Traditional 401(k) federal/FICA treatment mismatch: '+JSON.stringify(retirement));
+    const hourly=await paycheckCalc({mode:'hourly',frequency:'biweekly',status:'single',step2:false,salary:0,rate:25,hours:80,otHours:5,otRate:37.5,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(hourly.gross!==2187.5) throw new Error('Paycheck hourly/overtime gross mismatch: '+JSON.stringify(hourly));
+    await page.locator('#paycheck-mode').selectOption('hourly'); await page.locator('#paycheck-calc').click();
+    if((await page.locator('#paycheck-net').innerText()).trim().length===0) throw new Error('Paycheck UI did not render net pay');
+    await page.locator('#paycheck-hours').fill('-1'); await page.locator('#paycheck-calc').click();
+    if(!(await page.locator('#paycheck-error').innerText()).includes('non-negative')) throw new Error('Paycheck calculator should reject negative hours');
+    await page.locator('#paycheck-hours').fill('80'); await page.locator('#paycheck-calc').click();
+    console.log('PASS: 2026 paycheck W-4, FICA wage-base, Additional Medicare, 401(k), salary/hourly and validation checks.');
     // HELOC calculator: known-answer, zero-rate, invalid input, CLTV and mode-switch checks.
     await page.goto('http://127.0.0.1:4173/heloc-calculator.html');
     await page.locator('#heloc-calc').click();
@@ -881,7 +914,7 @@ const server = http.createServer((req,res) => {
     for(const href of ['about.html','contact.html','privacy.html','terms.html','disclaimer.html','editorial.html']){
       if(!homepageSource.includes('href="'+href+'"')) throw new Error('Homepage footer is missing '+href);
     }
-    if(!homepageSource.includes('20 useful calculators')) throw new Error('Homepage calculator count is not 20');
+    if(!homepageSource.includes('21 useful calculators')) throw new Error('Homepage calculator count is not 20');
     if(!homepageSource.includes('id="resources"')) throw new Error('Resources navigation target is missing');
     if(!homepageSource.includes('cash-flow-budget-guide.html')) throw new Error('Homepage is missing the cash-flow guide link');
     if(!homepageSource.includes('debt-to-income.html')) throw new Error('Homepage is missing the Debt-to-Income calculator link');
