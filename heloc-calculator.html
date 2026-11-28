@@ -151,7 +151,7 @@ function calculate(){
  const fees=upfront+annualFee*(Math.ceil((drawMonths+repayMonths)/12))+monthlyFee*(drawMonths+repayMonths);
  const totalCost=drawInterest+repaymentInterest+fees;
  const shock=repayment.payment-lastDrawPayment;
- $('heloc-draw-payment').textContent=money((balance*rate/1200)+(principalPerMonth)+monthlyFee);
+ $('heloc-draw-payment').textContent=money((balance*rate/1200)+Math.min(balance,principalPerMonth)+monthlyFee);
  $('heloc-repay-payment').textContent=money(repayment.payment+monthlyFee);
  $('heloc-payment-shock').textContent=(shock>=0?'+':'')+money(shock);
  $('heloc-total-cost').textContent=money(totalCost);
@@ -177,7 +177,7 @@ $('heloc-limit-calc').addEventListener('click',calculateLimit);
 $('heloc-draw-method').addEventListener('change',()=>{$('heloc-principal-wrap').hidden=$('heloc-draw-method').value!=='principal';});
 $('heloc-payment-mode').addEventListener('click',()=>{$('heloc-payment-panel').hidden=false;$('heloc-payment-panel').classList.remove('heloc-hidden');$('heloc-limit-panel').hidden=true;$('heloc-payment-mode').setAttribute('aria-pressed','true');$('heloc-limit-mode').setAttribute('aria-pressed','false');});
 $('heloc-limit-mode').addEventListener('click',()=>{$('heloc-payment-panel').hidden=true;$('heloc-limit-panel').hidden=false;$('heloc-limit-mode').setAttribute('aria-pressed','true');$('heloc-payment-mode').setAttribute('aria-pressed','false');calculateLimit();});
-$('heloc-use-limit').addEventListener('click',()=>{$('heloc-balance').value=num('heloc-home-value')*num('heloc-cltv')/100-num('heloc-first-mortgage')-num('heloc-other-liens');$('heloc-balance').value=Math.max(0,Number($('heloc-balance').value)).toFixed(2);$('heloc-payment-mode').click();calculate();$('heloc-balance').focus();});
+$('heloc-use-limit').addEventListener('click',()=>{calculateLimit();if($('heloc-limit-status').textContent)return;const estimated=Math.max(0,num('heloc-home-value')*num('heloc-cltv')/100-num('heloc-first-mortgage')-num('heloc-other-liens'));$('heloc-balance').value=estimated.toFixed(2);$('heloc-payment-mode').click();calculate();$('heloc-balance').focus();});
 $('heloc-currency').addEventListener('change',()=>{calculate();calculateLimit();});
 $('heloc-calc').click();
 })();
