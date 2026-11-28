@@ -283,3 +283,128 @@ For every future task, append:
 - [x] Verified `heloc-calculator.html` and the 38-URL sitemap are present on `main`.
 - [ ] Verify the published GitHub Pages deployment and live URL response. The GitHub Pages URL could not yet be independently fetched in this session; do not label it live until deployment is confirmed.
 - Live page target: https://barsulkhan.github.io/USAJIO/heloc-calculator.html.
+
+### 2026-11-28 — Paycheck Calculator research and specification (next opportunity)
+- Status: Research/specification complete; implementation not started or authorized.
+- Scope: independent research branch while HELOC PR #88 CI runs; no HELOC files, test runs or deployment were changed.
+- Branch: `research/paycheck-calculator-2026-11-28`.
+- [x] Reviewed default-branch homepage, sitemap, calculator inventory and handoff. No dedicated paycheck/payroll/salary calculator exists in the 37-URL sitemap. Weekly Cash Flow planner is related but serves cash-flow timing, not gross-to-net withholding.
+- [x] Researched keyword demand. KWS Trends (2026-10-28): paycheck calculator approx. 550,000 US searches/month, SEO difficulty 70/100, CPC estimate $8.58; Texas paycheck calculator 45,000 / KD26 / CPC $8.75; salary paycheck calculator 37,000 / KD65 / CPC $3.02. These are third-party estimates, not unique audience or revenue. India head-term demand is reported around 260 searches/month.
+- [x] Reviewed competitor feature sets: ADP salary/hourly tools and PaycheckCity salary/hourly/bonus/net-to-gross, state/local withholding, W-4 and deductions.
+- [x] Researched official 2026 payroll sources: IRS Publication 15-T and 505; SSA 2026 Social Security wage base $184,500, employee Social Security 6.2%, Medicare 1.45%, and Additional Medicare context.
+- [x] Specified salary/hourly modes, pay frequencies, W-4 inputs, classified pre-tax/post-tax deductions, YTD wage-base handling, outputs, formula architecture, SEO outline, source matrix requirements and detailed QA/privacy acceptance criteria.
+- [x] Explicitly documented launch gate: do not claim all-50-state coverage or publish state withholding estimates until each jurisdiction's official 2026 data is source-verified and automated regression tested. Federal withholding must follow Pub. 15-T rather than simple marginal-bracket approximations.
+- [x] Created [PAYCHECK_RESEARCH.md](https://github.com/barsulkhan/USAJIO/blob/research/paycheck-calculator-2026-11-28/PAYCHECK_RESEARCH.md).
+- [x] Opened [Draft PR #89](https://github.com/barsulkhan/USAJIO/pull/89) for review of the research/specification; no calculator implementation included.
+- RPM note: broad tax/payroll planning range remains US $4–$12 and India $0.45–$1.30 per 1,000 pageviews only; not paycheck-specific verified RPM and not actual USAJIO earnings. $8.58 CPC is advertiser-side, not publisher RPM.
+- [ ] Owner review/approval of product scope and state coverage approach.
+- [ ] Build official state withholding source matrix for 50 states + DC and locality coverage.
+- [ ] Only after approval/data readiness: implement calculator on a separate feature branch, write tests, run QA and open a draft PR. No live deployment without owner approval.
+- Relationship to current work: HELOC PR #88 remains separate, draft/open/unmerged; its Browser QA and Lighthouse runs are still independently pending.
+
+
+### 2026-11-28 — Paycheck state withholding source matrix (research continuation)
+- Status: Initial official-source register created; not sufficient for state-tax implementation.
+- Added [PAYCHECK_STATE_SOURCE_MATRIX_2026.md](https://github.com/barsulkhan/USAJIO/blob/research/paycheck-calculator-2026-11-28/PAYCHECK_STATE_SOURCE_MATRIX_2026.md) on branch `research/paycheck-calculator-2026-11-28`.
+- Created a complete 50-state + DC inventory and explicit evidence statuses. Four jurisdictions have captured 2026 official source material: California EDD, Illinois Department of Revenue, New York State (including NYC and Yonkers publication references), and Ohio Department of Taxation.
+- Captured source facts: California Method A wage-bracket / Method B exact-calculation distinction; Illinois IL-700-T effective Jan. 1, 2026 and 4.95% withholding rate/formula; NYS/NYC/Yonkers 2026 withholding publications effective Jan. 1, 2026; Ohio new tables effective Aug. 1, 2026.
+- Remaining 47 jurisdictions are explicitly marked pending official source discovery. “No income tax” is not inferred for any state, and no state formula is considered implementation-ready until extracted and regression-tested.
+- Local taxes and employee payroll programs (paid leave, disability, unemployment, long-term care, transit, municipal/occupational taxes) are separately flagged for validation; no all-state or locality coverage claim is authorized.
+- Official federal reference reaffirmed: IRS Pub. 15-T (2026) must be followed for federal withholding; SSA wage base/FICA references remain separate from state withholding.
+- CI recheck at this update: Browser QA run 46175085539 and Lighthouse run 46175085453 still report in_progress; no final QA conclusion available.
+- Commit: `c5988904258b36aee72028bd77e75374325adde8`.
+- Next: continue primary-source discovery for the remaining states in batches; extract and test state methods only after each source is captured. Owner approval remains required before calculator implementation. No production code, sitemap, merge or deployment changes were made.
+
+
+#### Expanded primary-source discovery — 2026-11-28
+- [x] Expanded the state source matrix using linked state revenue/tax agency publications and official state-government sources.
+- [x] Added or corrected 2026 source records for Alabama, Arkansas (2026 employer instructions/tables), Arizona, Colorado, Connecticut, DC, Florida, Georgia, Hawaii, Idaho, Indiana, Iowa, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota paid-leave, Mississippi, Missouri, Montana, Nebraska, New Jersey payroll programs, New Mexico, North Carolina, North Dakota, Oklahoma, Oregon, Pennsylvania local tax lookup, Rhode Island tax thresholds, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington paid-leave/WA Cares, West Virginia and Wisconsin.
+- [x] Added official no-wage-income-tax evidence leads for Florida, Nevada, New Hampshire and Tennessee; Alaska and Wyoming still need direct final authority confirmation.
+- [x] Explicitly flagged stale/partial or inaccessible sources rather than claiming verified 2026 calculation support: Delaware employer guide still references older table year; Kansas KW-100 page says effective July 1, 2024; Arizona/Maine/Massachusetts official URLs return 403 in the reader; Hawaii statute source 403; New Mexico official PDF content type unreadable; Virginia source timed out; Alaska/Wyoming authority evidence incomplete.
+- [ ] Extract 2026 algorithms/tables and independent known-answer tests for each enabled state; source links alone do not satisfy accuracy acceptance.
+- [ ] Confirm all employee payroll deductions and locality coverage separately (e.g. municipal occupational/EIT, paid leave, disability, transit, UI, WA Cares).
+- [ ] Continue final direct-source discovery for Alaska, Delaware current-year tables, Kansas current-year rate version and Wyoming.
+- Matrix commit: `bf84dbdf9b2aded22233bd462ab8f9dbabd21409`.
+- No paycheck calculator implementation, sitemap, homepage or production changes.
+
+
+#### HELOC PR #88 final diff review — 2026-11-28
+- [x] Reviewed the complete PR diff; all 10 changed files are within the approved HELOC scope: calculator page, homepage card, sitemap, inbound mortgage/refinance links, browser QA assertions, mobile/desktop Lighthouse URL configs, HELOC research report and project work log.
+- [x] No unrelated application files or production deployment changes found.
+- [ ] Await Lighthouse mobile/desktop run #173 and latest-head Browser QA run #197 before final readiness decision.
+- [ ] Owner review/merge approval still required; PR #88 remains draft/open/unmerged.
+
+
+#### Additional 2026 state-source verification — 2026-11-28
+- [x] Rechecked official Delaware Division of Revenue pages. The 2026 lookback page verifies employer remittance filing-frequency thresholds only; the employee wage-bracket withholding tables still identify an effective date of January 1, 2025. No 2026 employee table accepted.
+- [x] Rechecked Kansas DOR KW-100. The live official guide contains a method and allowance values, but no clearly verified 2026 effective-date revision was found; keep it out of the verified-source set.
+- [x] Rechecked Alaska and Wyoming official-source leads. No direct current employer withholding guide / tax-authority confirmation adequate to establish wage withholding treatment was captured; neither jurisdiction may be assumed to have zero state withholding.
+- [x] Updated [PAYCHECK_STATE_SOURCE_MATRIX_2026.md](https://github.com/barsulkhan/USAJIO/blob/research/paycheck-calculator-2026-11-28/PAYCHECK_STATE_SOURCE_MATRIX_2026.md) with the evidence distinction and source links.
+- [ ] Obtain direct agency confirmation/current-year employer publications for Alaska, Delaware, Kansas and Wyoming.
+- [ ] Extract and independently test state withholding methods, filing-status/pay-frequency rules, local taxes and employee payroll deductions before enabling any state.
+- Evidence: Delaware 2026 lookback thresholds https://revenue.delaware.gov/business-tax-forms/lookback-period/ ; Delaware withholding tables https://revenue.delaware.gov/employers-guide-withholding-tables/ ; Kansas KW-100 https://www.ksrevenue.gov/kw100.html ; Wyoming DOR https://revenue.wyo.gov/.
+- No paycheck calculator code, homepage, sitemap, live site, merge or deployment changes.
+
+
+#### Alaska and Wyoming official no-wage-income-tax evidence — 2026-11-28
+- [x] Alaska: verified the Alaska Office of the State Assessor Tax Facts page (revised Nov. 4, 2026), which explicitly states there is no personal state income tax. This only clears state wage-income-tax withholding; UI and other payroll programs remain separate.
+- [x] Wyoming: verified the Wyoming State Auditor's 2025 ACFR Note 1, which explicitly states Wyoming does not impose income, earnings or other taxes based on wages or other income. This only clears state wage-income-tax withholding; employee payroll programs remain separate.
+- [x] Updated the matrix with official evidence and retained separate payroll-program gates.
+- [ ] Delaware 2026 employee withholding table and Kansas current-year effective schedule remain unverified.
+- Sources: https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts ; https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf.
+- No paycheck calculator code or public website content changes.
+
+### 2026-11-28 — Paycheck state-source recheck (Delaware/Kansas)
+- Status: Research update committed; 2026 source-version confirmation remains blocked.
+- Files: `PAYCHECK_STATE_SOURCE_MATRIX_2026.md` on research branch.
+- Change: documented Kansas KW-100 current official method and its July 1, 2024 effective-date label; documented Delaware's official payroll-period table index without asserting 2026 revision.
+- Validation: current official agency pages reviewed; no formula regression tests or 2026 schedule certification completed.
+- Research commit: `0d374336eb88f42dd26bcc50df5b0eeaef84098e`.
+- PR: #89 (draft, research only).
+- Follow-up: obtain current-year agency confirmation and known-answer test fixtures; do not implement/merge/publish paycheck calculator without owner approval and validated sources. HELOC live GitHub Pages URL remains unverified from this session's web reader.
+
+
+### 2026-11-29 — Delaware withholding table PDF audit
+- [x] Inspected the actual weekly and semi-monthly PDFs linked from Delaware DOR's current employer withholding-table index; both state “EFFECTIVE JANUARY 1, 2000”. The live index therefore links legacy tables, not a verified 2026 schedule.
+- [x] Distinguished the 2026 lookback/remittance thresholds from employee wage-withholding calculation; the former do not establish current employee tax tables.
+- [x] Updated `PAYCHECK_STATE_SOURCE_MATRIX_2026.md` on the research branch to explicitly block Delaware implementation pending written DOR confirmation or a current table.
+- [ ] Obtain Delaware DOR confirmation/current publication and Kansas DOR confirmation that the July 1, 2024 KW-100 remains valid for 2026 (or a newer 2026 schedule).
+- [ ] Build and independently verify known-answer fixtures only after the current jurisdictional method and tables are established.
+- Evidence: https://revenuefiles.delaware.gov/docs/weekly.pdf ; https://revenuefiles.delaware.gov/docs/semi-mth.pdf ; https://revenue.delaware.gov/employers-guide-withholding-tables/ ; https://ksrevenue.gov/kw100.html.
+- Research commit: `25c8d094efb40134dbe94ad7740c0fd5d34460a7`. No calculator code, sitemap, homepage, production, merge or deployment changes.
+
+
+### 2026-11-29 — Kansas withholding guide effective-date clarification
+- [x] Rechecked the official KW-100 HTML and PDF. The landing page labels overall withholding rates effective July 1, 2024, while the PDF's percentage-method tables separately retain a January 1, 2021 effective-date note.
+- [x] Located Kansas FY2026 Circular 26-P-014; it is explicitly for federal withholding tables, not Kansas state withholding, so it does not close the state-source gap.
+- [ ] Obtain Kansas DOR confirmation that the current KW-100 state withholding schedules remain valid for wages paid in 2026, or obtain a 2026 replacement.
+- Evidence: https://ksrevenue.gov/kw100.html ; https://www.ksrevenue.gov/pdf/kw100.pdf ; https://admin.ks.gov/offices/accounts-reports/informational-messages-and-circulars/payroll-circulars/p-fy-2026a.
+- Matrix commit: `b7a3cbf1320badf0406b09f0ddd92a9deba19046`. No calculator code or production changes.
+
+
+### 2026-11-29 — Delaware DOR source reconciliation (second pass)
+- [x] Compared the standalone withholding-table index with the detailed employer regulations page. The standalone index links PDFs titled `2000-WIT.PDF` with 2000 effective-date content.
+- [x] The regulations page §24 separately labels its table series “Effective January 1, 2025 (No changes from January 1, 2014)” and links PDFs titled “WITHHOLDING TY 2014.xls” (including weekly16.pdf and semi-mth16.pdf).
+- [x] Section 17 provides an annualized calculation method and a 2025 tax computation table, but surrounding standard-deduction/exemption-credit text contains older parameter values. The source set is mixed-vintage and internally inconsistent; this is not a clean 2026 implementation spec.
+- [ ] Request written DOR confirmation of the operative 2026 withholding method/tables and all parameters (standard deduction, credits/allowances, rounding, nonresident calculation).
+- [ ] Keep Delaware out of supported state calculations until the conflict is resolved and known-answer tests pass.
+- Evidence: https://revenue.delaware.gov/employers-guide-withholding-tables/ ; https://revenue.delaware.gov/employers-guide-withholding-regulations-employers-duties/ ; https://revenuefiles.delaware.gov/docs/weekly.pdf ; https://revenuefiles.delaware.gov/docs/weekly16.pdf ; https://revenuefiles.delaware.gov/docs/semi-mth16.pdf.
+- Matrix commit: `cbb719862724601f776c49768793c593fd7c7cd6`. No calculator code or production changes.
+
+
+### 2026-11-29 — Official withholding arithmetic fixtures (research only)
+- [x] Extracted the Kansas DOR KW-100 semi-monthly example: $2,000 gross, married, three allowances, one dependent; allowance $860; net wage $1,140; 5.2% over $343 = $41.44, optionally rounded to $41 under the guide's whole-dollar rule.
+- [x] Independently recomputed the Delaware DOR Section 17 weekly example: $25,000 annualized gross less $3,250 standard deduction = $21,750 taxable; tax $832; less one $110 exemption credit = $722 annual; divide by 52 = $13.88 weekly.
+- [x] Added `PAYCHECK_KNOWN_ANSWER_FIXTURES.md` with inputs, intermediate values, expected outputs, source vintages and implementation guardrails.
+- [ ] Kansas fixture is sourced from a schedule labelled effective July 1, 2024; obtain confirmation of 2026 applicability before converting it to a 2026 regression test.
+- [ ] Delaware fixture reproduces a 2025-labelled tax table but mixed-vintage deductions/credits and conflicting linked table PDFs; obtain DOR confirmation of 2026 method/parameters before regression-test certification.
+- [ ] Expand source-derived fixtures only for jurisdictions with authoritative, current-year schedules and clear computation methods.
+- Fixture file commit: `a046550a595bd6eeac0b97c2085ae10715317767`. No production calculator code or live-site changes.
+
+
+### 2026-11-29 — Arithmetic fixture verification and merge preparation
+- [x] Independently recalculated both documented known-answer fixtures using decimal arithmetic (no binary floating-point): Kansas allowance $860.00, net wage $1,140.00, withholding $41.44; Delaware annual tax after credit $722.00 and weekly withholding $13.88.
+- [x] Reviewed PR scope: documentation only (PAYCHECK_RESEARCH.md, PAYCHECK_STATE_SOURCE_MATRIX_2026.md, PAYCHECK_KNOWN_ANSWER_FIXTURES.md, PROJECT_WORK_LOG.md); no calculator source, homepage, sitemap, or production files.
+- [x] Rebased the research artifact set onto latest main via a clean branch to avoid the stale work-log conflict from the original research branch.
+- [ ] This arithmetic check validates transcription/math only. No browser, UI, tax engine, current-year jurisdictional validity, or production behavior tests exist because no calculator implementation is included.
+- [ ] Keep Kansas/Delaware out of 2026 supported jurisdiction scope until agency confirms operative 2026 parameters; full source matrix remains research-only.
