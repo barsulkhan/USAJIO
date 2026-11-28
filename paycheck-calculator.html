@@ -71,6 +71,7 @@
 <label>Step 4(a) other annual income ($)<input id="paycheck-step4a" type="number" min="0" step=".01" value="0"></label>
 <label>Step 4(b) annual deductions ($)<input id="paycheck-step4b" type="number" min="0" step=".01" value="0"></label>
 <label>Step 4(c) extra withholding per paycheck ($)<input id="paycheck-step4c" type="number" min="0" step=".01" value="0"></label>
+<label class="checkbox-label"><span>2026 W-4 — claim exemption from federal withholding (only if eligible)</span><input id="paycheck-exempt" type="checkbox"></label>
 </div>
 <p class="paycheck-small">The IRS percentage method annualizes this paycheck. Step 4(b) is an annual amount; Step 4(c) is a per-paycheck amount. Use your current 2026 Form W-4.</p>
 </div>
@@ -152,7 +153,7 @@ function calculatePaycheck2026(v){
  const baseAdjustment=v.step2?0:(v.status==='mfj'?12900:8600);
  const adjustedAnnual=Math.max(0,fitWages*periods+v.step4a-v.step4b-baseAdjustment);
  const schedule=annualTax(adjustedAnnual,BASE[v.status][v.step2?'step2':'standard']);
- const federal=round(Math.max(0,(schedule-v.step3)/periods)+v.step4c);
+ const federal=v.exempt?0:round(Math.max(0,(schedule-v.step3)/periods)+v.step4c);
  const ssTaxable=Math.min(gross,Math.max(0,184500-v.ytdSS));
  const social=round(ssTaxable*.062);
  const medicare=round(gross*.0145);
@@ -168,7 +169,7 @@ window.calculatePaycheck2026=calculatePaycheck2026;
 const $=id=>document.getElementById(id);
 function read(){
  const mode=$('paycheck-mode').value;
- return {mode,frequency:$('paycheck-frequency').value,status:$('paycheck-status').value,step2:$('paycheck-step2').checked,
+ return {mode,frequency:$('paycheck-frequency').value,status:$('paycheck-status').value,step2:$('paycheck-step2').checked,exempt:$('paycheck-exempt').checked,
  salary:Number($('paycheck-salary').value),rate:Number($('paycheck-rate').value),hours:Number($('paycheck-hours').value),otHours:Number($('paycheck-ot-hours').value),otRate:Number($('paycheck-ot-rate').value),
  k401:Number($(mode==='salary'?'paycheck-401k':'paycheck-401k-hourly').value),step3:Number($('paycheck-step3').value),step4a:Number($('paycheck-step4a').value),step4b:Number($('paycheck-step4b').value),step4c:Number($('paycheck-step4c').value),ytdSS:Number($('paycheck-ytd-ss').value),ytdMedicare:Number($('paycheck-ytd-medicare').value),postTax:Number($('paycheck-posttax').value)};
 }
