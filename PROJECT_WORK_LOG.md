@@ -222,6 +222,8 @@ For every future task, append:
 - [x] Added an original US-focused HELOC guide: draw/repayment mechanics, variable-rate risk, payment shock, fees, HELOC vs home-equity loan vs cash-out refinance, foreclosure risk, tax caveat, FAQs, methodology and CFPB/IRS primary sources.
 - [x] Added SEO title, description, canonical, Open Graph/Twitter metadata, H1, relevant internal links and reviewed date.
 - [x] Added a homepage calculator card (catalog count 20) and sitemap entry (38 URLs).
+- [x] Added inbound links from the mortgage and mortgage-refinance calculators.
+- [x] Added the HELOC URL to both mobile and desktop Lighthouse CI profiles so performance audits include the new page.
 - [x] Extended `tests/browser-qa.cjs` with HELOC page navigation, known-answer checks ($354.17 initial draw payment; $433.91 repayment payment; $208.33 zero-rate repayment), negative-rate rejection, CLTV available-line and zero-floor checks, and mode switching.
 - Validation performed so far: repository source and test assertions reviewed; independent amortization formula checked for default and 0% cases. Automated Playwright/axe and Lighthouse jobs have not yet run. Do not mark QA passed until CI evidence is available.
 - Files: `heloc-calculator.html`, `index.html`, `sitemap.xml`, `tests/browser-qa.cjs`, `HELOC_RESEARCH.md`.
