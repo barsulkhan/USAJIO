@@ -434,3 +434,18 @@ For every future task, append:
 
 - [x] Added the 2026 Form W-4 federal-withholding exemption checkbox (for eligible users only); regular-wage federal withholding is set to zero when selected. This does not remove FICA withholding.
 - [x] Added a regression assertion for the exemption checkbox.
+
+
+### 2026-11-29 — Paycheck Calculator federal/FICA MVP merged
+- Status: Merged after all required PR-head CI checks passed; live deployment verification pending.
+- PR: https://github.com/barsulkhan/USAJIO/pull/91 (squash merged).
+- Feature branch: `feature/paycheck-calculator-federal-2026`; tested head `23ec7661442e1349a674dbdc47eed661ab5e1ec2`.
+- Merge commit: `a6f4d29c06068ffc8de0746ec927320044502453`.
+- Files: `paycheck-calculator.html`, `index.html`, `sitemap.xml`, `lighthouserc.desktop.json`, `lighthouserc.mobile.json`, `tests/browser-qa.cjs`, `PROJECT_WORK_LOG.md`.
+- [x] Browser QA #206 passed: https://github.com/barsulkhan/USAJIO/actions/runs/46177682116. Includes 12 calculator known-answer/edge-case checks, privacy checks, Finance Workspace checks, responsive/keyboard checks, 39-page SEO/link audit and zero axe WCAG 2.1 A/AA violations.
+- [x] Lighthouse #184 passed on both Desktop and Mobile: https://github.com/barsulkhan/USAJIO/actions/runs/46177682152.
+- [x] PR marked ready and squash-merged only after both workflows succeeded.
+- [x] MVP scope is Federal + employee FICA only. State/city/local income tax, state disability and paid-leave payroll programs are explicitly excluded; not an all-state calculator.
+- [ ] Verify GitHub Pages deployment workflow for merge commit and fetch the live calculator URL before claiming it is live.
+- [ ] Continue official state/local source verification. Delaware 2026 employee withholding tables and Kansas 2026 applicability remain unconfirmed; do not enable unsupported jurisdictions or imply zero withholding.
+- [ ] Extract and implement state/local methods only after current-year agency evidence and source-derived regression fixtures are available.
