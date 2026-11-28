@@ -308,3 +308,13 @@ For every future task, append:
 - [ ] Obtain Kansas DOR confirmation that the current KW-100 state withholding schedules remain valid for wages paid in 2026, or obtain a 2026 replacement.
 - Evidence: https://ksrevenue.gov/kw100.html ; https://www.ksrevenue.gov/pdf/kw100.pdf ; https://admin.ks.gov/offices/accounts-reports/informational-messages-and-circulars/payroll-circulars/p-fy-2026a.
 - Matrix commit: `b7a3cbf1320badf0406b09f0ddd92a9deba19046`. No calculator code or production changes.
+
+
+### 2026-11-29 — Delaware DOR source reconciliation (second pass)
+- [x] Compared the standalone withholding-table index with the detailed employer regulations page. The standalone index links PDFs titled `2000-WIT.PDF` with 2000 effective-date content.
+- [x] The regulations page §24 separately labels its table series “Effective January 1, 2025 (No changes from January 1, 2014)” and links PDFs titled “WITHHOLDING TY 2014.xls” (including weekly16.pdf and semi-mth16.pdf).
+- [x] Section 17 provides an annualized calculation method and a 2025 tax computation table, but surrounding standard-deduction/exemption-credit text contains older parameter values. The source set is mixed-vintage and internally inconsistent; this is not a clean 2026 implementation spec.
+- [ ] Request written DOR confirmation of the operative 2026 withholding method/tables and all parameters (standard deduction, credits/allowances, rounding, nonresident calculation).
+- [ ] Keep Delaware out of supported state calculations until the conflict is resolved and known-answer tests pass.
+- Evidence: https://revenue.delaware.gov/employers-guide-withholding-tables/ ; https://revenue.delaware.gov/employers-guide-withholding-regulations-employers-duties/ ; https://revenuefiles.delaware.gov/docs/weekly.pdf ; https://revenuefiles.delaware.gov/docs/weekly16.pdf ; https://revenuefiles.delaware.gov/docs/semi-mth16.pdf.
+- Matrix commit: `cbb719862724601f776c49768793c593fd7c7cd6`. No calculator code or production changes.
