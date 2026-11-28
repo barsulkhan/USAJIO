@@ -300,3 +300,11 @@ For every future task, append:
 - [ ] Build and independently verify known-answer fixtures only after the current jurisdictional method and tables are established.
 - Evidence: https://revenuefiles.delaware.gov/docs/weekly.pdf ; https://revenuefiles.delaware.gov/docs/semi-mth.pdf ; https://revenue.delaware.gov/employers-guide-withholding-tables/ ; https://ksrevenue.gov/kw100.html.
 - Research commit: `25c8d094efb40134dbe94ad7740c0fd5d34460a7`. No calculator code, sitemap, homepage, production, merge or deployment changes.
+
+
+### 2026-11-29 — Kansas withholding guide effective-date clarification
+- [x] Rechecked the official KW-100 HTML and PDF. The landing page labels overall withholding rates effective July 1, 2024, while the PDF's percentage-method tables separately retain a January 1, 2021 effective-date note.
+- [x] Located Kansas FY2026 Circular 26-P-014; it is explicitly for federal withholding tables, not Kansas state withholding, so it does not close the state-source gap.
+- [ ] Obtain Kansas DOR confirmation that the current KW-100 state withholding schedules remain valid for wages paid in 2026, or obtain a 2026 replacement.
+- Evidence: https://ksrevenue.gov/kw100.html ; https://www.ksrevenue.gov/pdf/kw100.pdf ; https://admin.ks.gov/offices/accounts-reports/informational-messages-and-circulars/payroll-circulars/p-fy-2026a.
+- Matrix commit: `b7a3cbf1320badf0406b09f0ddd92a9deba19046`. No calculator code or production changes.
