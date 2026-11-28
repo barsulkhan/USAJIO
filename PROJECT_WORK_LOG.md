@@ -212,6 +212,78 @@ For every future task, append:
 - Follow-up: proceed to implementation only after user confirms the detailed feature/formula specification; then create page, tests and QA in a reviewable branch/PR.
 
 
+### 2026-11-28 — HELOC calculator implementation (review branch)
+- Status: Implemented on feature branch; automated CI and owner review pending. Not deployed.
+- Authorization: user approved the full scope — calculator, guide, SEO, responsive design and testing — on 2026-11-28.
+- Branch: `feature/heloc-calculator-2026-11-28`.
+- [x] Created `heloc-calculator.html` with responsive payment and borrowing-limit modes.
+- [x] Implemented draw-period interest-only and fixed monthly principal scenarios, fully amortizing repayment, zero-rate formula, payment-shock comparison, +1/+2/+3 percentage-point rate stress test, entered fee totals, and first 24 monthly repayment rows.
+- [x] Implemented borrowing-limit estimate using home value × user-entered CLTV minus first mortgage and other liens; available line is floored at zero. Clearly states this is not lender approval and does not assume a universal CLTV threshold.
+- [x] Aligned payment-shock calculation so recurring monthly fees are included consistently in both draw and repayment payments; upfront and annual fees remain excluded from the monthly shock comparison.
+- [x] Added an original US-focused HELOC guide: draw/repayment mechanics, variable-rate risk, payment shock, fees, HELOC vs home-equity loan vs cash-out refinance, foreclosure risk, tax caveat, FAQs, methodology and CFPB/IRS primary sources.
+- [x] Added SEO title, description, canonical, Open Graph/Twitter metadata, H1, relevant internal links and reviewed date.
+- [x] Added a homepage calculator card (catalog count 20) and sitemap entry (38 URLs).
+- [x] Added inbound links from the mortgage and mortgage-refinance calculators.
+- [x] Added the HELOC URL to both mobile and desktop Lighthouse CI profiles so performance audits include the new page.
+- [x] Extended `tests/browser-qa.cjs` with HELOC page navigation, known-answer checks ($354.17 initial draw payment; $433.91 repayment payment; $208.33 zero-rate repayment), negative-rate rejection, CLTV available-line and zero-floor checks, principal-plus-interest draw balance, recurring-fee payment-shock consistency, and mode switching.
+- Validation: independent amortization formula checked for default and 0% cases. First PR Browser QA run #179 executed the calculator known-answer checks and reached the mobile keyboard test; it failed because the keyboard assertion called `.innerText()` on both HELOC result panels (strict-mode ambiguity), not because a calculation assertion failed. Fixed the assertion to inspect the first result panel in commit `955e040f9d6f4d311d0f35a3f6bc42f59b6669fb`. A clean rerun on the latest branch is still required; axe/Lighthouse remain unverified.
+- Files: `heloc-calculator.html`, `index.html`, `mortgage-calculator.html`, `mortgage-refinance-calculator.html`, `sitemap.xml`, `tests/browser-qa.cjs`, `lighthouserc.mobile.json`, `lighthouserc.desktop.json`, `HELOC_RESEARCH.md`, `PROJECT_WORK_LOG.md`.
+- Commits: page `ec9f5706e82fcc5beb0a369f4f2f007b8577cd0e`; homepage `5a8edd0ce7111ab0a077b4f8ec530f848884eb31`; browser tests `15be4879fc594afae9f9aa418b603f7859ca56ac`; sitemap `9f56486bfd36beceb4d1f091af582a2c5f067c62`; research status update recorded in GitHub response.
+- PR: [Draft PR #88](https://github.com/barsulkhan/USAJIO/pull/88); remains open and unmerged.
+- Pending: rerun CI/browser QA and fix any failures; run Lighthouse mobile/desktop on the latest code; inspect 320px layout and keyboard/axe findings; final diff review; keep PR #88 draft until checks are clean and owner review/merge approval is received. No deployment.
+- Owner-dependent outside this feature: custom-domain purchase/connection and Search Console sitemap/indexing actions; dedicated USAJIO GA4 and AdSense setup (never reuse infojano.com GA4); manual Search Console indexing requests.
+
+
+#### Final pre-review CI queue — 2026-11-28
+- Status: Latest source bundle committed; verification is queued, not yet passed.
+- Latest branch head: `36797708feb94db27a7cfce4aa242e3fed0f486b`.
+- Browser QA run #190: https://github.com/barsulkhan/USAJIO/actions/runs/46174761599 — queued.
+- Lighthouse run #168 (mobile + desktop matrix): https://github.com/barsulkhan/USAJIO/actions/runs/46174761572 — queued.
+- The latest workflow event uses the current calculator logic, fee-consistency correction, responsive test fix, and mobile/desktop Lighthouse URL configurations.
+- Pending until these runs complete: review logs, fix any failures, verify accessibility and Lighthouse reports, then update this log and Issue #85 with exact outcomes. PR #88 remains draft/open/unmerged; no deployment.
+
+
+#### Accessibility QA finding and fix — 2026-11-28
+- Browser QA run #190 completed with failure at axe WCAG 2.1 A/AA checks on `heloc-calculator.html`.
+- Finding: 8 low-contrast text nodes (helper labels, result-card captions and calculator disclaimer) measured 4.47–4.48:1, just below the 4.5:1 minimum. Calculation assertions and earlier keyboard/responsive checks were reached; do not call the run passed.
+- [x] Darkened those supporting text colors to `#4f6073` in commit `f53649104fb0b553f749b220b4d76449ecbe7f47`.
+- [ ] Rerun Browser QA / axe on the latest commit and verify zero WCAG 2.1 A/AA violations.
+- [ ] Review mobile and desktop Lighthouse results; latest performance audit was still in progress at the time of this log update.
+
+
+#### Final Browser QA result — 2026-11-28
+- [x] Browser QA run #193 passed on the PR #88 merge ref `ade5412d3c48ffa54c2ecbf14035fd1a64ae8df7`, which includes HELOC contrast-fix commit `f53649104fb0b553f749b220b4d76449ecbe7f47`.
+- [x] Browser log confirms: 12 calculator known-answer/edge-case checks; financial-data privacy checks; Finance Workspace CRUD/local persistence; 10 responsive widths and keyboard checks; monthly planner checks; 38 indexable HTML pages, metadata/sitemap/robots/internal-link checks; axe audit `[]` (zero WCAG 2.1 A/AA violations).
+- [ ] Lighthouse mobile/desktop run #171 still in progress at this update; no Lighthouse result recorded yet.
+- [ ] Final PR diff review remains pending.
+- No merge or deployment.
+
+
+#### Latest-head CI rerun — 2026-11-28
+- After the work-log-only update advanced PR #88 head to `1ecc12a1a5d9753ae8e53ae0f3a9482137b5c764`, GitHub Actions automatically started fresh PR checks against that exact latest head.
+- [ ] Browser QA run #195: https://github.com/barsulkhan/USAJIO/actions/runs/46175284227 (in progress at update).
+- [ ] Lighthouse run #173 mobile + desktop: https://github.com/barsulkhan/USAJIO/actions/runs/46175284301 (both jobs in progress at update).
+- Earlier Browser QA #193 passed on code-equivalent merge ref `ade5412`; latest-head rerun is kept pending so the PR's newest commit has its own evidence.
+- No merge or deployment.
+
+
+#### Latest-head Browser QA confirmation — 2026-11-28
+- [x] Browser QA run #195 completed successfully on latest PR #88 head `62720f926cde87ff1180a636ec52bff7a250fbf1`. [Run](https://github.com/barsulkhan/USAJIO/actions/runs/46175284227).
+- [x] Browser QA run #195 passed; earlier #193 also passed on the code-equivalent prior merge ref.
+- [ ] Lighthouse run #173 mobile and desktop remains in progress; await scores/artifacts before marking performance audit complete.
+- [ ] Final PR diff review remains the last manual review gate.
+- No merge or deployment.
+
+
+### HELOC calculator release — 2026-11-28
+- [x] PR #88 merged to `main` using squash merge after all latest-head QA gates passed: https://github.com/barsulkhan/USAJIO/pull/88.
+- [x] Merge commit: `190e25bb852753193b5f71310e725ce5744663a1`.
+- [x] Browser QA #197 passed: https://github.com/barsulkhan/USAJIO/actions/runs/46175458289.
+- [x] Lighthouse #175 Desktop and Mobile passed: https://github.com/barsulkhan/USAJIO/actions/runs/46175458161. HELOC scores: Desktop 100/100/100/100 and Mobile 100/100/100/100 (Performance/Accessibility/Best Practices/SEO).
+- [x] Verified `heloc-calculator.html` and the 38-URL sitemap are present on `main`.
+- [ ] Verify the published GitHub Pages deployment and live URL response. The GitHub Pages URL could not yet be independently fetched in this session; do not label it live until deployment is confirmed.
+- Live page target: https://barsulkhan.github.io/USAJIO/heloc-calculator.html.
+
 ### 2026-11-28 — Paycheck Calculator research and specification (next opportunity)
 - Status: Research/specification complete; implementation not started or authorized.
 - Scope: independent research branch while HELOC PR #88 CI runs; no HELOC files, test runs or deployment were changed.
