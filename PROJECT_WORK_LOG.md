@@ -223,6 +223,7 @@ For every future task, append:
 - [x] Specified salary/hourly modes, pay frequencies, W-4 inputs, classified pre-tax/post-tax deductions, YTD wage-base handling, outputs, formula architecture, SEO outline, source matrix requirements and detailed QA/privacy acceptance criteria.
 - [x] Explicitly documented launch gate: do not claim all-50-state coverage or publish state withholding estimates until each jurisdiction's official 2026 data is source-verified and automated regression tested. Federal withholding must follow Pub. 15-T rather than simple marginal-bracket approximations.
 - [x] Created [PAYCHECK_RESEARCH.md](https://github.com/barsulkhan/USAJIO/blob/research/paycheck-calculator-2026-11-28/PAYCHECK_RESEARCH.md).
+- [x] Opened [Draft PR #89](https://github.com/barsulkhan/USAJIO/pull/89) for review of the research/specification; no calculator implementation included.
 - RPM note: broad tax/payroll planning range remains US $4–$12 and India $0.45–$1.30 per 1,000 pageviews only; not paycheck-specific verified RPM and not actual USAJIO earnings. $8.58 CPC is advertiser-side, not publisher RPM.
 - [ ] Owner review/approval of product scope and state coverage approach.
 - [ ] Build official state withholding source matrix for 50 states + DC and locality coverage.
