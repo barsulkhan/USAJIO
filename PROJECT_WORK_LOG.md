@@ -273,3 +273,13 @@ For every future task, append:
 - [ ] Lighthouse run #173 mobile and desktop remains in progress; await scores/artifacts before marking performance audit complete.
 - [ ] Final PR diff review remains the last manual review gate.
 - No merge or deployment.
+
+
+### HELOC calculator release — 2026-11-28
+- [x] PR #88 merged to `main` using squash merge after all latest-head QA gates passed: https://github.com/barsulkhan/USAJIO/pull/88.
+- [x] Merge commit: `190e25bb852753193b5f71310e725ce5744663a1`.
+- [x] Browser QA #197 passed: https://github.com/barsulkhan/USAJIO/actions/runs/46175458289.
+- [x] Lighthouse #175 Desktop and Mobile passed: https://github.com/barsulkhan/USAJIO/actions/runs/46175458161. HELOC scores: Desktop 100/100/100/100 and Mobile 100/100/100/100 (Performance/Accessibility/Best Practices/SEO).
+- [x] Verified `heloc-calculator.html` and the 38-URL sitemap are present on `main`.
+- [ ] Verify the published GitHub Pages deployment and live URL response. The GitHub Pages URL could not yet be independently fetched in this session; do not label it live until deployment is confirmed.
+- Live page target: https://barsulkhan.github.io/USAJIO/heloc-calculator.html.
