@@ -318,3 +318,13 @@ For every future task, append:
 - [ ] Keep Delaware out of supported state calculations until the conflict is resolved and known-answer tests pass.
 - Evidence: https://revenue.delaware.gov/employers-guide-withholding-tables/ ; https://revenue.delaware.gov/employers-guide-withholding-regulations-employers-duties/ ; https://revenuefiles.delaware.gov/docs/weekly.pdf ; https://revenuefiles.delaware.gov/docs/weekly16.pdf ; https://revenuefiles.delaware.gov/docs/semi-mth16.pdf.
 - Matrix commit: `cbb719862724601f776c49768793c593fd7c7cd6`. No calculator code or production changes.
+
+
+### 2026-11-29 — Official withholding arithmetic fixtures (research only)
+- [x] Extracted the Kansas DOR KW-100 semi-monthly example: $2,000 gross, married, three allowances, one dependent; allowance $860; net wage $1,140; 5.2% over $343 = $41.44, optionally rounded to $41 under the guide's whole-dollar rule.
+- [x] Independently recomputed the Delaware DOR Section 17 weekly example: $25,000 annualized gross less $3,250 standard deduction = $21,750 taxable; tax $832; less one $110 exemption credit = $722 annual; divide by 52 = $13.88 weekly.
+- [x] Added `PAYCHECK_KNOWN_ANSWER_FIXTURES.md` with inputs, intermediate values, expected outputs, source vintages and implementation guardrails.
+- [ ] Kansas fixture is sourced from a schedule labelled effective July 1, 2024; obtain confirmation of 2026 applicability before converting it to a 2026 regression test.
+- [ ] Delaware fixture reproduces a 2025-labelled tax table but mixed-vintage deductions/credits and conflicting linked table PDFs; obtain DOR confirmation of 2026 method/parameters before regression-test certification.
+- [ ] Expand source-derived fixtures only for jurisdictions with authoritative, current-year schedules and clear computation methods.
+- Fixture file commit: `a046550a595bd6eeac0b97c2085ae10715317767`. No production calculator code or live-site changes.
