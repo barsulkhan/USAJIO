@@ -232,3 +232,12 @@ For every future task, append:
 - PR: [Draft PR #88](https://github.com/barsulkhan/USAJIO/pull/88); remains open and unmerged.
 - Pending: rerun CI/browser QA and fix any failures; run Lighthouse mobile/desktop on the latest code; inspect 320px layout and keyboard/axe findings; final diff review; keep PR #88 draft until checks are clean and owner review/merge approval is received. No deployment.
 - Owner-dependent outside this feature: custom-domain purchase/connection and Search Console sitemap/indexing actions; dedicated USAJIO GA4 and AdSense setup (never reuse infojano.com GA4); manual Search Console indexing requests.
+
+
+#### Final pre-review CI queue — 2026-11-28
+- Status: Latest source bundle committed; verification is queued, not yet passed.
+- Latest branch head: `36797708feb94db27a7cfce4aa242e3fed0f486b`.
+- Browser QA run #190: https://github.com/barsulkhan/USAJIO/actions/runs/46174761599 — queued.
+- Lighthouse run #168 (mobile + desktop matrix): https://github.com/barsulkhan/USAJIO/actions/runs/46174761572 — queued.
+- The latest workflow event uses the current calculator logic, fee-consistency correction, responsive test fix, and mobile/desktop Lighthouse URL configurations.
+- Pending until these runs complete: review logs, fix any failures, verify accessibility and Lighthouse reports, then update this log and Issue #85 with exact outcomes. PR #88 remains draft/open/unmerged; no deployment.
