@@ -419,3 +419,15 @@ For every future task, append:
 - [ ] No calculator implementation, browser/UI tests, tax-engine tests, sitemap or homepage changes were part of this merge.
 - [ ] Delaware and Kansas current-year withholding schedules remain unconfirmed; obtain agency confirmation and build source-derived regression tests before implementation.
 - [ ] Live deployment was not intended by this documentation-only merge.
+
+
+### 2026-11-29 — Paycheck Calculator federal/FICA MVP implementation (feature branch)
+- [x] Added `paycheck-calculator.html` as a deliberately limited 2026 federal + employee FICA estimate; state/local taxes are clearly excluded, never silently treated as zero.
+- [x] Implemented IRS Pub. 15-T (2026) Worksheet 1A annual percentage method schedules for Single/MFS, MFJ and Head of Household, with Step 2 checkbox schedules and W-4 Steps 3, 4(a), 4(b), 4(c).
+- [x] Added salary/hourly gross pay, weekly/biweekly/semimonthly/monthly frequencies, traditional 401(k) federal-vs-FICA treatment, YTD Social Security wage-base and Additional Medicare threshold inputs, and post-tax deductions.
+- [x] Added clear state/local exclusion and limitations for nonresident alien, supplemental wage and special payroll cases.
+- [x] Added homepage calculator card, sitemap entry, desktop/mobile Lighthouse targets and browser QA assertions.
+- [ ] Run browser QA, axe accessibility audit, and Lighthouse desktop/mobile against the feature branch; resolve every failure before requesting review.
+- [ ] Validate the IRS worksheet/tables and FICA edge cases independently; do not claim state/local coverage.
+- [ ] No merge/deployment until tests pass and owner explicitly approves release.
+- Official sources: https://www.irs.gov/publications/p15t ; https://www.ssa.gov/news/en/cola/factsheets/2026.html.
