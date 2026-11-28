@@ -86,8 +86,8 @@ const server = http.createServer((req,res) => {
     if(step4.federal!==94.08) throw new Error('Paycheck W-4 Step 4(a)/(c) mismatch: '+JSON.stringify(step4));
     const deduction=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:2600,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
     if(deduction.federal!==72.08) throw new Error('Paycheck W-4 Step 4(b) mismatch: '+JSON.stringify(deduction));
-    const bracket=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:28500,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
-    if(bracket.adjustedAnnual!==19900||bracket.federal!==23.85) throw new Error('Paycheck federal bracket boundary mismatch: '+JSON.stringify(bracket));
+    const bracket=await paycheckCalc({mode:'salary',frequency:'monthly',status:'single',step2:false,salary:28500,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(bracket.adjustedAnnual!==19900||bracket.federal!==103.33) throw new Error('Paycheck federal bracket boundary mismatch: '+JSON.stringify(bracket));
     const step2=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:true,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
     if(step2.federal!==135.10) throw new Error('Paycheck W-4 Step 2 schedule mismatch: '+JSON.stringify(step2));
     const retirement=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:100,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
