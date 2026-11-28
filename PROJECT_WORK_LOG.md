@@ -210,3 +210,22 @@ For every future task, append:
 - Commit: `c861167d5129b5ad6a667926db61bb8bf6e8cfbb` (HELOC_RESEARCH.md).
 - PR: documentation-only direct commit; no production code change.
 - Follow-up: proceed to implementation only after user confirms the detailed feature/formula specification; then create page, tests and QA in a reviewable branch/PR.
+
+
+### 2026-11-28 — HELOC calculator implementation (review branch)
+- Status: Implemented on feature branch; automated CI and owner review pending. Not deployed.
+- Authorization: user approved the full scope — calculator, guide, SEO, responsive design and testing — on 2026-11-28.
+- Branch: `feature/heloc-calculator-2026-11-28`.
+- [x] Created `heloc-calculator.html` with responsive payment and borrowing-limit modes.
+- [x] Implemented draw-period interest-only and fixed monthly principal scenarios, fully amortizing repayment, zero-rate formula, payment-shock comparison, +1/+2/+3 percentage-point rate stress test, entered fee totals, and first 24 monthly repayment rows.
+- [x] Implemented borrowing-limit estimate using home value × user-entered CLTV minus first mortgage and other liens; available line is floored at zero. Clearly states this is not lender approval and does not assume a universal CLTV threshold.
+- [x] Added an original US-focused HELOC guide: draw/repayment mechanics, variable-rate risk, payment shock, fees, HELOC vs home-equity loan vs cash-out refinance, foreclosure risk, tax caveat, FAQs, methodology and CFPB/IRS primary sources.
+- [x] Added SEO title, description, canonical, Open Graph/Twitter metadata, H1, relevant internal links and reviewed date.
+- [x] Added a homepage calculator card (catalog count 20) and sitemap entry (38 URLs).
+- [x] Extended `tests/browser-qa.cjs` with HELOC page navigation, known-answer checks ($354.17 initial draw payment; $433.91 repayment payment; $208.33 zero-rate repayment), negative-rate rejection, CLTV available-line and zero-floor checks, and mode switching.
+- Validation performed so far: repository source and test assertions reviewed; independent amortization formula checked for default and 0% cases. Automated Playwright/axe and Lighthouse jobs have not yet run. Do not mark QA passed until CI evidence is available.
+- Files: `heloc-calculator.html`, `index.html`, `sitemap.xml`, `tests/browser-qa.cjs`, `HELOC_RESEARCH.md`.
+- Commits: page `ec9f5706e82fcc5beb0a369f4f2f007b8577cd0e`; homepage `5a8edd0ce7111ab0a077b4f8ec530f848884eb31`; browser tests `15be4879fc594afae9f9aa418b603f7859ca56ac`; sitemap `9f56486bfd36beceb4d1f091af582a2c5f067c62`; research status update recorded in GitHub response.
+- PR: not yet opened; bundle remains on the feature branch.
+- Pending: run CI/browser QA and fix any failures; run Lighthouse mobile/desktop; inspect 320px layout and keyboard/axe findings; final diff review; create draft PR; wait for owner review/merge approval before deployment.
+- Owner-dependent outside this feature: custom-domain purchase/connection and Search Console sitemap/indexing actions; dedicated USAJIO GA4 and AdSense setup (never reuse infojano.com GA4); manual Search Console indexing requests.
