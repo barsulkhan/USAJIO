@@ -249,3 +249,11 @@ For every future task, append:
 - [x] Darkened those supporting text colors to `#4f6073` in commit `f53649104fb0b553f749b220b4d76449ecbe7f47`.
 - [ ] Rerun Browser QA / axe on the latest commit and verify zero WCAG 2.1 A/AA violations.
 - [ ] Review mobile and desktop Lighthouse results; latest performance audit was still in progress at the time of this log update.
+
+
+#### Final Browser QA result — 2026-11-28
+- [x] Browser QA run #193 passed on the PR #88 merge ref `ade5412d3c48ffa54c2ecbf14035fd1a64ae8df7`, which includes HELOC contrast-fix commit `f53649104fb0b553f749b220b4d76449ecbe7f47`.
+- [x] Browser log confirms: 12 calculator known-answer/edge-case checks; financial-data privacy checks; Finance Workspace CRUD/local persistence; 10 responsive widths and keyboard checks; monthly planner checks; 38 indexable HTML pages, metadata/sitemap/robots/internal-link checks; axe audit `[]` (zero WCAG 2.1 A/AA violations).
+- [ ] Lighthouse mobile/desktop run #171 still in progress at this update; no Lighthouse result recorded yet.
+- [ ] Final PR diff review remains pending.
+- No merge or deployment.
