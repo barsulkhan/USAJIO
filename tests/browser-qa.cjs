@@ -721,7 +721,7 @@ const server = http.createServer((req,res) => {
             reached=true;
             if(active.outline==='none') throw new Error(file+' calculator action lacks a visible keyboard focus indicator');
             await page.keyboard.press('Enter');
-            const result=(await page.locator('.result-grid').innerText()).trim();
+            const result=(await page.locator('.result-grid').first().innerText()).trim();
             if(!result||/—|Check inputs/.test(result)) throw new Error(file+' calculator did not run by keyboard');
             break;
           }
