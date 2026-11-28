@@ -215,7 +215,7 @@ Do not create separate pages for “HELOC loan calculator” and “HELOC paymen
 - [ ] Run accessibility checks (axe WCAG 2.1 A/AA), keyboard and mobile width checks in CI.
 - [ ] Run Lighthouse mobile and desktop and review findings.
 - [x] Add title, description, canonical, H1, social metadata, internal links and sitemap entry; [ ] verify through the automated site audit.
-- [ ] Open a draft PR after the implementation bundle is complete; do not deploy until review/merge approval.
+- [x] Opened draft PR #88 for owner review; do not merge or deploy until QA is clean and owner approves.
 
 ## Source and evidence caveats
 
