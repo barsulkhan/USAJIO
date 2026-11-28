@@ -96,7 +96,12 @@ const server = http.createServer((req,res) => {
     if(hourly.gross!==2187.5) throw new Error('Paycheck hourly/overtime gross calculation mismatch: '+JSON.stringify(hourly));
     await page.locator('#paycheck-mode').selectOption('hourly');
     await page.locator('#paycheck-calc').click();
-    if(!(await page.locator('#paycheck-net').innerText()).startsWith('
+    if(!/^\\s*\\$/.test(await page.locator('#paycheck-net').innerText())) throw new Error('Paycheck calculator UI did not render a net-pay result');
+    await page.locator('#paycheck-hours').fill('-1'); await page.locator('#paycheck-calc').click();
+    if(!(await page.locator('#paycheck-error').innerText()).includes('non-negative')) throw new Error('Paycheck calculator should reject negative hours');
+    await page.locator('#paycheck-hours').fill('80'); await page.locator('#paycheck-calc').click();
+    console.log('PASS: 2026 paycheck known answers (federal W-4 schedules/adjustments, FICA wage-base thresholds, traditional 401(k), hourly/overtime and input validation).');
+
     await page.goto('http://127.0.0.1:4173/heloc-calculator.html');
     await page.locator('#heloc-calc').click();
     if(await page.locator('#heloc-draw-payment').innerText()!=='$354.17') throw new Error('HELOC draw payment known answer mismatch');
