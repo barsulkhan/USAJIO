@@ -241,3 +241,11 @@ For every future task, append:
 - Lighthouse run #168 (mobile + desktop matrix): https://github.com/barsulkhan/USAJIO/actions/runs/46174761572 — queued.
 - The latest workflow event uses the current calculator logic, fee-consistency correction, responsive test fix, and mobile/desktop Lighthouse URL configurations.
 - Pending until these runs complete: review logs, fix any failures, verify accessibility and Lighthouse reports, then update this log and Issue #85 with exact outcomes. PR #88 remains draft/open/unmerged; no deployment.
+
+
+#### Accessibility QA finding and fix — 2026-11-28
+- Browser QA run #190 completed with failure at axe WCAG 2.1 A/AA checks on `heloc-calculator.html`.
+- Finding: 8 low-contrast text nodes (helper labels, result-card captions and calculator disclaimer) measured 4.47–4.48:1, just below the 4.5:1 minimum. Calculation assertions and earlier keyboard/responsive checks were reached; do not call the run passed.
+- [x] Darkened those supporting text colors to `#4f6073` in commit `f53649104fb0b553f749b220b4d76449ecbe7f47`.
+- [ ] Rerun Browser QA / axe on the latest commit and verify zero WCAG 2.1 A/AA violations.
+- [ ] Review mobile and desktop Lighthouse results; latest performance audit was still in progress at the time of this log update.
