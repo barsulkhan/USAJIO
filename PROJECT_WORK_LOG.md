@@ -281,3 +281,12 @@ For every future task, append:
 - [ ] Delaware 2026 employee withholding table and Kansas current-year effective schedule remain unverified.
 - Sources: https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts ; https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf.
 - No paycheck calculator code or public website content changes.
+
+### 2026-11-28 — Paycheck state-source recheck (Delaware/Kansas)
+- Status: Research update committed; 2026 source-version confirmation remains blocked.
+- Files: `PAYCHECK_STATE_SOURCE_MATRIX_2026.md` on research branch.
+- Change: documented Kansas KW-100 current official method and its July 1, 2024 effective-date label; documented Delaware's official payroll-period table index without asserting 2026 revision.
+- Validation: current official agency pages reviewed; no formula regression tests or 2026 schedule certification completed.
+- Research commit: `0d374336eb88f42dd26bcc50df5b0eeaef84098e`.
+- PR: #89 (draft, research only).
+- Follow-up: obtain current-year agency confirmation and known-answer test fixtures; do not implement/merge/publish paycheck calculator without owner approval and validated sources. HELOC live GitHub Pages URL remains unverified from this session's web reader.
