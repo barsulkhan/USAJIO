@@ -85,3 +85,12 @@
 - Do not deploy/publish new unapproved work. Existing conditional authorization allowed merge/deployment after all required tests passed; the Paycheck PR was merged after QA passed, but its Pages deployment is still unverified.
 - Maintain all completed and pending tasks in `PROJECT_WORK_LOG.md` and Issue #85.
 - Respond to the owner in Bengali; clearly separate Done, Pending and Blocked.
+
+
+## Latest verification attempt — 2026-11-29
+- Rechecked the Paycheck Calculator merge commit `a6f4d29c06068ffc8de0746ec927320044502453` and confirmed its committed diff includes the calculator page, homepage listing and sitemap entry. Existing Browser QA #206 and Lighthouse #184 remain recorded as passed.
+- GitHub Pages deployment status is still **unverified**. The available GitHub connection did not expose the Pages build/deployment endpoint or the repository Actions workflow-run listing needed to verify the deployed commit.
+- Direct web fetches of the Paycheck Calculator and HELOC live URLs were inaccessible in this session. This does not prove deployment failure; live status remains unknown.
+- No code, Pages configuration, or production deployment was changed. No unverified retry was triggered.
+- The attempt and limitation are recorded in `PROJECT_WORK_LOG.md` (commit `8d6ff6c39f2341fdf54a81500762acf23814d4d7`) and Roadmap Issue #85 (comment ID 7244187313).
+- Next step requiring a working GitHub Actions/Pages view: inspect `Actions → pages build and deployment`, verify the successful deployment commit, then load both live routes.
