@@ -74,6 +74,13 @@ const server = http.createServer((req,res) => {
     if(await page.locator('#heloc-repay-payment').innerText()!=='$433.91') throw new Error('HELOC repayment payment known answer mismatch');
     if(!(await page.locator('#heloc-payment-shock').innerText()).includes('$79.')) throw new Error('HELOC payment shock mismatch');
     if((await page.locator('#heloc-stress-payment').innerText())===(await page.locator('#heloc-repay-payment').innerText())) throw new Error('HELOC stress payment should differ from base rate');
+    await page.locator('#heloc-monthly-fee').fill('25'); await page.locator('#heloc-calc').click();
+    if(!(await page.locator('#heloc-payment-shock').innerText()).includes('$79.74')) throw new Error('HELOC payment shock should compare recurring monthly fees consistently');
+    await page.locator('#heloc-monthly-fee').fill('0');
+    await page.locator('#heloc-draw-method').selectOption('principal');
+    await page.locator('#heloc-principal').fill('250'); await page.locator('#heloc-calc').click();
+    if(await page.locator('#heloc-ending-balance').innerText()!=='$20,000.00') throw new Error('HELOC principal-plus-interest draw balance mismatch');
+    await page.locator('#heloc-draw-method').selectOption('interest-only');
     await page.locator('#heloc-repay-rate').fill('0'); await page.locator('#heloc-calc').click();
     if(await page.locator('#heloc-repay-payment').innerText()!=='$208.33') throw new Error('HELOC zero-rate repayment mismatch');
     await page.locator('#heloc-rate').fill('-1'); await page.locator('#heloc-calc').click();
