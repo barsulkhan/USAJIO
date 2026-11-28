@@ -1,3 +1,5 @@
+> **Current status:** read [CURRENT_PROJECT_STATUS.md](https://github.com/barsulkhan/USAJIO/blob/main/CURRENT_PROJECT_STATUS.md) first. It supersedes this older 2026-11-24 handoff for current completed/pending status, including merged HELOC and Paycheck Calculator work. Detailed history remains in [PROJECT_WORK_LOG.md](https://github.com/barsulkhan/USAJIO/blob/main/PROJECT_WORK_LOG.md).
+
 # USAJIO — নতুন চ্যাট হ্যান্ডঅফ (2026-11-24)
 
 এই ফাইলটি নতুন ChatGPT চ্যাটে প্রথমে পড়তে হবে। ব্যবহারকারী এখন RPM-ভিত্তিক niche/content research শুরু করতে চান। আগের কাজ আবার শুরু বা ডুপ্লিকেট করা যাবে না।
