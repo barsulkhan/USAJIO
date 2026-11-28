@@ -261,3 +261,14 @@ For every future task, append:
 - [x] No unrelated application files or production deployment changes found.
 - [ ] Await Lighthouse mobile/desktop run #173 and latest-head Browser QA run #197 before final readiness decision.
 - [ ] Owner review/merge approval still required; PR #88 remains draft/open/unmerged.
+
+
+#### Additional 2026 state-source verification — 2026-11-28
+- [x] Rechecked official Delaware Division of Revenue pages. The 2026 lookback page verifies employer remittance filing-frequency thresholds only; the employee wage-bracket withholding tables still identify an effective date of January 1, 2025. No 2026 employee table accepted.
+- [x] Rechecked Kansas DOR KW-100. The live official guide contains a method and allowance values, but no clearly verified 2026 effective-date revision was found; keep it out of the verified-source set.
+- [x] Rechecked Alaska and Wyoming official-source leads. No direct current employer withholding guide / tax-authority confirmation adequate to establish wage withholding treatment was captured; neither jurisdiction may be assumed to have zero state withholding.
+- [x] Updated [PAYCHECK_STATE_SOURCE_MATRIX_2026.md](https://github.com/barsulkhan/USAJIO/blob/research/paycheck-calculator-2026-11-28/PAYCHECK_STATE_SOURCE_MATRIX_2026.md) with the evidence distinction and source links.
+- [ ] Obtain direct agency confirmation/current-year employer publications for Alaska, Delaware, Kansas and Wyoming.
+- [ ] Extract and independently test state withholding methods, filing-status/pay-frequency rules, local taxes and employee payroll deductions before enabling any state.
+- Evidence: Delaware 2026 lookback thresholds https://revenue.delaware.gov/business-tax-forms/lookback-period/ ; Delaware withholding tables https://revenue.delaware.gov/employers-guide-withholding-tables/ ; Kansas KW-100 https://www.ksrevenue.gov/kw100.html ; Wyoming DOR https://revenue.wyo.gov/.
+- No paycheck calculator code, homepage, sitemap, live site, merge or deployment changes.
