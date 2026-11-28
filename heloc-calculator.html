@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate HELOC draw-period and repayment payments, payment shock, interest, fees and a possible home-equity credit line under your own CLTV assumption.">
+<link rel="canonical" href="https://barsulkhan.github.io/USAJIO/heloc-calculator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="USAJIO"><meta property="og:title" content="HELOC Calculator | USAJIO"><meta property="og:description" content="Estimate HELOC payments across draw and repayment periods, compare rate scenarios and explore possible available equity."><meta property="og:url" content="https://barsulkhan.github.io/USAJIO/heloc-calculator.html">
+<meta name="twitter:card" content="summary">
+<title>HELOC Calculator | USAJIO</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="calculator-pages.css"><link rel="stylesheet" href="premium.css">
+<style>
+.heloc-wrap{max-width:1160px;margin:0 auto;padding:18px 24px 60px}.heloc-intro{max-width:820px}.heloc-modes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.heloc-modes button{border:1px solid #cbd8e2;border-radius:9px;background:#fff;color:#183653;padding:11px 16px;font:600 14px Inter, sans-serif;cursor:pointer}.heloc-modes button[aria-pressed=true]{background:#0b806d;color:#fff;border-color:#0b806d}.heloc-panel{border:1px solid #e0e8ef;border-radius:16px;background:#fff;padding:24px;box-shadow:0 10px 28px #10264e0a}.heloc-panel h2{margin:0 0 14px;font-size:21px}.heloc-panel h3{margin:22px 0 12px;font-size:17px}.heloc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.heloc-fields label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#31465d}.heloc-fields input,.heloc-fields select{width:100%;min-height:44px;border:1px solid #cbd5df;border-radius:8px;padding:10px;font:inherit;color:#172d45;background:#fff}.heloc-fields small{font-weight:400;color:#68798b;line-height:1.4}.heloc-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}.heloc-status{min-height:1.5em;color:#9b2c2c;font-size:13px}.heloc-results{margin-top:18px}.heloc-results .result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.heloc-results .result-grid>div{background:#f3f8fb;border-radius:10px;padding:14px}.heloc-results .result-grid strong{display:block;margin-top:7px;font-size:22px;color:#12395a}.heloc-note{color:#53677d;line-height:1.65;font-size:13px}.heloc-table-wrap{overflow:auto;margin-top:14px}.heloc-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}.heloc-table th,.heloc-table td{padding:10px;border-bottom:1px solid #e5ebf0;text-align:right;white-space:nowrap}.heloc-table th:first-child,.heloc-table td:first-child{text-align:left}.heloc-callout{padding:14px 16px;border-left:4px solid #0b806d;background:#f1f8f6;border-radius:7px;color:#29475a;line-height:1.6}.heloc-hidden[hidden]{display:none!important}.heloc-source-list li{margin:9px 0;line-height:1.6}.heloc-disclaimer{font-size:13px;color:#68798b;line-height:1.6}@media(max-width:700px){.heloc-wrap{padding:12px 18px 44px}.heloc-panel{padding:18px}.heloc-fields{grid-template-columns:1fr}.heloc-results .result-grid{grid-template-columns:1fr}.heloc-results .result-grid>div{display:block}.heloc-modes button{flex:1 1 180px}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="USAJIO Personal Finance"></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" onclick="const n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button><nav class="nav"><a href="index.html#calculators">All calculators</a><a href="index.html#guides">Money Guides</a><a href="index.html#about">About</a><a class="nav-cta" href="index.html#calculators">Explore tools</a></nav></header>
+<main>
+<section class="page-intro heloc-intro"><p class="eyebrow">HOME EQUITY PLANNING</p><h1>HELOC Calculator</h1><p>Estimate your home equity line of credit payments during the draw and repayment periods, compare possible rate increases, and explore an estimated line amount under an adjustable combined loan-to-value assumption.</p><a class="back-tools" href="index.html#calculators">← View all calculators</a></section>
+<section class="heloc-wrap">
+<div class="heloc-callout"><strong>Before you begin:</strong> A HELOC is usually a variable-rate line secured by your home. Your payment may rise when the draw period ends. This calculator is an educational estimate, not a lender quote, credit decision or approval.</div>
+<div class="heloc-modes" role="group" aria-label="Choose calculator mode"><button type="button" id="heloc-payment-mode" aria-pressed="true">Payment calculator</button><button type="button" id="heloc-limit-mode" aria-pressed="false">Borrowing limit estimate</button></div>
+<section id="heloc-payment-panel" class="heloc-panel">
+<h2>Estimate your HELOC payments</h2>
+<div class="heloc-fields">
+<label>Current balance or planned amount drawn ($)<input id="heloc-balance" type="number" min="0" max="100000000" step=".01" value="50000" inputmode="decimal"></label>
+<label>Current annual interest rate (%)<input id="heloc-rate" type="number" min="0" max="50" step=".01" value="8.5" inputmode="decimal"></label>
+<label>Draw period (years)<input id="heloc-draw-years" type="number" min="1" max="20" step="1" value="10"></label>
+<label>Repayment period (years)<input id="heloc-repay-years" type="number" min="1" max="40" step="1" value="20"></label>
+<label>Draw-period payment method<select id="heloc-draw-method"><option value="interest-only">Interest only (balance stays level)</option><option value="principal">Interest + monthly principal amount</option></select></label>
+<label id="heloc-principal-wrap" hidden>Monthly principal paid during draw ($)<input id="heloc-principal" type="number" min="0" max="100000000" step=".01" value="250"></label>
+<label>Repayment-period annual rate (%)<input id="heloc-repay-rate" type="number" min="0" max="50" step=".01" value="8.5"></label>
+<label>Upfront / closing fees ($)<input id="heloc-upfront-fees" type="number" min="0" max="10000000" step=".01" value="1500"></label>
+<label>Annual fee ($)<input id="heloc-annual-fee" type="number" min="0" max="100000" step=".01" value="75"></label>
+<label>Additional monthly fee ($)<input id="heloc-monthly-fee" type="number" min="0" max="10000" step=".01" value="0"></label>
+<label>Rate stress increase (percentage points)<select id="heloc-stress"><option value="1">+1 percentage point</option><option value="2" selected>+2 percentage points</option><option value="3">+3 percentage points</option></select></label>
+<label>Currency display<select id="heloc-currency"><option value="USD">USD ($)</option><option value="CAD">CAD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="INR">INR (₹)</option></select><small>Formatting only; this tool does not convert currencies.</small></label>
+</div>
+<div class="heloc-actions"><button class="primary-btn" id="heloc-calc" type="button">Calculate HELOC payments</button><p id="heloc-status" class="heloc-status" role="status" aria-live="polite"></p></div>
+<div id="heloc-payment-results" class="heloc-results">
+<div class="result-grid" role="status" aria-live="polite" aria-atomic="true">
+<div><small>Estimated draw-period payment</small><strong id="heloc-draw-payment">$354.17</strong></div>
+<div><small>Estimated repayment P&amp;I</small><strong id="heloc-repay-payment">$433.91</strong></div>
+<div><small>Payment change at repayment</small><strong id="heloc-payment-shock">$79.74</strong></div>
+<div><small>Estimated interest + fees</small><strong id="heloc-total-cost">$—</strong></div>
+<div><small>Balance entering repayment</small><strong id="heloc-ending-balance">$50,000.00</strong></div>
+<div><small>Stress-test repayment payment</small><strong id="heloc-stress-payment">—</strong></div>
+</div>
+<p id="heloc-summary" class="heloc-note">Illustrative default scenario. Select Calculate to refresh all estimates.</p>
+<h3>Repayment rate scenarios</h3><div class="heloc-table-wrap" role="region" aria-label="HELOC rate scenario comparison" tabindex="0"><table class="heloc-table"><thead><tr><th>Scenario</th><th>Annual rate</th><th>Repayment payment</th></tr></thead><tbody id="heloc-scenarios"><tr><td>Base rate</td><td>8.50%</td><td>$433.91</td></tr></tbody></table></div>
+<h3>Monthly repayment schedule (first 24 months)</h3><div class="heloc-table-wrap" role="region" aria-label="HELOC amortization schedule" tabindex="0"><table class="heloc-table"><thead><tr><th>Month</th><th>Opening balance</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Ending balance</th></tr></thead><tbody id="heloc-amortization"><tr><td colspan="6">Calculate to view your schedule.</td></tr></tbody></table></div>
+</div>
+<p class="heloc-disclaimer">The draw-period method assumes either interest-only payments or a fixed monthly principal amount plus interest. Repayment assumes a fully amortizing fixed payment at the rate you enter. Actual HELOC contracts may use different minimum-payment rules, future draws, variable rates, rate caps or a balloon payment. Review your agreement.</p>
+</section>
+<section id="heloc-limit-panel" class="heloc-panel heloc-hidden" hidden>
+<h2>Estimate a possible line amount</h2><p class="heloc-note">This scenario estimates remaining borrowing capacity under a maximum combined loan-to-value (CLTV) assumption you choose. There is no universal lender CLTV limit.</p>
+<div class="heloc-fields">
+<label>Estimated home value ($)<input id="heloc-home-value" type="number" min="0" max="1000000000" step=".01" value="400000"></label>
+<label>Current first mortgage balance ($)<input id="heloc-first-mortgage" type="number" min="0" max="1000000000" step=".01" value="220000"></label>
+<label>Other liens secured by the home ($)<input id="heloc-other-liens" type="number" min="0" max="1000000000" step=".01" value="0"></label>
+<label>Assumed maximum CLTV (%)<input id="heloc-cltv" type="number" min="1" max="100" step=".1" value="80"></label>
+</div>
+<div class="heloc-actions"><button class="primary-btn" id="heloc-limit-calc" type="button">Estimate available line</button><p id="heloc-limit-status" class="heloc-status" role="status" aria-live="polite"></p></div>
+<div class="result-grid" role="status" aria-live="polite" aria-atomic="true"><div><small>Estimated available line</small><strong id="heloc-available-line">$100,000.00</strong></div><div><small>Estimated current equity</small><strong id="heloc-equity">$180,000.00</strong></div><div><small>Assumed maximum secured debt</small><strong id="heloc-max-debt">$320,000.00</strong></div><div><small>Existing secured debt</small><strong id="heloc-existing-debt">$220,000.00</strong></div></div>
+<p class="heloc-note" id="heloc-limit-summary">Illustrative estimate based on the selected CLTV assumption. A lender may offer less or decline an application.</p>
+<button type="button" class="primary-btn" id="heloc-use-limit">Use estimated line in payment calculator</button>
+</section>
+</section>
+<section class="methodology">
+<h2>How this HELOC calculator works</h2>
+<p>A home equity line of credit (HELOC) is a revolving credit line secured by your home. During a draw period, you may borrow, repay and borrow again within the line limit. After the draw period, you generally can no longer draw funds and must repay the outstanding balance. The terms and payment method depend on your lender agreement.</p>
+<h3>Draw-period payment estimate</h3><p>For an interest-only scenario with a constant balance and rate, the monthly payment is balance × annual rate ÷ 12. In the alternative principal-plus-interest scenario, the calculator adds the monthly principal amount you enter. That principal is applied at the end of each modeled month, and the balance cannot fall below zero. This simple model does not include additional draws or contract-specific minimum-payment floors.</p>
+<h3>Repayment-period payment estimate</h3><p>The repayment estimate uses a fully amortizing monthly payment: M = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where P is the balance entering repayment, r is the monthly rate and n is the number of monthly payments. At 0% interest, the payment is the balance divided by the number of months. Actual HELOC agreements may use different rules.</p>
+<h3>Payment shock and rate scenarios</h3><p>Payment shock is the modeled repayment payment minus the final modeled draw-period payment, excluding fees. The rate stress test adds the selected number of percentage points to the repayment rate while keeping the balance and term unchanged. It is a hypothetical sensitivity test, not a rate forecast or prediction.</p>
+<h3>Borrowing limit estimate</h3><p>Estimated available line = max(0, home value × assumed maximum CLTV − first mortgage balance − other liens). The selected CLTV is only a scenario input, not a universal lender rule. Lenders also consider credit history, income, debt-to-income ratio, property value and condition, appraisal, lien position, state law and their own underwriting standards.</p>
+<h3>Fees and total modeled cost</h3><p>The model adds the upfront fee, the annual fee for each modeled year (rounded up to the full modeled period), and monthly fees for each modeled month to estimated draw and repayment interest. Fees are displayed as entered assumptions and are not converted into a statutory APR or lender disclosure.</p>
+<h2>Important risks before opening or using a HELOC</h2>
+<ul><li>Your home secures the debt. If you do not make required payments, you could lose your home through foreclosure.</li><li>Most HELOCs have variable rates. Payments can rise when the index or lender margin changes.</li><li>The end of the draw period can cause a substantial payment increase, especially if you made interest-only payments.</li><li>A lender may freeze or reduce future credit availability in certain circumstances under applicable law and contract terms.</li><li>Some agreements may require a large final or balloon payment. Ask the lender how the balance is repaid.</li><li>Do not borrow against home equity without considering emergency savings, other debts and your ability to handle higher payments.</li></ul>
+<h2>HELOC vs. home equity loan vs. cash-out refinance</h2><p>A HELOC is generally a revolving line that can be drawn as needed and often has a variable rate. A home equity loan usually provides a lump sum with a separate repayment schedule, often at a fixed rate. A cash-out refinance replaces the existing first mortgage with a larger mortgage and gives the borrower the difference, subject to closing costs and new loan terms. Compare total costs, rate risk, payment timing and the effect on your existing mortgage before deciding.</p>
+<h2>Are HELOC interest payments tax deductible?</h2><p>Do not assume the interest is deductible. Under IRS rules, interest on home equity debt may qualify as home mortgage interest only in specific circumstances, including when the proceeds are used to buy, build or substantially improve the home that secures the debt, and subject to applicable debt limits and other requirements. Your tax situation may differ; review current IRS guidance or ask a qualified tax professional.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What happens when the HELOC draw period ends?</summary><p>The draw period closes and you generally begin repaying the outstanding balance. The payment may increase because principal repayment begins, the rate may have changed, or the contract may use a different minimum-payment formula. Check your agreement for the exact repayment terms.</p></details>
+<details><summary>Is the HELOC rate fixed?</summary><p>Many HELOCs have variable rates tied to an index plus a lender margin. Some contracts may allow fixed-rate conversion options for part of the balance. Ask about rate caps, floors, conversion fees and how often the rate can change.</p></details>
+<details><summary>Does this calculator tell me how much a lender will approve?</summary><p>No. It only estimates a possible line under the CLTV assumption you choose. A lender also reviews credit, income, debt-to-income ratio, appraisal, property, lien position, documentation and its own rules.</p></details>
+<details><summary>Can I use HELOC funds for anything?</summary><p>Use restrictions depend on the contract and applicable law. Tax treatment also depends on how proceeds are used. Do not assume that interest is deductible for personal spending.</p></details>
+<details><summary>Does this include future draws or changing interest rates?</summary><p>No. This first-release model uses a constant balance and rate in the draw scenario, followed by the repayment rate you enter. It does not forecast an index, model additional borrowing or reproduce every lender's minimum-payment method.</p></details>
+<p>Compare a first mortgage with the <a href="mortgage-calculator.html">mortgage calculator</a> or explore a new first-mortgage offer with the <a href="mortgage-refinance-calculator.html">mortgage refinance calculator</a>. For general loan payments, use the <a href="loan-calculator.html">loan calculator</a>.</p>
+<h2>Official sources and further reading</h2>
+<ul class="heloc-source-list">
+<li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/">Consumer Financial Protection Bureau: What is a HELOC?</a></li>
+<li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-home-equity-loan-and-a-home-equity-line-of-credit-heloc-en-247/">CFPB: HELOC vs. home equity loan</a></li>
+<li><a href="https://files.consumerfinance.gov/f/documents/cfpb_heloc-booklet-web.pdf_202610.pdf">CFPB: What you should know about HELOCs (September 2026 booklet)</a></li>
+<li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1026/40/">CFPB Regulation Z §1026.40: Requirements for home equity plans</a></li>
+<li><a href="https://www.irs.gov/publications/p936">IRS Publication 936: Home Mortgage Interest Deduction</a></li>
+</ul>
+<p class="heloc-disclaimer"><strong>Editorial note:</strong> Educational information for US consumers; not legal, tax, credit or financial advice. Information reviewed November 28, 2026. Verify all terms with your lender and consult a qualified professional about your circumstances. USAJIO does not collect loan applications or retrieve credit reports.</p>
+</section>
+<section class="related-tools"><h2>Explore other tools</h2><a href="mortgage-calculator.html">Mortgage calculator</a><a href="mortgage-refinance-calculator.html">Mortgage refinance</a><a href="loan-calculator.html">Loan calculator</a><a href="index.html#calculators">All calculators</a></section>
+</main>
+<footer><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="USAJIO"></a><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a href="editorial.html">Editorial Policy</a></div><p>© <span id="year"></span> USAJIO. Educational information only.</p></footer>
+<script src="script.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const money = value => new Intl.NumberFormat('en-US',{style:'currency',currency:$('heloc-currency').value,minimumFractionDigits:2,maximumFractionDigits:2}).format(Number.isFinite(value)?value:0);
+const num = id => Number($(id).value);
+const valid = (id,min,max) => {const el=$(id),v=el.value.trim();return v!=='' && Number.isFinite(Number(v)) && Number(v)>=min && Number(v)<=max;};
+const payment = (principal,annualRate,months) => {
+ if(principal<=0)return 0;
+ const r=annualRate/1200;
+ if(r===0)return principal/months;
+ const factor=Math.pow(1+r,months);
+ return principal*r*factor/(factor-1);
+};
+const schedule = (principal,annualRate,months) => {
+ const monthlyRate=annualRate/1200,scheduled=payment(principal,annualRate,months);
+ let balance=principal,totalInterest=0,rows=[];
+ for(let month=1;month<=months;month++){
+  const opening=balance,interest=opening*monthlyRate;
+  const paid=Math.min(opening+interest,scheduled);
+  const principalPaid=Math.max(0,paid-interest);
+  balance=Math.max(0,opening-principalPaid);totalInterest+=interest;
+  rows.push({month,opening,payment:paid,interest,principal:principalPaid,ending:balance});
+  if(balance<0.005)break;
+ }
+ return {payment:scheduled,totalInterest,rows,ending:balance};
+};
+function calculate(){
+ $('heloc-status').textContent='';
+ const checks=[['heloc-balance',0,100000000],['heloc-rate',0,50],['heloc-draw-years',1,20],['heloc-repay-years',1,40],['heloc-repay-rate',0,50],['heloc-upfront-fees',0,10000000],['heloc-annual-fee',0,100000],['heloc-monthly-fee',0,10000]];
+ if($('heloc-draw-method').value==='principal')checks.push(['heloc-principal',0,100000000]);
+ const bad=checks.find(([id,min,max])=>!valid(id,min,max));
+ if(bad){$('heloc-status').textContent='Check '+bad[0].replace('heloc-','').replaceAll('-',' ')+': enter a valid non-negative value within the stated range.';return;}
+ const balance=num('heloc-balance'),rate=num('heloc-rate'),drawMonths=num('heloc-draw-years')*12,repayMonths=num('heloc-repay-years')*12;
+ const annualFee=num('heloc-annual-fee'),monthlyFee=num('heloc-monthly-fee'),upfront=num('heloc-upfront-fees');
+ let remaining=balance,drawInterest=0,lastDrawPayment=0;
+ const principalPerMonth=$('heloc-draw-method').value==='principal'?num('heloc-principal'):0;
+ for(let m=0;m<drawMonths;m++){
+  const interest=remaining*rate/1200;drawInterest+=interest;
+  lastDrawPayment=interest+Math.min(remaining,principalPerMonth)+monthlyFee;
+  remaining=Math.max(0,remaining-Math.min(remaining,principalPerMonth));
+ }
+ const repayment=schedule(remaining,num('heloc-repay-rate'),repayMonths);
+ const repaymentInterest=repayment.totalInterest;
+ const stressRate=num('heloc-repay-rate')+num('heloc-stress');
+ const stressPayment=payment(remaining,stressRate,repayMonths);
+ const fees=upfront+annualFee*(Math.ceil((drawMonths+repayMonths)/12))+monthlyFee*(drawMonths+repayMonths);
+ const totalCost=drawInterest+repaymentInterest+fees;
+ const shock=repayment.payment-lastDrawPayment;
+ $('heloc-draw-payment').textContent=money((balance*rate/1200)+(principalPerMonth)+monthlyFee);
+ $('heloc-repay-payment').textContent=money(repayment.payment+monthlyFee);
+ $('heloc-payment-shock').textContent=(shock>=0?'+':'')+money(shock);
+ $('heloc-total-cost').textContent=money(totalCost);
+ $('heloc-ending-balance').textContent=money(remaining);
+ $('heloc-stress-payment').textContent=money(stressPayment+monthlyFee);
+ $('heloc-summary').textContent='Estimated draw interest: '+money(drawInterest)+'. Estimated repayment interest: '+money(repaymentInterest)+'. Entered fees over the modeled '+(drawMonths+repayMonths)+' months: '+money(fees)+'. The draw-period estimate assumes no additional borrowing.';
+ const scenarios=[['Base rate',num('heloc-repay-rate')],['Stress +'+num('heloc-stress')+' pp',stressRate]];
+ $('heloc-scenarios').innerHTML=scenarios.map(([label,r])=>'<tr><td>'+label+'</td><td>'+r.toFixed(2)+'%</td><td>'+money(payment(remaining,r,repayMonths)+monthlyFee)+'</td></tr>').join('');
+ $('heloc-amortization').innerHTML=repayment.rows.slice(0,24).map(x=>'<tr><td>'+x.month+'</td><td>'+money(x.opening)+'</td><td>'+money(x.payment+monthlyFee)+'</td><td>'+money(x.interest)+'</td><td>'+money(x.principal)+'</td><td>'+money(x.ending)+'</td></tr>').join('')||'<tr><td colspan="6">No balance remains to repay.</td></tr>';
+}
+function calculateLimit(){
+ $('heloc-limit-status').textContent='';
+ const checks=[['heloc-home-value',0,1000000000],['heloc-first-mortgage',0,1000000000],['heloc-other-liens',0,1000000000],['heloc-cltv',1,100]];
+ const bad=checks.find(([id,min,max])=>!valid(id,min,max));
+ if(bad){$('heloc-limit-status').textContent='Enter a valid value for '+bad[0].replace('heloc-','').replaceAll('-',' ')+'.';return;}
+ const home=num('heloc-home-value'),first=num('heloc-first-mortgage'),other=num('heloc-other-liens'),cltv=num('heloc-cltv');
+ const existing=first+other,maxDebt=home*cltv/100,available=Math.max(0,maxDebt-existing),equity=home-existing;
+ $('heloc-available-line').textContent=money(available);$('heloc-equity').textContent=money(equity);$('heloc-max-debt').textContent=money(maxDebt);$('heloc-existing-debt').textContent=money(existing);
+ $('heloc-limit-summary').textContent=available===0?'Under this CLTV assumption, no additional secured borrowing capacity is estimated. A lender may use a different valuation or underwriting limit.':'This is a scenario estimate only. Actual lender eligibility and available credit may be lower, including after appraisal and underwriting.';
+}
+$('heloc-calc').addEventListener('click',calculate);
+$('heloc-limit-calc').addEventListener('click',calculateLimit);
+$('heloc-draw-method').addEventListener('change',()=>{$('heloc-principal-wrap').hidden=$('heloc-draw-method').value!=='principal';});
+$('heloc-payment-mode').addEventListener('click',()=>{$('heloc-payment-panel').hidden=false;$('heloc-payment-panel').classList.remove('heloc-hidden');$('heloc-limit-panel').hidden=true;$('heloc-payment-mode').setAttribute('aria-pressed','true');$('heloc-limit-mode').setAttribute('aria-pressed','false');});
+$('heloc-limit-mode').addEventListener('click',()=>{$('heloc-payment-panel').hidden=true;$('heloc-limit-panel').hidden=false;$('heloc-limit-mode').setAttribute('aria-pressed','true');$('heloc-payment-mode').setAttribute('aria-pressed','false');calculateLimit();});
+$('heloc-use-limit').addEventListener('click',()=>{$('heloc-balance').value=num('heloc-home-value')*num('heloc-cltv')/100-num('heloc-first-mortgage')-num('heloc-other-liens');$('heloc-balance').value=Math.max(0,Number($('heloc-balance').value)).toFixed(2);$('heloc-payment-mode').click();calculate();$('heloc-balance').focus();});
+$('heloc-currency').addEventListener('change',()=>{calculate();calculateLimit();});
+$('heloc-calc').click();
+})();
+</script>
+</body></html>
