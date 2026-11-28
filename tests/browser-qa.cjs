@@ -78,6 +78,8 @@ const server = http.createServer((req,res) => {
     if(mfj.federal!==38.08) throw new Error('Paycheck married-filing-jointly withholding schedule mismatch: '+JSON.stringify(mfj));
     const hoh=await paycheckCalc({mode:'salary',frequency:'weekly',status:'hoh',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
     if(hoh.federal!==57.46) throw new Error('Paycheck head-of-household withholding schedule mismatch: '+JSON.stringify(hoh));
+    const exempt=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,exempt:true,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
+    if(exempt.federal!==0) throw new Error('2026 W-4 exemption checkbox should zero regular federal withholding');
     const step3=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:2600,step4a:0,step4b:0,step4c:0,ytdSS:0,ytdMedicare:0,postTax:0});
     if(step3.federal!==28.08) throw new Error('Paycheck W-4 Step 3 annual credit mismatch: '+JSON.stringify(step3));
     const step4=await paycheckCalc({mode:'salary',frequency:'weekly',status:'single',step2:false,salary:52000,rate:0,hours:0,otHours:0,otRate:0,k401:0,step3:0,step4a:2600,step4b:0,step4c:10,ytdSS:0,ytdMedicare:0,postTax:0});
