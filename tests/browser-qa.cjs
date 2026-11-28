@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 const pages = [
   'compound-interest.html','loan-calculator.html','monthly-budget.html',
   'savings-goal.html','emergency-fund.html','debt-payoff.html',
-  'mortgage-calculator.html','mortgage-refinance-calculator.html','auto-loan-calculator.html','credit-card-payoff.html',
+  'mortgage-calculator.html','mortgage-refinance-calculator.html','auto-loan-calculator.html','heloc-calculator.html','credit-card-payoff.html',
   'retirement-calculator.html','student-loan-payoff.html','net-worth-calculator.html','credit-card-minimum-payment.html','rent-vs-buy.html','cash-flow-planner.html','debt-to-income.html','rent-affordability.html','credit-utilization.html'
 ];
 const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.xml':'application/xml','.txt':'text/plain'};
@@ -47,7 +47,7 @@ const server = http.createServer((req,res) => {
     const homeCards=await page.locator('.tool-card a[href]').count();
     if(homeCards<12) throw new Error('Homepage calculator navigation links missing: '+homeCards);
     const directHomeCards=await page.locator('#calculators .tool-grid > .tool-card').count();
-    if(directHomeCards!==19) throw new Error('Homepage must show 19 separate calculator cards; found '+directHomeCards);
+    if(directHomeCards!==20) throw new Error('Homepage must show 20 separate calculator cards; found '+directHomeCards);
 
     for(const file of pages){
       const response=await page.goto('http://127.0.0.1:4173/'+file);
@@ -60,12 +60,30 @@ const server = http.createServer((req,res) => {
       if(await calc.count()<1) throw new Error(file+' missing a calculator action');
       await calc.first().click();
       const results=page.locator('.result-grid');
-      if(await results.count()!==1) throw new Error(file+' missing result region');
-      const text=(await results.innerText()).trim();
+      if(file!=='heloc-calculator.html' && await results.count()!==1) throw new Error(file+' missing result region');
+      const text=(await results.first().innerText()).trim();
       if(!text || /—/.test(text) || /Check inputs/.test(text)) throw new Error(file+' default calculation did not produce results: '+text);
-      if(await results.getAttribute('aria-live')!=='polite') throw new Error(file+' result region is not announced politely');
+      if(await results.first().getAttribute('aria-live')!=='polite') throw new Error(file+' result region is not announced politely');
     }
 
+
+    // HELOC calculator: known-answer, zero-rate, invalid input, CLTV and mode-switch checks.
+    await page.goto('http://127.0.0.1:4173/heloc-calculator.html');
+    await page.locator('#heloc-calc').click();
+    if(await page.locator('#heloc-draw-payment').innerText()!=='$354.17') throw new Error('HELOC draw payment known answer mismatch');
+    if(await page.locator('#heloc-repay-payment').innerText()!=='$433.91') throw new Error('HELOC repayment payment known answer mismatch');
+    if(!(await page.locator('#heloc-payment-shock').innerText()).includes('$79.')) throw new Error('HELOC payment shock mismatch');
+    if((await page.locator('#heloc-stress-payment').innerText())===(await page.locator('#heloc-repay-payment').innerText())) throw new Error('HELOC stress payment should differ from base rate');
+    await page.locator('#heloc-repay-rate').fill('0'); await page.locator('#heloc-calc').click();
+    if(await page.locator('#heloc-repay-payment').innerText()!=='$208.33') throw new Error('HELOC zero-rate repayment mismatch');
+    await page.locator('#heloc-rate').fill('-1'); await page.locator('#heloc-calc').click();
+    if(!(await page.locator('#heloc-status').innerText()).includes('Check')) throw new Error('HELOC negative rate should be rejected');
+    await page.locator('#heloc-rate').fill('8.5'); await page.locator('#heloc-limit-mode').click();
+    if(await page.locator('#heloc-available-line').innerText()!=='$100,000.00') throw new Error('HELOC CLTV available-line known answer mismatch');
+    await page.locator('#heloc-first-mortgage').fill('400000'); await page.locator('#heloc-limit-calc').click();
+    if(await page.locator('#heloc-available-line').innerText()!=='$0.00') throw new Error('HELOC available line must not be negative');
+    await page.locator('#heloc-payment-mode').click();
+    if(await page.locator('#heloc-payment-panel').isHidden()) throw new Error('HELOC payment mode did not reopen');
 
     // Mortgage refinance: independently checked default payment, zero-rate and invalid-rate behavior.
     await page.goto('http://127.0.0.1:4173/mortgage-refinance-calculator.html');
@@ -856,7 +874,7 @@ const server = http.createServer((req,res) => {
     for(const href of ['about.html','contact.html','privacy.html','terms.html','disclaimer.html','editorial.html']){
       if(!homepageSource.includes('href="'+href+'"')) throw new Error('Homepage footer is missing '+href);
     }
-    if(!homepageSource.includes('19 useful calculators')) throw new Error('Homepage calculator count is not 19');
+    if(!homepageSource.includes('20 useful calculators')) throw new Error('Homepage calculator count is not 20');
     if(!homepageSource.includes('id="resources"')) throw new Error('Resources navigation target is missing');
     if(!homepageSource.includes('cash-flow-budget-guide.html')) throw new Error('Homepage is missing the cash-flow guide link');
     if(!homepageSource.includes('debt-to-income.html')) throw new Error('Homepage is missing the Debt-to-Income calculator link');
