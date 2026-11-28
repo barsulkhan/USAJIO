@@ -1,0 +1,87 @@
+# USAJIO — বর্তমান কাজের অবস্থা ও পরবর্তী চ্যাট হ্যান্ডঅফ
+সর্বশেষ আপডেট: 2026-11-29
+
+এই ফাইলটি নতুন চ্যাটে প্রথমে পড়তে হবে। বিস্তারিত ঐতিহাসিক কাজ, commit, validation ও source notes-এর জন্য `PROJECT_WORK_LOG.md` এবং অগ্রাধিকার/চেকলিস্টের জন্য Issue #85 পড়ুন। আগের কাজ পুনরায় করবেন না।
+
+## Repository
+- GitHub: https://github.com/barsulkhan/USAJIO
+- Live site: https://barsulkhan.github.io/USAJIO/
+- Roadmap: https://github.com/barsulkhan/USAJIO/issues/85
+- Work log: https://github.com/barsulkhan/USAJIO/blob/main/PROJECT_WORK_LOG.md
+- Previous handoff: https://github.com/barsulkhan/USAJIO/blob/main/NEXT_CHAT_HANDOFF.md
+
+## আজকের প্রধান কাজ — Paycheck Calculator MVP: MERGED
+- PR #91: https://github.com/barsulkhan/USAJIO/pull/91
+- Squash merge commit: `a6f4d29c06068ffc8de0746ec927320044502453`
+- Tested PR head: `23ec7661442e1349a674dbdc47eed661ab5e1ec2`
+- Added `paycheck-calculator.html`, homepage card, sitemap route, Lighthouse URL targets and browser tests.
+- Implemented 2026 federal income-tax withholding using IRS Pub. 15-T Worksheet 1A; W-4 filing status, Step 2, Steps 3/4; salary/hourly and common pay frequencies; employee Social Security/Medicare/Additional Medicare; traditional 401(k), YTD wage fields and post-tax deductions.
+- Browser QA #206 PASSED: https://github.com/barsulkhan/USAJIO/actions/runs/46177682116
+  - 12 calculator known-answer/edge-case checks passed.
+  - Privacy checks, responsive/keyboard checks, Finance Workspace checks passed.
+  - 39 indexable HTML pages audited; axe WCAG 2.1 A/AA returned zero violations.
+- Lighthouse #184 PASSED Desktop + Mobile: https://github.com/barsulkhan/USAJIO/actions/runs/46177682152
+- `PROJECT_WORK_LOG.md` and Issue #85 updated with merge and QA evidence.
+- IMPORTANT SCOPE LIMIT: this is Federal + employee FICA only. State/city/local income tax, state disability and paid-leave payroll programs are excluded. Do not call it a 50-state calculator or silently represent unsupported state taxes as zero.
+- LIVE STATUS: main branch contains the page and sitemap route, but GitHub Pages deployment for this merge and the live URL were not independently verified in this session. Verify before claiming live.
+
+## HELOC Calculator — MERGED
+- PR #88: https://github.com/barsulkhan/USAJIO/pull/88
+- Merge commit: `190e25bb852753193b5f71310e725ce5744663a1`
+- Post-merge work-log contrast correction commit: `ab0d92693319c523ef4e04b690b82d3cd38e0c75`; later contrast fix commit `f53649104fb0b553f749b220b4d76449ecbe7f47`.
+- Includes Payment Calculator and Borrowing Limit Estimate modes, draw-period scenarios, repayment amortization, payment shock, rate stress, fees and repayment schedule, educational guide, SEO metadata, homepage listing and sitemap route.
+- Browser QA #197 PASSED: https://github.com/barsulkhan/USAJIO/actions/runs/46175458289
+- Lighthouse #175 PASSED Desktop + Mobile: https://github.com/barsulkhan/USAJIO/actions/runs/46175458161
+- Known limitations are documented in the page and work log: no future draws, live index forecast, contract-specific minimum-payment floor or balloon simulation; simplified draw scenario and fully amortizing repayment estimate.
+- Live deployment was not independently confirmed in the earlier work session; verify only if needed.
+
+## Paycheck research package — MERGED
+- PR #90: https://github.com/barsulkhan/USAJIO/pull/90
+- Merge commit: `ececd6a2ebdcd8b4c3b3ebed4efab193825a1969`
+- Research docs on main: `PAYCHECK_RESEARCH.md`, `PAYCHECK_STATE_SOURCE_MATRIX_2026.md`, `PAYCHECK_KNOWN_ANSWER_FIXTURES.md`.
+- 50 states + DC source matrix exists, but it is a research tracker, not proof that every jurisdiction is implementation-ready.
+- Delaware current-year employee withholding tables and Kansas 2026 applicability remain unconfirmed. Do not enable until official agency confirmation and source-derived tests are complete.
+
+## Other completed merged work
+- PR #84: calculator/guide content, metadata and heading improvements.
+- PR #86: Student Loan Guide content upgrade; deployment was recorded as successful in work log.
+- PR #87: Finance Dashboard contrast/logo sizing and GitHub Actions runtime updates; merge commit `3238143347ad3c98c338702f0c02d8b4b0f13a58`; GitHub Pages deployment run `45391501208` completed successfully.
+- PR #82: monthly spending planner.
+- See `PROJECT_WORK_LOG.md` for detailed audit history and QA.
+
+## Remaining work — prioritized
+
+### A. Verify deployment (first next step)
+- [ ] Check GitHub Pages deployment/workflow for Paycheck Calculator merge commit `a6f4d29c06068ffc8de0746ec927320044502453`.
+- [ ] Open and verify `https://barsulkhan.github.io/USAJIO/paycheck-calculator.html` returns the expected page after deployment.
+- [ ] If deployment failed, inspect Pages workflow and fix/re-run; do not claim the page is live until verified.
+- [ ] Optionally verify HELOC live route similarly: `https://barsulkhan.github.io/USAJIO/heloc-calculator.html`.
+
+### B. Paycheck calculator — state/local coverage
+- [ ] Obtain authoritative current-year confirmation/publications for Delaware and Kansas.
+- [ ] Continue source verification for remaining states and local jurisdictions, disability/paid-leave payroll programs.
+- [ ] Extract each jurisdiction's official algorithm, effective dates, filing status/pay frequency and locality rules.
+- [ ] Add independent known-answer and bracket-boundary regression tests.
+- [ ] Add state/local calculations only when the relevant sources and tests are ready. Until then, keep exclusions visible.
+
+### C. SEO / indexing / analytics — owner-dependent items
+- [ ] Purchase and connect custom domain (owner action).
+- [ ] After custom-domain connection, update sitemap URLs and submit sitemap in Google Search Console.
+- [ ] After sitemap processing, request indexing for priority pages (manual owner action).
+- [ ] Recheck previously unknown/not-indexed URLs only after a meaningful interval or new sitemap/indexing action; URL details are in Issue #85.
+- [ ] Create a dedicated GA4 property for USAJIO, connect it and verify data collection. NEVER connect the existing infojano.com GA4 property.
+- [ ] AdSense readiness review and eventual setup remain pending; actual USAJIO Page RPM is unknown until real AdSense revenue/pageview data exists.
+- [ ] Establish a monthly SEO/analytics review.
+
+### D. Existing QA/content follow-ups
+- [ ] Review any remaining historic Lighthouse findings only when detailed reports are available; do not assume a prior score issue is fixed without evidence.
+- [ ] Continue calculator functional/mobile edge-case tests and authoritative-source maintenance.
+- [ ] Keep YMYL finance assumptions, update dates, disclaimers and primary sources accurate.
+
+## Important research/business rules
+- Estimated Page RPM is not actual USAJIO revenue. Keep Page RPM distinct from advertiser Google Ads CPC.
+- No actual USAJIO GA4 audience mix or AdSense earnings are available in the recorded context.
+- Avoid duplicate calculators/pages; audit current homepage and sitemap before proposing new content.
+- Do not deploy/publish new unapproved work. Existing conditional authorization allowed merge/deployment after all required tests passed; the Paycheck PR was merged after QA passed, but its Pages deployment is still unverified.
+- Maintain all completed and pending tasks in `PROJECT_WORK_LOG.md` and Issue #85.
+- Respond to the owner in Bengali; clearly separate Done, Pending and Blocked.
