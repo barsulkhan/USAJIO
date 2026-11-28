@@ -118,3 +118,6 @@ The following list is the complete 50-state + DC scope. Unless named in the veri
 - [ ] Obtain written Delaware DOR confirmation or a current employee withholding publication before supporting Delaware calculations.
 - [ ] Kansas KW-100 remains a July 1, 2024 schedule; obtain a 2026-current confirmation/publication before treating it as current.
 - Sources: https://revenuefiles.delaware.gov/docs/weekly.pdf ; https://revenuefiles.delaware.gov/docs/semi-mth.pdf ; https://revenue.delaware.gov/employers-guide-withholding-tables/.
+
+
+- Kansas detail (2026-11-29): the current KW-100 landing page labels its withholding rates effective July 1, 2024; the official PDF's percentage-method tables retain a Jan. 1, 2021 effective-date note. Kansas FY2026 Circular 26-P-014 is explicitly for federal withholding tables, so it is not evidence of a Kansas state withholding update. The current KW-100 remains the best official method reference, but no 2026-specific state schedule or confirmation was found. Sources: https://ksrevenue.gov/kw100.html ; https://www.ksrevenue.gov/pdf/kw100.pdf ; https://admin.ks.gov/offices/accounts-reports/informational-messages-and-circulars/payroll-circulars/p-fy-2026a.
