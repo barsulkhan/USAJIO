@@ -431,3 +431,6 @@ For every future task, append:
 - [ ] Validate the IRS worksheet/tables and FICA edge cases independently; do not claim state/local coverage.
 - [ ] No merge/deployment until tests pass and owner explicitly approves release.
 - Official sources: https://www.irs.gov/publications/p15t ; https://www.ssa.gov/news/en/cola/factsheets/2026.html.
+
+- [x] Added the 2026 Form W-4 federal-withholding exemption checkbox (for eligible users only); regular-wage federal withholding is set to zero when selected. This does not remove FICA withholding.
+- [x] Added a regression assertion for the exemption checkbox.
