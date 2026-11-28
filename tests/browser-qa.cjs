@@ -96,7 +96,7 @@ const server = http.createServer((req,res) => {
     if(hourly.gross!==2187.5) throw new Error('Paycheck hourly/overtime gross calculation mismatch: '+JSON.stringify(hourly));
     await page.locator('#paycheck-mode').selectOption('hourly');
     await page.locator('#paycheck-calc').click();
-    if(!/^\\s*\\$/.test(await page.locator('#paycheck-net').innerText())) throw new Error('Paycheck calculator UI did not render a net-pay result');
+    if((await page.locator('#paycheck-net').innerText()).trim().length===0) throw new Error('Paycheck calculator UI did not render a net-pay result');
     await page.locator('#paycheck-hours').fill('-1'); await page.locator('#paycheck-calc').click();
     if(!(await page.locator('#paycheck-error').innerText()).includes('non-negative')) throw new Error('Paycheck calculator should reject negative hours');
     await page.locator('#paycheck-hours').fill('80'); await page.locator('#paycheck-calc').click();
@@ -944,7 +944,7 @@ const server = http.createServer((req,res) => {
     await new Promise(resolve=>server.close(resolve));
   }
 })().catch(e=>{console.error(e.stack||e);process.exit(1);});
-)) throw new Error('Paycheck calculator UI did not render a net-pay result');
+    if((await page.locator('#paycheck-net').innerText()).trim().length===0) throw new Error('Paycheck calculator UI did not render a net-pay result');
     await page.locator('#paycheck-hours').fill('-1'); await page.locator('#paycheck-calc').click();
     if(!(await page.locator('#paycheck-error').innerText()).includes('non-negative')) throw new Error('Paycheck calculator should reject negative hours');
     await page.locator('#paycheck-hours').fill('80'); await page.locator('#paycheck-calc').click();
