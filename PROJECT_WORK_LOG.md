@@ -242,3 +242,15 @@ For every future task, append:
 - CI recheck at this update: Browser QA run 46175085539 and Lighthouse run 46175085453 still report in_progress; no final QA conclusion available.
 - Commit: `c5988904258b36aee72028bd77e75374325adde8`.
 - Next: continue primary-source discovery for the remaining states in batches; extract and test state methods only after each source is captured. Owner approval remains required before calculator implementation. No production code, sitemap, merge or deployment changes were made.
+
+
+#### Expanded primary-source discovery — 2026-11-28
+- [x] Expanded the state source matrix using linked state revenue/tax agency publications and official state-government sources.
+- [x] Added or corrected 2026 source records for Alabama, Arkansas (2026 employer instructions/tables), Arizona, Colorado, Connecticut, DC, Florida, Georgia, Hawaii, Idaho, Indiana, Iowa, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota paid-leave, Mississippi, Missouri, Montana, Nebraska, New Jersey payroll programs, New Mexico, North Carolina, North Dakota, Oklahoma, Oregon, Pennsylvania local tax lookup, Rhode Island tax thresholds, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington paid-leave/WA Cares, West Virginia and Wisconsin.
+- [x] Added official no-wage-income-tax evidence leads for Florida, Nevada, New Hampshire and Tennessee; Alaska and Wyoming still need direct final authority confirmation.
+- [x] Explicitly flagged stale/partial or inaccessible sources rather than claiming verified 2026 calculation support: Delaware employer guide still references older table year; Kansas KW-100 page says effective July 1, 2024; Arizona/Maine/Massachusetts official URLs return 403 in the reader; Hawaii statute source 403; New Mexico official PDF content type unreadable; Virginia source timed out; Alaska/Wyoming authority evidence incomplete.
+- [ ] Extract 2026 algorithms/tables and independent known-answer tests for each enabled state; source links alone do not satisfy accuracy acceptance.
+- [ ] Confirm all employee payroll deductions and locality coverage separately (e.g. municipal occupational/EIT, paid leave, disability, transit, UI, WA Cares).
+- [ ] Continue final direct-source discovery for Alaska, Delaware current-year tables, Kansas current-year rate version and Wyoming.
+- Matrix commit: `bf84dbdf9b2aded22233bd462ab8f9dbabd21409`.
+- No paycheck calculator implementation, sitemap, homepage or production changes.
