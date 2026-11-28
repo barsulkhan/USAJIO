@@ -188,6 +188,6 @@ For every future task, append:
   - WordStream 2026 Google Ads benchmarks: https://www.wordstream.com/blog/2026-google-ads-benchmarks
   - Google Search helpful-content / YMYL guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
   - KWS Trends US keyword reports: https://www.kwstrends.com/keywords/us/401k-calculator ; https://www.kwstrends.com/keywords/us/heloc-calculator ; https://www.kwstrends.com/keywords/us/paycheck-calculator ; https://www.kwstrends.com/keywords/us/roth-ira-calculator ; https://www.kwstrends.com/keywords/us/debt-consolidation ; https://www.kwstrends.com/keywords/us/personal-loan-calculator ; https://www.kwstrends.com/keywords/us/auto-loan-calculator
-- Commit: to be returned by this documentation update.
+- Commit: `b46626e74dc708062dae4e0ce716f456e16de6e4` (verified direct documentation commit).
 - PR: direct documentation update; no website code change.
 - Follow-up: user approval required before implementing any page or calculator. Owner still needs a separate USAJIO GA4 property and AdSense account/data for real RPM measurement.
