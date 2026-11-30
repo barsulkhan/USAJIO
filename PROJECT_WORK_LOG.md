@@ -555,3 +555,12 @@ For every future task, append:
 - Commit: see commit SHAs returned for the documentation updates; each update is recorded in GitHub history.
 - PR: not applicable; documentation-only updates on main.
 - Follow-up: apply this protocol after every meaningful work batch. It cannot preserve a ChatGPT session itself or bypass product usage limits; it preserves project state in GitHub so a new chat can resume from evidence.
+
+
+### 2026-11-30 — Browser QA false-positive diagnosed and test refined
+- Status: In Progress (diagnostic fix committed; latest CI run still executing).
+- Evidence: Browser QA run #209 failed at the Net Worth privacy check because the test counted the site's disclosed GA4 page-view telemetry as calculator data transfer. The captured request URL was a Google Analytics 4 `/g/collect` request; the failure did not show entered financial values in the request.
+- Change: updated the test instrumentation to exclude GA4/gtag telemetry from the application data-transfer counter, while retaining outgoing-request inspection for private financial values. No production calculator code or policy text was changed.
+- Commit: `fe480e31817db9dd4f894b3a6291dd4d16522bcc` on `qa/trust-navigation-regression-2026-11-30`.
+- CI: run #210 https://github.com/barsulkhan/USAJIO/actions/runs/46484909274 was queued/in progress at last check; Playwright installation was running and test step had not started. No pass/fail result claimed.
+- PR #92 remains open and unmerged. Next: inspect run #210; if it fails, use the exact log to correct the test. Merge only after successful required checks.
