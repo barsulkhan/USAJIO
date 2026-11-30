@@ -162,3 +162,12 @@
 - [x] Updated the three existing project records to point to and enforce the protocol.
 - Important limitation: this does not extend or bypass ChatGPT usage limits and cannot guarantee prior chat memory. It makes project progress recoverable from GitHub's durable records.
 - Next: resume the open Browser QA regression PR #92 by checking Actions run #207; merge only if the required checks pass.
+
+
+## Main work resumed — Browser QA diagnostic (2026-11-30)
+- [x] Re-checked PR #92 and Actions history; confirmed run #207 failed in the Net Worth privacy regression check, not in Playwright installation.
+- [x] Inspected run #209 logs and identified the false positive: the privacy instrumentation counted a GA4 `/g/collect` telemetry request as application data transfer. The captured request was Google Analytics page-view telemetry; no entered financial value was shown in that URL.
+- [x] Refined test-only instrumentation in commit `fe480e31817db9dd4f894b3a6291dd4d16522bcc` to distinguish disclosed GA4 telemetry from application data transfer, retaining financial-value request checks.
+- [ ] Latest Browser QA run #210 is still pending/in progress; no pass/fail result yet: https://github.com/barsulkhan/USAJIO/actions/runs/46484909274.
+- [ ] PR #92 remains open and unmerged. Do not merge until required checks pass.
+- Next action: inspect run #210 result/logs; fix any remaining test failures and update the work log/status again.
