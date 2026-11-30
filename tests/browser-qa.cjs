@@ -67,6 +67,19 @@ const server = http.createServer((req,res) => {
     }
 
 
+    
+    // Finance Dashboard accessibility regression coverage, including WCAG AA contrast.
+    const dashboard=await page.goto('http://127.0.0.1:4173/finance-dashboard.html');
+    if(!dashboard || !dashboard.ok()) throw new Error('Finance Dashboard failed to load');
+    await page.waitForLoadState('networkidle');
+    await auditA11y('finance-dashboard.html');
+    for(const label of ['Monthly income','Monthly expenses','Monthly savings','Cash & savings','Investments & retirement','Property & other assets','Loans & other liabilities']){
+      if(await page.getByLabel(label).count()!==1) throw new Error('Finance Dashboard input label is missing or ambiguous: '+label);
+    }
+    if(await page.getByRole('button',{name:'Reset workspace data'}).count()!==1) throw new Error('Finance Dashboard reset button has no accessible name');
+    if(await page.getByRole('dialog').count()!==1) throw new Error('Finance Dashboard entry dialog is missing');
+
+
     // 2026 Paycheck Calculator: IRS Pub. 15-T percentage-method and FICA known answers.
     await page.goto('http://127.0.0.1:4173/paycheck-calculator.html');
     const paycheckCalc=async(input)=>await page.evaluate(v=>window.calculatePaycheck2026(v),input);
