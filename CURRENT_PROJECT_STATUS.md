@@ -122,3 +122,12 @@
 - [ ] Owner decision: dedicated public contact email or functional form, if desired.
 - [ ] Later technical/privacy check: verify GA4 firing/consent behavior; current source inspection confirms tag presence, not full legal compliance.
 - Evidence: [Privacy Policy](https://github.com/barsulkhan/USAJIO/blob/main/privacy.html), [Work Plan](https://github.com/barsulkhan/USAJIO/blob/main/ADSENSE_READINESS_WORK_PLAN.md).
+
+
+## AdSense readiness — Phase 1 trust-page source review batch 2 (2026-11-30)
+- [x] Reviewed Editorial Policy, About, Financial Disclaimer and Terms from the main-branch source.
+- [x] Standardized their review dates to 30 November 2026; clarified Editorial Policy's public GitHub Issues feedback route; added trust-policy cross-links in Terms.
+- [x] Recorded the review in `ADSENSE_READINESS_WORK_PLAN.md` and `PROJECT_WORK_LOG.md`.
+- [ ] Full-site footer/navigation audit, live deployment verification, GA4 consent/runtime checks and legal compliance review remain pending.
+- [ ] Owner decisions remain pending for a dedicated support channel and maintainer/editor identity.
+- Evidence: Editorial `ecef7b1f21a94821935243f28ff2f81dd51b8126`; About `ce1d7a9a87ee0265988fc7363b06b0cdb7f10c4b`; Disclaimer `f0f963eb287e79f7a5c164a46f3d885245bdb3a5`; Terms `b3f33208f35a383bed41b0677d5dc9062c6f3854`; plan `44da556d8daf066f4f2361904b79c31fa80f060c`.
