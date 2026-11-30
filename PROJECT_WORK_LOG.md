@@ -587,3 +587,10 @@ For every future task, append:
 - Follow-up review of `privacy.html` found repeated future-AdSense disclosure text. Removed the duplicate paragraph and updated the review date. Commit: `74a15e37f3821bac12e372985ce83629ad881fca`.
 - Lighthouse run #185 (mobile + desktop) was still in progress at last check: https://github.com/barsulkhan/USAJIO/actions/runs/46486219277. Do not report performance scores until its logs/results complete.
 - Live GitHub Pages deployment, GA4 firing/consent configuration and jurisdiction-specific legal compliance remain unverified. No claim of AdSense approval/readiness is made.
+
+
+### 2026-12-01 — GitHub Pages deployment run #206
+- [x] Deployment workflow: https://github.com/barsulkhan/USAJIO/actions/runs/46486948247 — completed successfully.
+- [x] Job log confirms Pages build version `998bc7073ed4225eb48d6e20c79565d543a10a28`, matching the current main commit containing the PR #92 merge, privacy-policy cleanup and project records; deployment action reported success.
+- [ ] A separate HTTP/browser inspection of the live URL was not available through the current page-fetch channel, so no independent visual/live-content QA is claimed.
+- Lighthouse run #185: desktop completed successfully; mobile was still running at last check. Await mobile completion before recording full performance outcome.
