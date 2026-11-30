@@ -138,3 +138,11 @@
 - [x] Found inconsistent coverage: several pages already have all six trust links; multiple guides have only a brand link; Finance Dashboard has a custom footer without trust-policy links.
 - [ ] Footer standardization and repeat audit remain pending; preserve dashboard controls and page-specific layout.
 - No footer code changed in this audit batch; live deployment remains unverified.
+
+
+## AdSense readiness — trust navigation source edits completed (2026-11-30)
+- [x] Standardized six trust links on eight older guide pages, Monthly Spending Planner, Rent vs Buy and Finance Dashboard.
+- [x] Added matching navigation blocks to About, Contact, Privacy, Editorial Policy, Financial Disclaimer and Terms.
+- [x] Re-fetched all 17 changed files and verified the expected links/blocks.
+- [ ] Browser/visual/accessibility regression and live deployment verification remain pending. No calculator logic or URLs were changed.
+- Work plan: `f13454d6576009341ccf3d6d47fb42911fadedc1`; work log: `adb19648d6bacbb976adb1e41ac4534975f22f62`.
