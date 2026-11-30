@@ -148,3 +148,26 @@ Inspected all 10 URLs in Batch 02 through the connected Google Search Console pr
 6. monthly-spending-planner.html — URL is unknown to Google.
 
 Note: Inspection is not the same as submitting a Request Indexing action. No indexing request was submitted by this assistant. Keep the four indexed URLs out of the pending queue. Only request indexing for the six remaining URLs after reviewing their inspection results.
+
+
+## J. Current confirmed Indexed list — Search Console recheck (2026-11-30)
+
+All 15 URLs below were individually inspected in the connected Google Search Console property on 2026-11-30 and returned **Submitted and indexed**. These URLs must not be offered again as pending indexing requests.
+
+1. [Homepage](https://barsulkhan.github.io/USAJIO/)
+2. [auto-loan-calculator.html](https://barsulkhan.github.io/USAJIO/auto-loan-calculator.html)
+3. [mortgage-calculator.html](https://barsulkhan.github.io/USAJIO/mortgage-calculator.html)
+4. [savings-goal.html](https://barsulkhan.github.io/USAJIO/savings-goal.html)
+5. [loan-calculator.html](https://barsulkhan.github.io/USAJIO/loan-calculator.html)
+6. [compound-interest.html](https://barsulkhan.github.io/USAJIO/compound-interest.html)
+7. [debt-payoff.html](https://barsulkhan.github.io/USAJIO/debt-payoff.html)
+8. [emergency-fund.html](https://barsulkhan.github.io/USAJIO/emergency-fund.html)
+9. [monthly-budget.html](https://barsulkhan.github.io/USAJIO/monthly-budget.html)
+10. [debt-to-income.html](https://barsulkhan.github.io/USAJIO/debt-to-income.html)
+11. [mortgage-refinance-calculator.html](https://barsulkhan.github.io/USAJIO/mortgage-refinance-calculator.html)
+12. [credit-card-payoff.html](https://barsulkhan.github.io/USAJIO/credit-card-payoff.html)
+13. [rent-affordability.html](https://barsulkhan.github.io/USAJIO/rent-affordability.html)
+14. [credit-utilization.html](https://barsulkhan.github.io/USAJIO/credit-utilization.html)
+15. [retirement-calculator.html](https://barsulkhan.github.io/USAJIO/retirement-calculator.html)
+
+Recheck details: all returned PASS / Submitted and indexed; the declared canonical and Google-selected canonical matched for each inspected URL. Last crawl timestamps are available in the 2026-11-30 Search Console inspection results. This current list supersedes older provisional/historical status notes for these 15 URLs.
