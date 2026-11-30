@@ -545,3 +545,13 @@ For every future task, append:
 - [x] GitHub Actions Browser QA run #207 started: https://github.com/barsulkhan/USAJIO/actions/runs/46482990991.
 - [ ] At last check, run #207 was still `in_progress`; Playwright installation was running and test step had not started. No pass/fail result is claimed yet.
 - PR #92 remains open and unmerged pending CI result. The test changes only the QA script; it does not alter production pages.
+
+
+### 2026-11-30 — Durable Resume System established
+- Status: Done (documentation created and committed); future handoff operation is now the required workflow.
+- Files: RESUME_SYSTEM.md, CURRENT_PROJECT_STATUS.md, PROJECT_WORK_LOG.md, ADSENSE_READINESS_WORK_PLAN.md.
+- Change: created a one-line new-chat restart instruction, mandatory source-reading order, pre-work GitHub/PR/Actions verification checklist, status definitions, evidence/commit logging rules, safety guardrails and session handoff format. Linked the protocol from current status and AdSense plan.
+- Validation: files were fetched from the repository before editing; updates are committed to main. A post-commit fetch is the final content verification.
+- Commit: see commit SHAs returned for the documentation updates; each update is recorded in GitHub history.
+- PR: not applicable; documentation-only updates on main.
+- Follow-up: apply this protocol after every meaningful work batch. It cannot preserve a ChatGPT session itself or bypass product usage limits; it preserves project state in GitHub so a new chat can resume from evidence.
