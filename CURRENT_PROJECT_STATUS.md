@@ -193,3 +193,10 @@
 - [ ] Lighthouse run #185 mobile and desktop still in progress at last check: https://github.com/barsulkhan/USAJIO/actions/runs/46486219277. Check final outcome before claiming performance status.
 - [ ] Live GitHub Pages deployment remains unverified. GA4 runtime/consent behavior and legal compliance have not been certified.
 - [ ] Owner decisions still needed for a dedicated support email/form and public maintainer/editor identity; do not invent either.
+
+
+## GitHub Pages deployment — confirmed (2026-12-01)
+- [x] Pages workflow run #206 completed successfully: https://github.com/barsulkhan/USAJIO/actions/runs/46486948247.
+- [x] Deployment log reports successful deployment of Pages build version `998bc7073ed4225eb48d6e20c79565d543a10a28`, which is the current main commit containing PR #92 merge, Privacy Policy duplicate removal and project-record updates.
+- [ ] Independent HTTP/browser inspection of the live URL was not available in this session; deployment workflow success is confirmed, but separate visual/live-content verification is not claimed.
+- [ ] Lighthouse #185 desktop passed; mobile still in progress at last check.
