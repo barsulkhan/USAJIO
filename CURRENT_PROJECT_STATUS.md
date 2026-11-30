@@ -113,3 +113,12 @@
 - [ ] Live behavior, calculator correctness and policy compliance are not certified by this static inventory.
 - [ ] Next: Phase 1 trust-page review, starting Contact and Privacy, then Editorial Policy, About, Disclaimer and Terms.
 - Roadmap: [ADSENSE_READINESS_WORK_PLAN.md](https://github.com/barsulkhan/USAJIO/blob/main/ADSENSE_READINESS_WORK_PLAN.md).
+
+
+## AdSense readiness — Phase 1 progress (2026-11-30)
+- [x] Contact page reviewed: public GitHub issue tracker is clearly described for non-sensitive reports; no dedicated email/form is claimed.
+- [x] Privacy Policy corrected: it now discloses the GA4 tag actually present in site HTML (measurement ID `G-6ZY3F20JDH`) and links Google privacy/opt-out information. Previous text incorrectly said analytics was not run.
+- [ ] Remaining trust pages: Editorial Policy, About, Financial Disclaimer, Terms.
+- [ ] Owner decision: dedicated public contact email or functional form, if desired.
+- [ ] Later technical/privacy check: verify GA4 firing/consent behavior; current source inspection confirms tag presence, not full legal compliance.
+- Evidence: [Privacy Policy](https://github.com/barsulkhan/USAJIO/blob/main/privacy.html), [Work Plan](https://github.com/barsulkhan/USAJIO/blob/main/ADSENSE_READINESS_WORK_PLAN.md).
