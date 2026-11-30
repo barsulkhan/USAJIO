@@ -49,17 +49,20 @@ Prepare USAJIO for a future Google AdSense review by improving original user val
 
 ### Phase 0 — Baseline and governance (first)
 - [x] Save this plan in the repository.
-- [ ] [x] Create a page inventory for all 40 HTML files: page type, user intent, unique value, source requirements, calculator/guide relationships, status and next action.
-[x] Mark utility/verification pages and duplicate routes separately from public content.
-[x] Establish a change log and owner approval checkpoints.
+- [x] Create a page inventory for all 40 HTML files: page type, user intent, unique value, source requirements, calculator/guide relationships, status and next action.
+- [x] Mark utility/verification pages and duplicate routes separately from public content.
+- [x] Establish a change log and owner approval checkpoints.
 
 Exit criteria: every HTML page has a documented role and a quality action (keep, improve, consolidate, or noindex/retire only after careful review).
 
 ### Phase 1 — Trust, identity and policy accuracy
 - [ ] Review About, Editorial Policy, Contact, Privacy, Terms and Financial Disclaimer against the actual site behavior.
+  - [x] Contact: reviewed; current GitHub Issues route is clearly described as public and non-sensitive only; no support email/form is claimed.
+  - [x] Privacy: found and corrected contradiction between live GA4 tag in site HTML and policy statement that analytics was not run. Policy now discloses GA4 measurement ID and links Google's privacy and opt-out information.
+  - [ ] Editorial Policy, About, Terms and Financial Disclaimer: review and cross-check claims against implementation.
 - [ ] Add a real, maintainable contact route selected by the owner (e.g. a dedicated email address or a functional form); never publish a fabricated address.
 - [ ] Clarify who maintains the content and how corrections are submitted, without inventing personal qualifications or credentials.
-- [ ] Ensure Privacy Policy explains GA4 data collection and relevant controls accurately; update again if AdSense is later installed.
+- [x] Ensure Privacy Policy explains the configured GA4 tag and links relevant Google privacy/opt-out information; verify consent/configuration details and update again if AdSense is later installed.
 - [ ] Check navigation/footer links expose key trust pages from every page.
 - [ ] Verify policy language is consistent and not overly broad.
 
@@ -169,4 +172,4 @@ At the end of each session report:
 
 ## Current next task
 
-Start Phase 0: build the full 40-page inventory, classifying each page and assigning a specific content/trust/technical action. Then begin Phase 1 trust-page review and Phase 2 guide batch 1. Do not submit AdSense yet.
+Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Financial Disclaimer and Terms, and resolve the owner decision on a dedicated email or functional contact form. Do not submit AdSense yet.
