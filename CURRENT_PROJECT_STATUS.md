@@ -131,3 +131,10 @@
 - [ ] Full-site footer/navigation audit, live deployment verification, GA4 consent/runtime checks and legal compliance review remain pending.
 - [ ] Owner decisions remain pending for a dedicated support channel and maintainer/editor identity.
 - Evidence: Editorial `ecef7b1f21a94821935243f28ff2f81dd51b8126`; About `ce1d7a9a87ee0265988fc7363b06b0cdb7f10c4b`; Disclaimer `f0f963eb287e79f7a5c164a46f3d885245bdb3a5`; Terms `b3f33208f35a383bed41b0677d5dc9062c6f3854`; plan `44da556d8daf066f4f2361904b79c31fa80f060c`.
+
+
+## AdSense readiness — site-wide trust footer audit (2026-11-30)
+- [x] Audited footer source across all 39 public HTML files.
+- [x] Found inconsistent coverage: several pages already have all six trust links; multiple guides have only a brand link; Finance Dashboard has a custom footer without trust-policy links.
+- [ ] Footer standardization and repeat audit remain pending; preserve dashboard controls and page-specific layout.
+- No footer code changed in this audit batch; live deployment remains unverified.
