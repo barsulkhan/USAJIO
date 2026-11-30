@@ -218,3 +218,9 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Diagnosed the Net Worth privacy test failure as a GA4 telemetry false positive (run #209 logs showed a GA4 `/g/collect` page-view request).
 - [x] Refined test-only instrumentation to distinguish disclosed analytics telemetry from application data transfer while retaining outgoing request checks for entered financial values. Commit: `fe480e31817db9dd4f894b3a6291dd4d16522bcc`.
 - [ ] Run #210 is pending/in progress; browser regression result remains unverified. PR #92 remains unmerged until required checks pass.
+
+
+### 2026-11-30 — Browser QA test harness correction
+- [x] Inspected run #210 logs: Playwright installed, but Node halted before browser tests because the GA4 URL-filter regex had invalid escaping.
+- [x] Corrected the regex syntax in the test-only `tests/browser-qa.cjs` change. Commit: `b5d64ed697249988613645a7d9d755777e157bda`.
+- [ ] Await a fresh CI run; no browser QA pass is claimed. PR #92 remains unmerged until required checks pass.
