@@ -470,3 +470,15 @@ For every future task, append:
 - [x] Added a transparent verification note to Roadmap Issue #85 (comment ID 7244187313).
 - No source code, branch, Pages settings, or production deployment was changed. No speculative redeploy was triggered.
 - Next step: repository owner or an authorized browser session should open GitHub `Actions` → `pages build and deployment`, verify the successful run/deployed commit, then open both live URLs. If the latest deployment is failed, inspect its run logs before retrying.
+
+
+### 2026-11-30 — AdSense readiness work plan created
+- [x] Created `ADSENSE_READINESS_WORK_PLAN.md` as the durable, phased work programme for USAJIO's future AdSense readiness.
+- [x] Separated facts verified in the repository/audit/GA4 setup from risks that still need page-by-page review.
+- [x] Recorded that the “Low value content” AdSense decision in the owner's screenshots applies to infojano.com, not USAJIO; it is a lesson/risk signal, not an AdSense decision against USAJIO.
+- [x] Recorded current evidence: 40/40 pages crawled HTTP 200/indexable in the 2026-11-30 audit; 38 URLs in sitemap; sitemap Search Console fetch discrepancy unresolved; GA4 USAJIO property/stream created and owner screenshots show Realtime events/page titles.
+- [x] Added six phases: baseline inventory; trust/policy accuracy; guide content quality; calculator usefulness/reliability; supporting content architecture; technical/analytics/search hygiene; final AdSense preflight.
+- [x] Prioritized the first guide batch and added owner decisions needed (real contact channel, truthful author/editor identity, approvals for material changes).
+- [ ] Next task: build a full inventory of all 40 HTML files and assign keep/improve/consolidate/technical action; then begin trust-page review and first guide batch.
+- [ ] Do not submit an AdSense review request until the final preflight is complete and the owner explicitly approves.
+- Plan commit: `5ab54c69939dbd042dbeca093bc971a486eb302b`.
