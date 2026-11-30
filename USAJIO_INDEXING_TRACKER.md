@@ -216,3 +216,15 @@ Current reconciled confirmed Indexed total: 20 URLs (15 in section J plus these 
 - GA4 connection currently resolves to property display name `infojano`, not a dedicated USAJIO property; no organic data rows were returned. Do not use this property as USAJIO analytics evidence. Create/connect a separate USAJIO GA4 property.
 - Recommended order: (1) confirm Search Console sitemap status and resubmit the existing sitemap if needed; (2) submit indexing requests for the two live but unknown new pages and priority unknown URLs; (3) create/connect dedicated USAJIO GA4; (4) rerun Lighthouse only after credits are available or use GitHub Actions Lighthouse workflow; (5) later consider a custom domain.
 - No website source code or production files were changed during this audit. This section records verification only.
+
+
+## N. Google Analytics 4 setup — 2026-11-30
+
+- Created GA4 property **USAJIO** under the existing Google Analytics account **YOUTUBE CHANNEL**. GA4 property ID: `properties/566292218`.
+- Created Web Data Stream **USAJIO Website** for `https://barsulkhan.github.io/USAJIO/`. Stream ID: `16449000943`.
+- Measurement ID transcribed from owner's screenshot: `G-6ZY3F20JDH`.
+- Added the standard Google tag (gtag.js) with this Measurement ID to the `<head>` of all 39 site HTML pages, excluding the Google Search Console verification HTML file. The tag was not added to non-HTML assets.
+- Updated the OpenSEO project GA4 integration from the previous `infojano` property to the new `USAJIO` property (property ID `properties/566292218`).
+- Enhanced Measurement was left enabled in the stream (as shown in the owner's screenshot).
+- Verification still pending: allow GitHub Pages deployment, then visit the live website and check GA4 Realtime/DebugView. The stream previously showed “No data received” before the tag was installed; do not claim data collection is active until a test visit appears.
+- No custom domain is required; the GitHub Pages URL is the configured website stream URL.
