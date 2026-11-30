@@ -244,3 +244,8 @@
 - [ ] Await PR #94 browser QA and review the rendered page content before merging.
 - [ ] Await PR #93 browser QA before merging the accessibility regression coverage.
 - No AdSense approval/readiness or legal compliance claim.
+
+
+## 2026-12-01 — CI review-date assertion maintenance
+- [x] Corrected stale browser QA expected review dates for the seven guides reviewed/expanded on 1 Dec 2026. Student Loan remains 24 Nov 2026; Cash-Flow Budget remains 22 Nov 2026.
+- [ ] New PR #93 browser QA run #46490065001, PR #94 browser QA run #46490075337, and PR #94 Lighthouse run #46490075182 were still in progress. Do not merge until checks complete successfully.
