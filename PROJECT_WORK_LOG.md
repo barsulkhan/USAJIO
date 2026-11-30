@@ -602,3 +602,14 @@ For every future task, append:
 - [x] Finance Dashboard is the exception on accessibility score: 96 on both mobile and desktop; other sampled pages report 100. This is a follow-up to investigate, not proof of a critical WCAG violation.
 - [ ] Review Lighthouse report artifact details for the Finance Dashboard accessibility finding; manual keyboard/screen-reader testing remains separate.
 - Lighthouse results are lab measurements from CI and should not be represented as field Core Web Vitals.
+
+
+### 2026-12-01 — Finance Dashboard Lighthouse and Money Guide source audit
+- Rechecked Lighthouse #185 mobile/desktop job logs. Finance Dashboard is the only sampled page at Accessibility 96; all other sampled pages are 100. Dashboard category scores otherwise remain strong (desktop Performance/Best Practices/SEO 99–100/100/100; mobile 100/100/100 in the report summary).
+- The available workflow logs contain only category summaries, not the failing accessibility audit names or affected elements. Artifact IDs: desktop 15410411756, mobile 15407859840. Artifact ZIP contents could not be read through the connected GitHub interface. No speculative accessibility code change made.
+- Source-reviewed all nine guides: auto-financing-guide.html, budgeting-guide.html, credit-score-guide.html, debt-payoff-guide.html, emergency-fund-guide.html, mortgage-basics-guide.html, retirement-planning-guide.html, student-loan-guide.html, cash-flow-budget-guide.html.
+- All nine have topic headings and official-source sections. Eight review dates are 22 November 2026; Student Loan Guide is 24 November 2026.
+- Verified Cash-Flow Budget example: $1,800 biweekly × 26 ÷ 12 = $3,900 average monthly income; example outflows add to $3,740; remainder = $160.
+- Checked the Student Loan Guide's central 2026 change claims against current Federal Student Aid pages. The official pages confirm SAVE ended by court order in March 2026 and eligibility for repayment plans is tied to loan types and disbursement dates around 1 July 2026; RAP is an available option. The guide correctly tells readers to check their own StudentAid.gov loan record and current plan guidance. Avoid simplifying mixed-loan or Parent PLUS eligibility.
+- No site content changed in this batch. Remaining editorial work: improve practical depth and examples in seven shorter guides; finish line-by-line claim/source/link checks for all guides; obtain exact Lighthouse audit details before any dashboard fix.
+- Sources checked: Federal Student Aid SAVE FAQs https://studentaid.gov/articles/save/ ; IDR FAQs https://studentaid.gov/articles/faqs-idr-plan/ ; CFPB auto-loan offer comparison https://www.consumerfinance.gov/ask-cfpb/how-do-i-compare-auto-loan-offers-what-should-i-look-at-besides-the-monthly-payment-en-753/ ; IRS 401(k) contribution limits https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits .
