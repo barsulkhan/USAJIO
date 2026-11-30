@@ -594,3 +594,11 @@ For every future task, append:
 - [x] Job log confirms Pages build version `998bc7073ed4225eb48d6e20c79565d543a10a28`, matching the current main commit containing the PR #92 merge, privacy-policy cleanup and project records; deployment action reported success.
 - [ ] A separate HTTP/browser inspection of the live URL was not available through the current page-fetch channel, so no independent visual/live-content QA is claimed.
 - Lighthouse run #185: desktop completed successfully; mobile was still running at last check. Await mobile completion before recording full performance outcome.
+
+
+### 2026-12-01 — Lighthouse run #185 complete
+- [x] Both jobs passed: mobile and desktop. Run: https://github.com/barsulkhan/USAJIO/actions/runs/46486219277.
+- [x] Desktop target pages report Performance 100, Best Practices 100 and SEO 100; mobile reports Performance 99–100, Best Practices 100 and SEO 100.
+- [x] Finance Dashboard is the exception on accessibility score: 96 on both mobile and desktop; other sampled pages report 100. This is a follow-up to investigate, not proof of a critical WCAG violation.
+- [ ] Review Lighthouse report artifact details for the Finance Dashboard accessibility finding; manual keyboard/screen-reader testing remains separate.
+- Lighthouse results are lab measurements from CI and should not be represented as field Core Web Vitals.
