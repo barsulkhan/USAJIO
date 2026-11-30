@@ -224,3 +224,9 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Inspected run #210 logs: Playwright installed, but Node halted before browser tests because the GA4 URL-filter regex had invalid escaping.
 - [x] Corrected the regex syntax in the test-only `tests/browser-qa.cjs` change. Commit: `b5d64ed697249988613645a7d9d755777e157bda`.
 - [ ] Await a fresh CI run; no browser QA pass is claimed. PR #92 remains unmerged until required checks pass.
+
+
+### 2026-11-30 — GA4 POST telemetry false positive
+- [x] Run #211 reached browser tests; paycheck and 12-calculator known-answer suites passed before Net Worth privacy test stopped on GA4's disclosed `POST /g/collect` telemetry.
+- [x] Narrowed the test exception to the exact Google Analytics collection endpoint for the non-read-method assertion; financial-value URL/body scanning remains enabled.
+- [ ] Await fresh CI run. No browser QA pass or AdSense readiness certification is claimed; PR #92 remains unmerged.
