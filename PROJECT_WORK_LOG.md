@@ -564,3 +564,9 @@ For every future task, append:
 - Commit: `fe480e31817db9dd4f894b3a6291dd4d16522bcc` on `qa/trust-navigation-regression-2026-11-30`.
 - CI: run #210 https://github.com/barsulkhan/USAJIO/actions/runs/46484909274 was queued/in progress at last check; Playwright installation was running and test step had not started. No pass/fail result claimed.
 - PR #92 remains open and unmerged. Next: inspect run #210; if it fails, use the exact log to correct the test. Merge only after successful required checks.
+
+
+### 2026-11-30 — Browser QA run #210 follow-up
+- [x] Run #210 completed and exposed a JavaScript regex syntax error in the GA4 telemetry exclusion (`Invalid regular expression flags`); Playwright installation succeeded, but browser tests did not execute.
+- [x] Corrected the regex escaping in `tests/browser-qa.cjs` (test-only) on PR #92 branch. Commit: `b5d64ed697249988613645a7d9d755777e157bda`.
+- [ ] New CI run and browser regression outcome pending. PR #92 remains open and unmerged; do not merge until required checks pass.
