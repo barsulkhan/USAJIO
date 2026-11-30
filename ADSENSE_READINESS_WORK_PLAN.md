@@ -254,3 +254,13 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Across the homepage and calculator targets in the workflow: desktop reports Performance 100, Best Practices 100 and SEO 100 on the sampled pages; mobile reports Performance 99–100, Best Practices 100 and SEO 100.
 - [ ] Finance Dashboard reports Accessibility 96 on both desktop and mobile; other sampled pages report Accessibility 100. Inspect the Lighthouse accessibility audit detail/artifact before deciding whether a focused fix is warranted.
 - [ ] Lighthouse lab results do not replace field Core Web Vitals or manual assistive-technology testing.
+
+
+### 2026-12-01 — Finance Dashboard and Money Guide audit started
+- [x] Rechecked Lighthouse #185 job logs and confirmed Finance Dashboard is the only sampled page with Accessibility 96 on both desktop and mobile; its Performance/Best Practices/SEO scores were 100 desktop and 99/100/100 mobile respectively.
+- [ ] The available job logs print category scores but not failed audit IDs/details. The Lighthouse JSON artifacts exist (desktop artifact 15410411756; mobile artifact 15407859840), but this connection cannot read the ZIP payload. Do not guess a contrast/label issue or change markup without the detailed report.
+- [x] Source-reviewed all nine guide pages on main: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning, Student Loans and Cash-Flow Budgeting. Confirmed each contains a topic-specific outline and official-source section; eight show 22 Nov 2026 review date and Student Loans shows 24 Nov 2026.
+- [x] Verified Cash-Flow Budget example arithmetic: biweekly $1,800 × 26 ÷ 12 = $3,900 average monthly take-home; listed sample outflows total $3,740 and remainder is $160.
+- [x] Cross-checked the Student Loan Guide's key 2026 statements against current Federal Student Aid guidance: SAVE ended by court order in March 2026; July 1, 2026 loan-disbursement date affects plan eligibility; RAP is a current option. Keep eligibility individualized by loan type/disbursement date and direct readers to their StudentAid.gov dashboard/servicer.
+- [ ] Guide content depth remains the largest editorial gap: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics and Retirement Planning need more practical worked examples/checklists. Student Loan Guide needs careful ongoing policy-date monitoring; Cash-Flow Budget Guide is deeper but still needs full section/source review.
+- [ ] No page copy was changed in this audit batch. Next: targeted improvements only where source-backed and useful, then content and browser QA. This is not AdSense approval or legal certification.
