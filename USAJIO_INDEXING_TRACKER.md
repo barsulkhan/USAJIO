@@ -118,3 +118,24 @@ Status: **Pending — URLs prepared for owner submission. No Request Indexing ac
 Batch 02 rationale: first six are on the historical not-indexed queue; last four are in the current repository sitemap but were not present in the historical 27-URL inspection summary. Their current GSC status is unknown and must be inspected before Request Indexing. The batch is a pending worklist, not a claim that all ten are currently confirmed not indexed.
 
 For each URL, record URL Inspection date, Request Indexing date, and explicit GSC result separately. If inspection shows Indexed, move it to Indexed — Complete rather than requesting again.
+
+
+## I. Batch 02 — Google URL Inspection refresh (2026-11-30)
+
+Inspected all 10 URLs in Batch 02 through the connected Google Search Console property. Current results:
+
+### Indexed — remove from Pending (4)
+1. mortgage-refinance-calculator.html — Submitted and indexed; last crawl 2026-11-30 05:06 UTC.
+2. credit-card-payoff.html — Submitted and indexed; last crawl 2026-11-30 05:10 UTC.
+3. rent-affordability.html — Submitted and indexed; last crawl 2026-11-30 05:10 UTC.
+4. credit-utilization.html — Submitted and indexed; last crawl 2026-11-23 14:18 UTC.
+
+### Still Pending / not indexed (6)
+1. net-worth-calculator.html — URL is unknown to Google.
+2. retirement-calculator.html — Crawled, currently not indexed; last crawl 2026-11-30 05:10 UTC.
+3. budgeting-guide.html — URL is unknown to Google.
+4. auto-financing-guide.html — Crawled, currently not indexed; last crawl 2026-11-30 05:10 UTC.
+5. student-loan-guide.html — URL is unknown to Google.
+6. monthly-spending-planner.html — URL is unknown to Google.
+
+Note: Inspection is not the same as submitting a Request Indexing action. No indexing request was submitted by this assistant. Keep the four indexed URLs out of the pending queue. Only request indexing for the six remaining URLs after reviewing their inspection results.
