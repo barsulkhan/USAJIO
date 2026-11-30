@@ -200,3 +200,19 @@ These five URLs were re-inspected on 2026-11-30 and all returned **Submitted and
 5. monthly-spending-planner.html — last crawl 2026-11-30 05:13:55 UTC.
 
 Current reconciled confirmed Indexed total: 20 URLs (15 in section J plus these five). Current verified Unknown-to-Google queue: 10 URLs (section K). These are separate counts. The older Batch 02 pending list in sections H/I is historical and superseded by the current rechecks recorded here.
+
+
+## M. Full-site SEO audit refresh — 2026-11-30
+
+- Audit ID: `9b71fe59-bc9c-4bda-a7ca-20fe5180a492`; completed 2026-11-30 17:18:04 UTC.
+- Crawl result: **40/40 pages crawled**. Every returned page had HTTP 200, fetchClass `ok`, was indexable, had a title, exactly one H1, and no missing image alt text.
+- Prioritized issue report: **1 informational issue only** — `/index.html` is canonicalized to the homepage URL `/`. This is intentional for a duplicate homepage entry; no fix needed unless index.html is meant to rank separately.
+- No critical or warning SEO issues were returned by this crawl.
+- Sitemap repository file currently contains **38 canonical URLs**, including both `heloc-calculator.html` and `paycheck-calculator.html`; `robots.txt` allows crawling and declares `https://barsulkhan.github.io/USAJIO/sitemap.xml`.
+- Audit page metadata marked all 40 crawled URLs as `inSitemap=false`, despite the sitemap file listing 38 URLs. Treat this as an audit/crawl sitemap-discovery discrepancy, not proof the sitemap is empty. The earlier Search Console “Couldn't fetch” report remains unresolved; verify sitemap processing directly in Search Console.
+- New GSC URL Inspection on 2026-11-30: both `paycheck-calculator.html` and `heloc-calculator.html` currently return **URL is unknown to Google**. The site audit fetched both live pages successfully (HTTP 200, indexable). They are in the repository sitemap. This points to a discovery/submission gap rather than a confirmed page outage.
+- Lighthouse was requested for 20 sample pages, but **0/20 completed**; all returned `INSUFFICIENT_CREDITS`. No fresh Lighthouse scores or Core Web Vitals conclusions can be claimed from this audit.
+- Google Search Console page performance (2026-10-31 to 2026-11-27): homepage 2 impressions, 0 clicks; credit-utilization page 19 impressions, 0 clicks; total 21 impressions, 0 clicks across 2 returned page rows.
+- GA4 connection currently resolves to property display name `infojano`, not a dedicated USAJIO property; no organic data rows were returned. Do not use this property as USAJIO analytics evidence. Create/connect a separate USAJIO GA4 property.
+- Recommended order: (1) confirm Search Console sitemap status and resubmit the existing sitemap if needed; (2) submit indexing requests for the two live but unknown new pages and priority unknown URLs; (3) create/connect dedicated USAJIO GA4; (4) rerun Lighthouse only after credits are available or use GitHub Actions Lighthouse workflow; (5) later consider a custom domain.
+- No website source code or production files were changed during this audit. This section records verification only.
