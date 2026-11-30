@@ -200,3 +200,10 @@
 - [x] Deployment log reports successful deployment of Pages build version `998bc7073ed4225eb48d6e20c79565d543a10a28`, which is the current main commit containing PR #92 merge, Privacy Policy duplicate removal and project-record updates.
 - [ ] Independent HTTP/browser inspection of the live URL was not available in this session; deployment workflow success is confirmed, but separate visual/live-content verification is not claimed.
 - [ ] Lighthouse #185 desktop passed; mobile still in progress at last check.
+
+
+## Lighthouse audit #185 — passed (2026-12-01)
+- [x] Mobile and desktop jobs both passed: https://github.com/barsulkhan/USAJIO/actions/runs/46486219277.
+- [x] Sampled desktop pages: Performance 100, Best Practices 100, SEO 100. Mobile: Performance 99–100, Best Practices 100, SEO 100.
+- [ ] Finance Dashboard Accessibility score is 96 on both mobile and desktop; other sampled pages scored 100. Investigate detailed Lighthouse report artifacts before changing code.
+- Note: these are CI lab results, not field Core Web Vitals or a substitute for manual screen-reader testing.
