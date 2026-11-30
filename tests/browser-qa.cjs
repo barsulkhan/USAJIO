@@ -77,7 +77,7 @@ const server = http.createServer((req,res) => {
       if(await page.getByLabel(label).count()!==1) throw new Error('Finance Dashboard input label is missing or ambiguous: '+label);
     }
     if(await page.getByRole('button',{name:'Reset workspace data'}).count()!==1) throw new Error('Finance Dashboard reset button has no accessible name');
-    if(await page.getByRole('dialog').count()!==1) throw new Error('Finance Dashboard entry dialog is missing');
+    if(await page.locator('#entry-dialog').getAttribute('aria-labelledby')!=='dialog-title') throw new Error('Finance Dashboard entry dialog is missing its accessible name');
 
 
     // 2026 Paycheck Calculator: IRS Pub. 15-T percentage-method and FICA known answers.
