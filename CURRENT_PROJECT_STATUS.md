@@ -183,3 +183,13 @@
 - [x] Browser tests executed; Paycheck fixtures and 12-calculator known-answer checks passed.
 - [x] Net Worth privacy test identified GA4 `POST /g/collect` being misclassified as an application data transfer. The listener now exempts that exact collection endpoint from method-only detection while continuing to scan every outgoing URL/body for private-value markers.
 - [ ] Await new CI result for commit `79e2f09d75cc79cb1a4c9aaa5b1055fed1045446`. PR #92 remains open/unmerged; overall browser QA not yet passed.
+
+
+## Latest work — Trust navigation PR #92 merged (2026-12-01)
+- [x] Fixed the two navigation omissions found by browser audit: `credit-card-minimum-payment.html` and `terms.html`.
+- [x] Browser QA run #213 PASSED: https://github.com/barsulkhan/USAJIO/actions/runs/46486219117. Site-wide six-link trust-navigation assertion and existing calculator/privacy checks passed.
+- [x] PR #92 squash-merged: https://github.com/barsulkhan/USAJIO/pull/92. Merge commit: `1583917179fdf1dbb8b5f580c7ff7246ea813c76`.
+- [x] Follow-up review removed duplicated future-AdSense disclosure from `privacy.html`; review date set to 1 December 2026. Commit: `74a15e37f3821bac12e372985ce83629ad881fca`.
+- [ ] Lighthouse run #185 mobile and desktop still in progress at last check: https://github.com/barsulkhan/USAJIO/actions/runs/46486219277. Check final outcome before claiming performance status.
+- [ ] Live GitHub Pages deployment remains unverified. GA4 runtime/consent behavior and legal compliance have not been certified.
+- [ ] Owner decisions still needed for a dedicated support email/form and public maintainer/editor identity; do not invent either.
