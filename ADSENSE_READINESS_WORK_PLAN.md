@@ -240,3 +240,10 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [ ] Lighthouse run #185 mobile/desktop audit was still in progress at last check; inspect final results before recording performance outcome.
 - [ ] GitHub Pages deployment/live-page verification, GA4 runtime/consent behavior, and legal compliance review remain pending. Source edits and browser QA do not establish these.
 - [ ] Owner decisions remain pending for a dedicated support channel and truthful maintainer/editor identity; no email or identity was invented.
+
+
+### 2026-12-01 — GitHub Pages deployment confirmation
+- [x] GitHub Pages deployment workflow run #206 completed successfully: https://github.com/barsulkhan/USAJIO/actions/runs/46486948247.
+- [x] Deployment log confirms Pages build version `998bc7073ed4225eb48d6e20c79565d543a10a28` and reports deployment success; the artifact included the trust-navigation corrections and Privacy Policy duplicate-removal update.
+- [ ] Independent HTTP/browser fetch of the live page could not be completed with the available page-fetch channel; treat GitHub's deployment workflow as successful deployment evidence, not as a separate visual/live-content inspection.
+- [ ] Lighthouse run #185 mobile audit remains in progress at last check; desktop completed successfully. Record mobile result once finished.
