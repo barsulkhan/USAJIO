@@ -640,9 +640,18 @@ const server = http.createServer((req,res) => {
     const privacyLeaks=[];
     const privateValues=['87654321','76543210','65432109','54321098','43210987','32109876','21098765','10987654','99887766','88776655'];
     await privacyPage.addInitScript(()=>{
-      window.__privacyCalls={fetch:0,xhr:0,beacon:0};
+      window.__privacyCalls={fetch:0,xhr:0,beacon:0,fetchUrls:[]};
       const originalFetch=window.fetch;
-      window.fetch=function(...args){window.__privacyCalls.fetch++;return originalFetch.apply(this,args);};
+      window.fetch=function(...args){
+        const url=String(args[0]&&args[0].url||args[0]||'');
+        // GA4 telemetry is intentionally disclosed in privacy.html; it is not calculator data storage.
+        // The request listener below still checks every outgoing URL/body for entered financial values.
+        if(!/google-analytics\.com\/g\/collect|googletagmanager\.com\/gtag\/js/i.test(url)){
+          window.__privacyCalls.fetch++;
+          window.__privacyCalls.fetchUrls.push(url);
+        }
+        return originalFetch.apply(this,args);
+      };
       const originalOpen=XMLHttpRequest.prototype.open;
       XMLHttpRequest.prototype.open=function(method,...args){if(!/^(GET|HEAD)$/i.test(String(method)))window.__privacyCalls.xhr++;return originalOpen.call(this,method,...args);};
       if(Navigator.prototype.sendBeacon){
@@ -652,7 +661,9 @@ const server = http.createServer((req,res) => {
     });
     privacyPage.on('request',request=>{
       const payload=(request.url()+' '+(request.postData()||''));
-      if(!['GET','HEAD'].includes(request.method().toUpperCase())) privacyLeaks.push('non-read request: '+request.method()+' '+request.url());
+      // GA4 page_view telemetry uses POST to its disclosed collection endpoint; exclude it from app-transfer checks.
+      const isGaTelemetry=/^https?:\/\/www\.google-analytics\.com\/g\/collect(?:\?|$)/i.test(request.url());
+      if(!['GET','HEAD'].includes(request.method().toUpperCase())&&!isGaTelemetry) privacyLeaks.push('non-read request: '+request.method()+' '+request.url());
       for(const value of privateValues) if(payload.includes(value)) privacyLeaks.push('financial value appeared in request: '+request.url());
     });
     await privacyPage.goto('http://127.0.0.1:4173/net-worth-calculator.html');
@@ -870,6 +881,10 @@ const server = http.createServer((req,res) => {
         lang:document.documentElement.lang,
         links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))
       }));
+      const requiredTrustLinks=['about.html','contact.html','privacy.html','terms.html','disclaimer.html','editorial.html'];
+      for(const trustHref of requiredTrustLinks){
+        if(!meta.links.some(href=>href===trustHref||href.endsWith('/'+trustHref))) pageIssues.push(file+' is missing trust navigation link '+trustHref);
+      }
       if(!meta.title) pageIssues.push(file+' has no document title');
       pageTitles.push(meta.title);
       if(!meta.description) pageIssues.push(file+' has no meta description');
