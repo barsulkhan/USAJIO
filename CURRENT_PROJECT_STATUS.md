@@ -146,3 +146,10 @@
 - [x] Re-fetched all 17 changed files and verified the expected links/blocks.
 - [ ] Browser/visual/accessibility regression and live deployment verification remain pending. No calculator logic or URLs were changed.
 - Work plan: `f13454d6576009341ccf3d6d47fb42911fadedc1`; work log: `adb19648d6bacbb976adb1e41ac4534975f22f62`.
+
+
+## Trust navigation regression QA — 2026-11-30
+- [x] Added a persistent browser-QA assertion requiring all six trust links on every sitemap-eligible public HTML page.
+- [x] Opened test-only PR #92: https://github.com/barsulkhan/USAJIO/pull/92.
+- [x] Browser QA run #207 started: https://github.com/barsulkhan/USAJIO/actions/runs/46482990991.
+- [ ] At last check, workflow was still installing Playwright; test step had not started. CI outcome pending. PR remains unmerged.
