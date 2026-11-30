@@ -518,3 +518,11 @@ For every future task, append:
 - [ ] Live deployment, runtime network/privacy behavior, GA4 consent/configuration and jurisdiction-specific legal compliance remain unverified; this source review is not a legal opinion.
 - [ ] Owner decisions remain pending for a dedicated support channel and truthful maintainer/editor identity. No email, name or credential was invented.
 - Commits: Editorial `ecef7b1f21a94821935243f28ff2f81dd51b8126`; About `ce1d7a9a87ee0265988fc7363b06b0cdb7f10c4b`; Disclaimer `f0f963eb287e79f7a5c164a46f3d885245bdb3a5`; Terms `b3f33208f35a383bed41b0677d5dc9062c6f3854`; plan `44da556d8daf066f4f2361904b79c31fa80f060c`.
+
+
+### 2026-11-30 — Phase 1 navigation audit: initial findings
+- [x] Inspected footer markup across all 39 public HTML files from the main branch (the separate Search Console verification HTML was excluded).
+- [x] Found inconsistent trust navigation: homepage and several calculator pages expose all six trust links; multiple guide pages have a brand-only footer; Finance Dashboard uses a custom footer without the trust-policy links.
+- [ ] Footer standardization and a repeat audit remain pending. Changes must preserve page-specific layouts and Finance Dashboard controls.
+- No footer source was changed in this audit batch; live deployment was not verified.
+- Work plan commit: `ad07dadb3617c9b1fcc2c90a505281d33d910368`.
