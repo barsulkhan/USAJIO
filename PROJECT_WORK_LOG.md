@@ -526,3 +526,14 @@ For every future task, append:
 - [ ] Footer standardization and a repeat audit remain pending. Changes must preserve page-specific layouts and Finance Dashboard controls.
 - No footer source was changed in this audit batch; live deployment was not verified.
 - Work plan commit: `ad07dadb3617c9b1fcc2c90a505281d33d910368`.
+
+
+### 2026-11-30 — Phase 1 trust navigation standardization
+- Status: Source edits and targeted source verification completed; browser/live verification pending.
+- [x] Added all six trust links to eight older guide footers: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning and Student Loan.
+- [x] Updated Monthly Spending Planner, Rent vs Buy and Finance Dashboard navigation, preserving the reset buttons and existing custom footer structure.
+- [x] Added a matching six-link site-information navigation block to About, Contact, Privacy, Editorial Policy, Financial Disclaimer and Terms (these pages do not have shared footer elements).
+- [x] Re-fetched the 17 changed pages and confirmed the six links in the 11 page footers and the navigation block on all six policy pages.
+- [ ] Browser/visual regression, keyboard/accessibility check and live GitHub Pages deployment verification remain pending.
+- No calculator formulas or page URLs were changed.
+- Work plan commit: `f13454d6576009341ccf3d6d47fb42911fadedc1`.
