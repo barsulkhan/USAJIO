@@ -1,0 +1,172 @@
+# USAJIO — AdSense Readiness & Content Quality Work Plan
+
+Created: 2026-11-30
+Repository: https://github.com/barsulkhan/USAJIO
+Live site: https://barsulkhan.github.io/USAJIO/
+
+## Purpose
+
+Prepare USAJIO for a future Google AdSense review by improving original user value, financial-content reliability, site trust, navigation, maintenance and technical quality. This plan is a quality programme, not a promise of AdSense approval. Do not submit an AdSense review request until the preflight checklist is complete and the owner approves.
+
+## Working rules
+
+1. Work in small, reviewable batches; do not rewrite all 40 pages at once.
+2. Preserve working calculator behavior and existing SEO URLs unless a deliberate migration is approved.
+3. Never add filler text or target arbitrary word counts. Improve usefulness, specificity, accuracy and originality.
+4. Financial/YMYL claims must be supported by current authoritative sources, with jurisdiction and effective date stated where relevant.
+5. Keep limitations visible. In particular, Paycheck Calculator currently covers federal withholding and employee FICA only; it does not cover state/city/local income tax, state disability or paid-leave payroll programs.
+6. Do not invent authors, credentials, reviews, testimonials, user counts, editorial reviewers or contact details.
+7. No production edits/deployments that change calculator logic without tests and owner approval.
+8. Keep Done, In progress, Pending and Blocked separate. Record evidence and commits for every completed batch.
+9. GA4 is for measurement, not a substitute for genuine audience value or an AdSense approval requirement.
+10. No AdSense application/review request until the owner explicitly approves the final readiness decision.
+
+## Baseline — evidence available on 2026-11-30
+
+### Done / verified
+- Full-site SEO crawl completed: 40/40 HTML pages fetched successfully with HTTP 200; crawl reported indexable pages, titles, one H1 each, and no missing image alt text.
+- Crawl issue report returned one informational item: /index.html canonicalizes to the homepage URL /. This is expected for the duplicate homepage route.
+- Core trust/policy pages exist: About, Contact, Privacy, Terms, Financial Disclaimer and Editorial Policy.
+- Sitemap file contains 38 URLs and robots.txt references the sitemap. Search Console's earlier “Couldn't fetch” sitemap status is not yet reconciled.
+- GA4 USAJIO property and Web data stream created. Measurement ID: G-6ZY3F20JDH; property ID: properties/566292218; stream ID: 16449000943.
+- GA4 tag added to 39 site HTML pages (excluding Google Search Console verification HTML); owner subsequently supplied screenshots showing Realtime page titles and events. This confirms collection is occurring at least for the observed test traffic; continue checking for duplicate tags and stable reporting.
+- Current sample of Search Console checks (2026-11-30) confirms 20 URLs indexed and 12 URLs returned “URL is unknown to Google” across the inspected sets (10 older URLs plus Paycheck and HELOC). These are inspection results, not a full-site 40-URL status census; do not present them as a complete site index count.
+- Earlier GSC performance sample (2026-10-31 to 2026-11-27): 21 impressions and 0 clicks across two returned page rows. This is a limited sample, not a complete organic-performance diagnosis.
+
+### Known risks / issues to investigate
+- The AdSense rejection screenshots are for infojano.com, not USAJIO. They show the policy reason “Low value content”. Treat this as a lesson and risk signal, not as an AdSense decision against USAJIO.
+- Sampled USAJIO guide pages have relatively short visible content (e.g. Credit Score Guide ~326 words, Emergency Fund Guide ~305, Debt Payoff Guide ~359). Word count alone is not a policy violation; inspect depth, originality, usefulness, examples, sourcing and completeness page by page.
+- Credit Card Payoff Calculator sample was ~189 visible words. Check whether each tool explains assumptions, calculation method, interpretation, examples and limitations.
+- Contact page currently says no dedicated support email or contact form is published and directs public non-sensitive issues to GitHub Issues. Decide on a sustainable, privacy-safe contact method; do not invent an email address.
+- Some policy page descriptions/metadata should be checked for completeness and consistency.
+- Verify privacy disclosure accurately describes GA4 and any future advertising/consent technologies. Do not claim AdSense is installed before it is.
+- The sitemap is 38 URLs while the crawl reported 40 pages; reconcile intentional exclusions/duplicate routes and Search Console sitemap processing.
+- Lighthouse could not be rerun in the latest OpenSEO audit because credits were insufficient (0/20 completed). Earlier PR-specific Lighthouse runs passed for particular tested commits, but do not assume every current page has current passing scores.
+- Paycheck and HELOC were found live/indexable by the SEO crawler, but GSC said “URL is unknown to Google”; confirm current indexing later. Their feature limitations must remain clear.
+- No verified evidence yet of genuine external audience demand, returning-user patterns, or sustainable editorial update cadence. GA4 has only just begun collecting test traffic; do not infer audience quality from owner testing.
+
+## Work schedule
+
+### Phase 0 — Baseline and governance (first)
+- [x] Save this plan in the repository.
+- [ ] Create a page inventory for all 40 HTML files: page type, user intent, unique value, source requirements, calculator/guide relationships, status and next action.
+- [ ] Mark utility/verification pages and duplicate routes separately from public content.
+- [ ] Establish a change log and owner approval checkpoints.
+
+Exit criteria: every HTML page has a documented role and a quality action (keep, improve, consolidate, or noindex/retire only after careful review).
+
+### Phase 1 — Trust, identity and policy accuracy
+- [ ] Review About, Editorial Policy, Contact, Privacy, Terms and Financial Disclaimer against the actual site behavior.
+- [ ] Add a real, maintainable contact route selected by the owner (e.g. a dedicated email address or a functional form); never publish a fabricated address.
+- [ ] Clarify who maintains the content and how corrections are submitted, without inventing personal qualifications or credentials.
+- [ ] Ensure Privacy Policy explains GA4 data collection and relevant controls accurately; update again if AdSense is later installed.
+- [ ] Check navigation/footer links expose key trust pages from every page.
+- [ ] Verify policy language is consistent and not overly broad.
+
+Exit criteria: trust pages are accurate, discoverable, internally consistent and operational.
+
+### Phase 2 — Guide content quality (first content batch)
+Prioritize:
+1. credit-score-guide.html
+2. emergency-fund-guide.html
+3. debt-payoff-guide.html
+4. mortgage-basics-guide.html
+5. retirement-planning-guide.html
+6. student-loan-guide.html
+7. auto-financing-guide.html
+8. budgeting-guide.html
+9. rent-vs-buy.html
+10. cash-flow-budget-guide.html
+
+For each page:
+- [ ] Define the reader question and a useful outcome.
+- [ ] Add specific, original explanation rather than generic filler.
+- [ ] Include a worked US-focused example with assumptions and caveats.
+- [ ] Cite relevant primary/official sources for rates, rules, consumer rights or tax claims; include access/effective dates where appropriate.
+- [ ] Explain trade-offs, common mistakes and when the advice may not apply.
+- [ ] Add relevant next-step links to the matching USAJIO calculator/guide.
+- [ ] Add/update a meaningful FAQ only when it answers real user questions.
+- [ ] Add a visible “Last reviewed” date only after a substantive review.
+- [ ] Fact-check all numbers and links.
+
+Exit criteria: each guide answers its target question comprehensively and accurately, without duplicating another guide.
+
+### Phase 3 — Calculator usefulness and reliability
+Audit all calculators, starting with:
+- credit-card-payoff.html
+- auto-loan-calculator.html
+- mortgage-calculator.html
+- loan-calculator.html
+- paycheck-calculator.html
+- heloc-calculator.html
+
+For each calculator:
+- [ ] Explain inputs and outputs in plain language.
+- [ ] Show the calculation method/formula and assumptions.
+- [ ] Include a checked example and explain how to interpret the result.
+- [ ] Explain excluded costs, edge cases and limitations.
+- [ ] Check units, defaults, validation, zero/negative/large inputs and rounding.
+- [ ] Add independent known-answer tests for meaningful cases.
+- [ ] Check mobile usability, keyboard operation, labels and accessible result announcements.
+- [ ] Ensure page copy never overstates jurisdictional coverage or financial certainty.
+
+Exit criteria: calculator output is reproducible, understandable, accessible and honestly scoped.
+
+### Phase 4 — Supporting pages and content architecture
+- [ ] Review remaining guides and informational pages for originality, depth, source quality and overlap.
+- [ ] Review homepage claims (e.g. “trusted”, “reliable”, “accurate”) so they are substantiated or softened.
+- [ ] Improve category pages/navigation so visitors can find related tools and guides.
+- [ ] Add contextual internal links, not repetitive sitewide keyword links.
+- [ ] Check for thin/near-duplicate pages; consolidate only when there is a clear user benefit and preserve redirects/canonicals carefully.
+- [ ] Check image licensing/alt text and remove decorative/stock visuals that do not help users.
+
+Exit criteria: the site has a coherent learning journey and each public page contributes distinct value.
+
+### Phase 5 — Technical, analytics and search hygiene
+- [ ] Verify GA4 fires once per page and page_view events are not duplicated; check a second browser/device after owner testing.
+- [ ] Keep GA4 property USAJIO selected; do not use infojano's property for USAJIO.
+- [ ] Verify GitHub Pages deployment after each approved production change.
+- [ ] Reconcile sitemap's 38 URLs with the 40-page crawl and Search Console sitemap status.
+- [ ] Recheck canonical, robots, HTTP status, internal links, mobile layout and metadata after content changes.
+- [ ] Re-run Lighthouse/accessibility checks when credits or CI reports are available; record exact commit and report.
+- [ ] Review Search Console index status without confusing URL Inspection with Request Indexing.
+- [ ] Monitor organic impressions/clicks over a meaningful period; avoid drawing conclusions from very small samples.
+
+Exit criteria: stable deployment, accurate analytics, reconciled sitemap and documented search status.
+
+### Phase 6 — AdSense readiness preflight (only after phases 1–5)
+- [ ] Confirm all public pages have meaningful original value and no placeholder/thin/unfinished content.
+- [ ] Confirm trust pages and contact method work.
+- [ ] Confirm privacy disclosures match actual GA4/advertising behavior.
+- [ ] Check navigation, broken links, mobile rendering and page performance.
+- [ ] Review Google Publisher Policies and AdSense Program Policies against the current site.
+- [ ] Confirm the site is accessible to the reviewer and no required content is blocked.
+- [ ] Prepare a page-by-page evidence checklist and unresolved-risk list.
+- [ ] Present the final readiness report to the owner.
+
+Exit criteria: no known blocking issue remains; owner explicitly decides whether to submit. Approval is never guaranteed.
+
+## Session workflow
+
+At the start of each work session:
+1. Read this plan and the latest PROJECT_WORK_LOG.md.
+2. Pick the next unchecked task in the highest-priority phase.
+3. State the exact scope and expected output.
+4. Inspect the affected page(s) and sources before editing.
+5. Make a small change batch, test it, and report files/commits/evidence.
+6. Update this plan and PROJECT_WORK_LOG.md before ending.
+
+At the end of each session report:
+- Done (with links/commit evidence)
+- Still pending
+- Blocked / owner input needed
+- Exact next task
+
+## Owner decisions needed
+- Preferred public contact channel for USAJIO (real email or a functional form).
+- Whether to use a public author/editor identity; no credentials should be claimed unless true.
+- Approval before any substantial calculator logic changes, page consolidation/removal, custom domain purchase, or AdSense submission.
+
+## Current next task
+
+Start Phase 0: build the full 40-page inventory, classifying each page and assigning a specific content/trust/technical action. Then begin Phase 1 trust-page review and Phase 2 guide batch 1. Do not submit AdSense yet.
