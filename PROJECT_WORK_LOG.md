@@ -642,3 +642,9 @@ For every future task, append:
 - Added illustrative worked examples and practical checklists to seven guides on branch `content/money-guide-worked-examples-2026-12-01`; PR #94: https://github.com/barsulkhan/USAJIO/pull/94. Topics: auto-loan term/interest tradeoff, monthly budget allocation, credit utilization arithmetic, debt avalanche/snowball, emergency-fund target, mortgage principal-and-interest vs full housing cost, and retirement compounding assumptions.
 - Rechecked example calculations: $25,000 at 7% APR gives approx $495.03 for 60 months / $4,701.80 interest, or $426.23 for 72 months / $5,688.21 interest; $300,000 at 6.5% over 30 years gives approx $1,896.20 principal-and-interest; $200/month for 30 years at a hypothetical 5% nominal annual return compounded monthly gives approx $166,452 before fees/taxes/inflation.
 - PR #94 browser QA pending. No calculator logic or site URLs changed; no AdSense approval or legal compliance certification implied.
+
+
+### 2026-12-01 — Correct stale review-date expectation in browser QA
+- PR #93 run #46489468423 failed after the Playwright callback fix, but the failure was a second independent test-maintenance issue: `tests/browser-qa.cjs` still expected the seven guide review dates to be 22 Nov 2026. The seven guides had been reviewed and updated to 1 Dec 2026.
+- PR #94 run #46489683557 hit the same stale assertion. Updated `expectedGuideReviewDate` in both PR branches: seven reviewed guides expect 1 Dec 2026, Student Loan remains 24 Nov 2026, and Cash-Flow Budget remains 22 Nov 2026.
+- New runs: PR #93 browser QA #46490065001; PR #94 browser QA #46490075337; PR #94 Lighthouse desktop/mobile #46490075182. These were in progress at log time; no pass/merge claim.
