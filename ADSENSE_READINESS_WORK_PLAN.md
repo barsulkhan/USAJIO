@@ -56,15 +56,17 @@ Prepare USAJIO for a future Google AdSense review by improving original user val
 Exit criteria: every HTML page has a documented role and a quality action (keep, improve, consolidate, or noindex/retire only after careful review).
 
 ### Phase 1 — Trust, identity and policy accuracy
-- [ ] Review About, Editorial Policy, Contact, Privacy, Terms and Financial Disclaimer against the actual site behavior.
+- [x] Review About, Editorial Policy, Contact, Privacy, Terms and Financial Disclaimer against repository source and documented site behavior (static source review; not a legal opinion or live runtime certification).
   - [x] Contact: reviewed; current GitHub Issues route is clearly described as public and non-sensitive only; no support email/form is claimed.
   - [x] Privacy: found and corrected contradiction between live GA4 tag in site HTML and policy statement that analytics was not run. Policy now discloses GA4 measurement ID and links Google's privacy and opt-out information.
-  - [ ] Editorial Policy, About, Terms and Financial Disclaimer: review and cross-check claims against implementation.
+  - [x] Editorial Policy: reviewed; clarified that the feedback route is public GitHub Issues, not private support.
+  - [x] About: reviewed; calculator testing, browser processing, currency-display and scope statements are consistent with the reviewed project documentation; no independent live privacy/network test was performed.
+  - [x] Terms and Financial Disclaimer: reviewed; estimates, third-party limits and non-advisory scope are consistent. Terms now links the related trust policies.
 - [ ] Add a real, maintainable contact route selected by the owner (e.g. a dedicated email address or a functional form); never publish a fabricated address.
 - [ ] Clarify who maintains the content and how corrections are submitted, without inventing personal qualifications or credentials.
 - [x] Ensure Privacy Policy explains the configured GA4 tag and links relevant Google privacy/opt-out information; verify consent/configuration details and update again if AdSense is later installed.
-- [ ] Check navigation/footer links expose key trust pages from every page.
-- [ ] Verify policy language is consistent and not overly broad.
+- [ ] Check navigation/footer links expose key trust pages from every page (site-wide link audit remains pending).
+- [x] Check policy language across the six trust pages for consistency; source-level wording review completed. This is not a jurisdiction-specific legal compliance opinion.
 
 Exit criteria: trust pages are accurate, discoverable, internally consistent and operational.
 
@@ -173,3 +175,14 @@ At the end of each session report:
 ## Current next task
 
 Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Financial Disclaimer and Terms, and resolve the owner decision on a dedicated email or functional contact form. Do not submit AdSense yet.
+
+
+### 2026-11-30 — Phase 1 trust-page review batch 2: Editorial, About, Disclaimer and Terms
+- [x] Read all four current HTML sources and checked claims against the existing project documentation and previously reviewed Contact/Privacy pages.
+- [x] Standardized the review date to 30 November 2026 on all four pages.
+- [x] Editorial Policy now accurately describes the public GitHub Issues route as non-private feedback and warns against posting sensitive information.
+- [x] Terms page now links to Privacy, Financial Disclaimer, Editorial Policy and Contact pages.
+- [x] Reviewed calculator estimate limitations, testing claims, currency display-only behavior, browser-side input handling, editorial independence and third-party disclaimers for source-level consistency.
+- [ ] Site-wide navigation/footer link audit and live-page verification remain pending; source review does not establish live deployment, GA4 consent behavior or legal compliance.
+- [ ] Owner decisions remain pending for a dedicated support channel and truthful maintainer/editor identity; no details were invented.
+- Commits: Editorial `ecef7b1f21a94821935243f28ff2f81dd51b8126`; About `ce1d7a9a87ee0265988fc7363b06b0cdb7f10c4b`; Disclaimer `f0f963eb287e79f7a5c164a46f3d885245bdb3a5`; Terms `b3f33208f35a383bed41b0677d5dc9062c6f3854`.
