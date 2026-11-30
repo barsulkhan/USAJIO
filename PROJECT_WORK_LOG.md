@@ -493,3 +493,14 @@ For every future task, append:
 - [ ] Static inventory is not a live-functionality, calculation-correctness or policy-compliance certification; these remain for subsequent phases.
 - [ ] Next: Phase 1 trust-page review, beginning with Contact and Privacy, then Editorial Policy, About, Disclaimer and Terms.
 - Inventory commit: `2f19e8cd239a4e4f58edad5bf4ceb3c2379867db`; count correction: `45dacab5d70906ac02b42cb494823a7ee4f6120a`; plan completion mark: `1b8dc7dc25b5b9b640d5d84c1e7d09eb64b2d1eb`.
+
+
+### 2026-11-30 — Phase 1 trust-page review batch 1: Contact + Privacy
+- [x] Read the current source of `contact.html` and `privacy.html` on main.
+- [x] Contact review: the page accurately says no dedicated support email/contact form is currently published and directs only public, non-sensitive reports to the GitHub issue tracker. It warns users not to post credentials or personal financial data. No contact detail was invented or changed.
+- [x] Privacy review: found a material contradiction. The page HTML included the GA4 Google tag (`G-6ZY3F20JDH`), while the policy said first-party analytics was not intentionally run.
+- [x] Corrected `privacy.html` to disclose GA4 measurement, identify the measurement ID, link Google's Privacy Policy, partner-site data information and GA opt-out add-on, and distinguish the current no-advertising state from any future AdSense setup. Updated review date to 30 November 2026.
+- [x] Updated Phase 1 checklist: Contact and Privacy review complete; GA4 disclosure item checked. Other four trust pages remain to be reviewed.
+- [ ] Owner decision remains open: choose a sustainable dedicated email or functional contact form if one is wanted; the existing public GitHub issue route is documented but is not private support.
+- [ ] Verify GA4 consent/configuration behavior and any applicable consent requirements in a later technical/privacy pass; the code inspection confirms tag presence, not a full consent-law assessment.
+- Privacy policy commit: `5a40d11b928537859cf0cdb92d737f310e84b3c2`; work-plan update: `12f0a9817c5e054bed653feff1bf4447655d392d`.
