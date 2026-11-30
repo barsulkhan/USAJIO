@@ -204,3 +204,11 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Re-fetched all 17 changed pages; verified all six links on the 11 pages with footers and verified the navigation block in the six policy pages.
 - [ ] Browser/visual regression and live GitHub Pages deployment verification remain pending. Do not claim the changes are live until checked.
 - Key commits include guide footers `8d901b2b5d7bbb4eee3cdbbff219b8c8b809ba5a`, `e03b7bc179841b0c0168a32fa556918accdc440c`, `80f5a764d6b5cd325a91320f1b06596e7566f99a`, `28d0f5e476ae9e3e48dcc6e4d93d704978e2944b`, `a429d57bef2ecb5d7d0ae6c7538911013978d4e5`; special layouts `eda5aa97cb417e6bd3e2989c00161a2444ac35a0`, `9f1ff5f9fa2ea439715d5c0db29a6996306959cb`, `072ef89d957774ca7cf2e08c8a9132acdae4b06d`; policy navigation `5bbd2a31bbe944065f5cb53a182e2b0b6914f0bd`, `8d97907e0f72f47c3b2d1a834f7ef28a9704f7b1`, `9083f7a315c02773e6a9da04b22ac0587c9352d9`, `1b42b2ef75694bd82e8a5efae57e29143fd5c788`, `92eda7fb54fbfb1ded052218b93c64c1e5fb5ed4`, `33335c610eb7b0fc6f0e5df923a3b0d040e197b8`.
+
+
+## Cross-session continuity / Resume System (2026-11-30)
+- [x] Added repository-level RESUME_SYSTEM.md so a new ChatGPT chat can restart from GitHub evidence without relying on prior chat history.
+- [x] Required handoff sources: Current Project Status, Project Work Log, this plan, Roadmap Issue #85, and current PR/Actions state.
+- [x] Added evidence-based status definitions and safeguards against unsupported claims about deployment, indexing, AdSense approval, legal compliance or calculator correctness.
+- [ ] Operational follow-through: after each meaningful work batch, update the work log and current status; update this plan for AdSense-related changes.
+- Note: this is a continuity/documentation mechanism, not a way to bypass ChatGPT usage limits or preserve a running session.
