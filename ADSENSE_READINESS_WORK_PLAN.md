@@ -247,3 +247,10 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Deployment log confirms Pages build version `998bc7073ed4225eb48d6e20c79565d543a10a28` and reports deployment success; the artifact included the trust-navigation corrections and Privacy Policy duplicate-removal update.
 - [ ] Independent HTTP/browser fetch of the live page could not be completed with the available page-fetch channel; treat GitHub's deployment workflow as successful deployment evidence, not as a separate visual/live-content inspection.
 - [ ] Lighthouse run #185 mobile audit remains in progress at last check; desktop completed successfully. Record mobile result once finished.
+
+
+### 2026-12-01 — Lighthouse audit #185 completed
+- [x] Mobile and desktop Lighthouse jobs both passed: https://github.com/barsulkhan/USAJIO/actions/runs/46486219277.
+- [x] Across the homepage and calculator targets in the workflow: desktop reports Performance 100, Best Practices 100 and SEO 100 on the sampled pages; mobile reports Performance 99–100, Best Practices 100 and SEO 100.
+- [ ] Finance Dashboard reports Accessibility 96 on both desktop and mobile; other sampled pages report Accessibility 100. Inspect the Lighthouse accessibility audit detail/artifact before deciding whether a focused fix is warranted.
+- [ ] Lighthouse lab results do not replace field Core Web Vitals or manual assistive-technology testing.
