@@ -570,3 +570,10 @@ For every future task, append:
 - [x] Run #210 completed and exposed a JavaScript regex syntax error in the GA4 telemetry exclusion (`Invalid regular expression flags`); Playwright installation succeeded, but browser tests did not execute.
 - [x] Corrected the regex escaping in `tests/browser-qa.cjs` (test-only) on PR #92 branch. Commit: `b5d64ed697249988613645a7d9d755777e157bda`.
 - [ ] New CI run and browser regression outcome pending. PR #92 remains open and unmerged; do not merge until required checks pass.
+
+
+### 2026-11-30 — Browser QA run #211 follow-up
+- [x] Run #211 reached browser tests. Paycheck and 12-calculator known-answer suites passed; Net Worth privacy assertion then flagged the disclosed GA4 `POST /g/collect` as a non-read application request.
+- [x] Updated the request listener to exempt only the exact Google Analytics collection endpoint from the non-read-request assertion. The separate payload scan for the seeded private financial values remains active for all requests, including GA4.
+- [ ] Fresh CI rerun pending. PR #92 remains open/unmerged; no full browser QA pass claimed.
+- Fix commit: `79e2f09d75cc79cb1a4c9aaa5b1055fed1045446`.
