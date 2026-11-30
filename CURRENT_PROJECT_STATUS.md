@@ -235,3 +235,12 @@
 - [x] Added an accessible name reference to the entry dialog (`aria-labelledby="dialog-title"`).
 - [x] PR #93 adds Finance Dashboard axe/WCAG 2.1 A/AA coverage and checks input/button/dialog accessible names: https://github.com/barsulkhan/USAJIO/pull/93.
 - [ ] Browser QA #215 and Pages deployment #228 still in progress at last check. PR #93 remains unmerged.
+
+
+## 2026-12-01 — Dashboard contrast root cause and seven-guide expansion
+- [x] Lighthouse mobile report JSON inspected. Finance Dashboard's Accessibility 96 was caused by 13 `color-contrast` failures; observed ratios ranged from 2.38:1 to 4.24:1 (below 4.5:1 for normal text). Main-branch CSS correction targets these elements.
+- [x] PR #93 adds Finance Dashboard axe/WCAG and accessible-name regression checks. First CI attempt failed due to test code referencing a loop variable from inside browser context; corrected. Follow-up run #216 pending: https://github.com/barsulkhan/USAJIO/actions/runs/46489468423.
+- [x] PR #94 opened to add worked examples and checklists to seven Money Guides: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning. Examples are illustrative and assumptions are stated.
+- [ ] Await PR #94 browser QA and review the rendered page content before merging.
+- [ ] Await PR #93 browser QA before merging the accessibility regression coverage.
+- No AdSense approval/readiness or legal compliance claim.
