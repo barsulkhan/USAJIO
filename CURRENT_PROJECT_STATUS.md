@@ -177,3 +177,9 @@
 - [x] Run #210 completed; the test step stopped at JavaScript parse time due to an incorrectly escaped regex in the GA4 telemetry filter. Playwright installation succeeded; browser assertions were not reached.
 - [x] Fixed regex escaping in `tests/browser-qa.cjs` on PR #92 branch. Commit: `b5d64ed697249988613645a7d9d755777e157bda`.
 - [ ] Await the new Actions run before assessing browser QA. PR #92 is still open/unmerged.
+
+
+## Browser QA follow-up — run #211
+- [x] Browser tests executed; Paycheck fixtures and 12-calculator known-answer checks passed.
+- [x] Net Worth privacy test identified GA4 `POST /g/collect` being misclassified as an application data transfer. The listener now exempts that exact collection endpoint from method-only detection while continuing to scan every outgoing URL/body for private-value markers.
+- [ ] Await new CI result for commit `79e2f09d75cc79cb1a4c9aaa5b1055fed1045446`. PR #92 remains open/unmerged; overall browser QA not yet passed.
