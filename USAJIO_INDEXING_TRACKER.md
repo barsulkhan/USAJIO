@@ -120,6 +120,15 @@ Batch 02 rationale: first six are on the historical not-indexed queue; last four
 For each URL, record URL Inspection date, Request Indexing date, and explicit GSC result separately. If inspection shows Indexed, move it to Indexed — Complete rather than requesting again.
 
 
+### I-1. Owner screenshot + live GSC recheck — retirement-calculator.html (2026-11-30)
+
+- Owner screenshot visibly shows “URL is on Google” and “Page is indexed” for https://barsulkhan.github.io/USAJIO/retirement-calculator.html.
+- Rechecked through connected Search Console on 2026-11-30: **Submitted and indexed** (PASS); last crawl 2026-11-30 05:10:27 UTC; Google-selected canonical matches the declared canonical.
+- Status correction: move retirement-calculator.html from the six-item pending list above to Indexed — Complete. Do not ask the owner to request indexing for this URL again.
+- Batch 02 now has **5 URLs still pending**: net-worth-calculator.html, budgeting-guide.html, auto-financing-guide.html, student-loan-guide.html, monthly-spending-planner.html.
+- The earlier “Crawled, currently not indexed” result for retirement-calculator.html is superseded by this later Search Console result. URL Inspection still does not establish when/if the owner manually clicked Request Indexing.
+
+
 ## I. Batch 02 — Google URL Inspection refresh (2026-11-30)
 
 Inspected all 10 URLs in Batch 02 through the connected Google Search Console property. Current results:
