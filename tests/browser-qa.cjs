@@ -661,7 +661,9 @@ const server = http.createServer((req,res) => {
     });
     privacyPage.on('request',request=>{
       const payload=(request.url()+' '+(request.postData()||''));
-      if(!['GET','HEAD'].includes(request.method().toUpperCase())) privacyLeaks.push('non-read request: '+request.method()+' '+request.url());
+      // GA4 page_view telemetry uses POST to its disclosed collection endpoint; exclude it from app-transfer checks.
+      const isGaTelemetry=/^https?:\/\/www\.google-analytics\.com\/g\/collect(?:\?|$)/i.test(request.url());
+      if(!['GET','HEAD'].includes(request.method().toUpperCase())&&!isGaTelemetry) privacyLeaks.push('non-read request: '+request.method()+' '+request.url());
       for(const value of privateValues) if(payload.includes(value)) privacyLeaks.push('financial value appeared in request: '+request.url());
     });
     await privacyPage.goto('http://127.0.0.1:4173/net-worth-calculator.html');
