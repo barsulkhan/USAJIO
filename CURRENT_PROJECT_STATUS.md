@@ -104,3 +104,12 @@
 - Main risks: guide and calculator page-by-page usefulness/originality/source depth not yet audited across all pages; contact channel needs an owner decision; privacy disclosures need a GA4/future ads accuracy check; sitemap/GSC discrepancy unresolved; current Lighthouse refresh blocked by insufficient credits.
 - Next: create 40-page inventory; review trust pages; improve first 10 guides with original, sourced, useful content; audit calculators for methods/examples/limitations/tests; technical and AdSense preflight only afterward.
 - No AdSense application or review request submitted. Do not submit until final checklist is complete and owner approves.
+
+
+## AdSense readiness — Phase 0 inventory complete (2026-11-30)
+- [x] Full inventory of all 40 repository HTML files completed: [USAJIO_PAGE_INVENTORY.md](https://github.com/barsulkhan/USAJIO/blob/main/USAJIO_PAGE_INVENTORY.md).
+- [x] Classified the 40 files: 1 homepage, 9 guides, 23 calculators/planners/tools, 6 trust/policy pages, 1 Search Console verification file. The 39 public HTML files represent 38 canonical URLs because `index.html` canonicalizes to `/`.
+- [x] Per-page inventory includes approximate visible main-content length, headings, source/internal link counts, review-date indicator and recommended priority. Word count is a triage signal, not an AdSense rule.
+- [ ] Live behavior, calculator correctness and policy compliance are not certified by this static inventory.
+- [ ] Next: Phase 1 trust-page review, starting Contact and Privacy, then Editorial Policy, About, Disclaimer and Terms.
+- Roadmap: [ADSENSE_READINESS_WORK_PLAN.md](https://github.com/barsulkhan/USAJIO/blob/main/ADSENSE_READINESS_WORK_PLAN.md).
