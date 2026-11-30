@@ -153,3 +153,12 @@
 - [x] Opened test-only PR #92: https://github.com/barsulkhan/USAJIO/pull/92.
 - [x] Browser QA run #207 started: https://github.com/barsulkhan/USAJIO/actions/runs/46482990991.
 - [ ] At last check, workflow was still installing Playwright; test step had not started. CI outcome pending. PR remains unmerged.
+
+
+## Resume System — established 2026-11-30
+- [x] Created RESUME_SYSTEM.md with a copy/paste restart instruction for a new ChatGPT chat.
+- [x] Defined mandatory reading order: Resume System → Current Status → Work Log → AdSense Plan → Issue #85 → open PRs/Actions.
+- [x] Defined pre-work verification, Done/In Progress/Pending/Blocked meanings, evidence logging, safety guardrails and session-end handoff requirements.
+- [x] Updated the three existing project records to point to and enforce the protocol.
+- Important limitation: this does not extend or bypass ChatGPT usage limits and cannot guarantee prior chat memory. It makes project progress recoverable from GitHub's durable records.
+- Next: resume the open Browser QA regression PR #92 by checking Actions run #207; merge only if the required checks pass.
