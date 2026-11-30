@@ -1,0 +1,100 @@
+# USAJIO — Master Page & Google Indexing Tracker
+
+Last updated: 2026-11-30
+Source of truth: Google Search Console screenshots supplied by the owner, plus the prior Search Console audit recorded in Issue #85. This tracker distinguishes page inventory, indexing status, and indexing-request status.
+
+## Current status (do not add these categories together)
+
+| Metric | Count | Status / evidence |
+|---|---:|---|
+| Pages in latest full-site crawl | 38 | 2026-11-24 crawl; all HTTP 200 and indexable |
+| Pages checked in Search Console | 27 | Inspected in three batches on 2026-11-24 |
+| Previously confirmed indexed | 10 | Historical GSC record below; includes one newly indexed on 2026-11-23 |
+| Previously unknown to Google | 15 | Historical GSC record dated 2026-11-24 |
+| Previously not indexed | 1 | credit-card-payoff.html; crawled 2026-11-22 |
+| New pages requiring live/index status verification | 2 | HELOC and Paycheck calculators |
+| Latest owner screenshot: Not indexed report | 13 affected pages | Screenshot supplied 2026-11-30; examples include loan-calculator.html, savings-goal.html and monthly-budget.html. This conflicts with the older indexed record and must be reconciled using the full URL export. |
+| Sitemap | 1 | Previously submitted, but Search Console showed “Couldn't fetch”; custom-domain sitemap work deferred until custom domain is connected |
+
+## A. Previously confirmed Indexed — historical GSC record (10)
+
+These were recorded as indexed in the 2026-11-24/23 audit. Recheck against the latest 2026-11-30 screenshot before treating them as current truth.
+
+1. Homepage (/)
+2. auto-loan-calculator.html
+3. mortgage-calculator.html
+4. savings-goal.html
+5. loan-calculator.html
+6. compound-interest.html
+7. debt-payoff.html
+8. emergency-fund.html
+9. monthly-budget.html
+10. debt-to-income.html — submitted and indexed; last crawl 2026-11-23
+
+Owner supplied a further screenshot on 2026-11-30 that appears to show an Indexed pages URL table, but the photographed URL text is too blurred to transcribe safely. Do not invent or infer those URL names. Replace/confirm this section when a clear screenshot or CSV export is available.
+
+## B. Historical Unknown to Google — 15 URLs (2026-11-24)
+
+### Batch 1 — first 10
+1. credit-card-minimum-payment.html
+2. rent-vs-buy.html
+3. emergency-fund-guide.html
+4. debt-payoff-guide.html
+5. credit-score-guide.html
+6. mortgage-basics-guide.html
+7. retirement-planning-guide.html
+8. cash-flow-budget-guide.html
+9. cash-flow-planner.html
+10. student-loan-payoff.html
+
+### Batch 2 — remaining 6 historical not-indexed URLs (includes separate Credit Card Payoff URL)
+11. mortgage-refinance-calculator.html
+12. net-worth-calculator.html
+13. retirement-calculator.html
+14. budgeting-guide.html
+15. auto-financing-guide.html
+16. credit-card-payoff.html — crawled 2026-11-22; recorded “currently not indexed”, not part of the 15 Unknown-to-Google count
+
+Important: this is the historical follow-up queue, not a verified current queue. The latest 2026-11-30 screenshot reports 13 affected Not indexed pages and shows three examples (loan-calculator.html, savings-goal.html, monthly-budget.html) that overlap the older Indexed list. Reconcile the latest report before submitting requests; do not blindly request indexing for pages shown as already indexed.
+
+## C. New pages — verify live URL and GSC status
+
+1. heloc-calculator.html — merged via PR #88; verify live deployment and inspect GSC.
+2. paycheck-calculator.html — merged via PR #91 (merge commit a6f4d29c06068ffc8de0746ec927320044502453); Browser QA #206 and Lighthouse #184 passed; verify Pages deployment/live URL and inspect GSC.
+
+## D. Google indexing request log
+
+| URL | Inspected date | Request indexing date | Result / indexed date |
+|---|---|---|---|
+| debt-to-income.html | 2026-11-23 (recorded) | Submitted (date recorded as 2026-11-23) | Indexed; last crawl 2026-11-23 |
+| Other URLs | Not reliably recorded | Not reliably recorded | Do not assume a request was submitted merely because URL Inspection was performed |
+
+## E. Latest screenshot evidence — 2026-11-30
+
+- Owner supplied a screenshot of an Indexed pages report with a URL examples table. The URL strings are too blurred to read reliably. Treat the screenshot as evidence that the owner is showing a set of indexed URLs, but do not transcribe uncertain paths.
+- Owner supplied a second screenshot labelled “Not indexed pages”, showing 13 affected pages. The visible examples include:
+  - loan-calculator.html
+  - savings-goal.html
+  - monthly-budget.html
+- This conflicts with the earlier audit that listed these three as indexed. The report may represent a different reason/category or a changed state. Confirm the report title/reason and obtain a readable URL export before changing per-page statuses.
+- Until reconciled, keep the 13-page latest report count visible as a current screenshot metric, but flag individual URLs as “needs reconciliation”; do not mark these three as definitely pending or definitely indexed based only on the blurry screenshot.
+
+## F. Workflow rules — apply to all future pages
+
+1. Whenever a new page is added to the website, immediately add its canonical URL/filename to the Pending / GSC verification section in this file.
+2. Record whether it is in sitemap.xml and linked internally.
+3. After deployment is verified, record the live URL and date.
+4. Record URL Inspection date separately from Request Indexing date.
+5. Mark a page “Indexed — Complete” only after Search Console explicitly reports it as indexed. Record last crawl/indexed date when available.
+6. Move completed pages out of Pending and into the Indexed — Complete list; never delete their history.
+7. Never count URL Inspection as an indexing request. Never promise that a request guarantees indexing.
+8. Before requesting indexing, inspect current status and avoid resubmitting URLs already indexed.
+9. Update the totals and this file after each indexing batch.
+
+## G. Owner-dependent next steps
+
+- Reconcile the latest 13-page Not indexed report against the earlier Indexed list using a readable screenshot/export.
+- Verify the indexed URL list shown in the first 2026-11-30 screenshot.
+- Verify the HELOC and Paycheck live pages and their GSC statuses.
+- After custom-domain purchase/connection, update and submit the custom-domain sitemap; then submit priority URLs for indexing.
+- Historical crawl: 38/38 pages returned HTTP 200 and were indexable on 2026-11-24. Sitemap was 37 URLs at that time; later page additions require the sitemap count to be refreshed.
