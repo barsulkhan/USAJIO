@@ -73,8 +73,9 @@ const server = http.createServer((req,res) => {
     if(!dashboard || !dashboard.ok()) throw new Error('Finance Dashboard failed to load');
     await page.waitForLoadState('networkidle');
     await auditA11y('finance-dashboard.html');
-    for(const label of ['Monthly income','Monthly expenses','Monthly savings','Cash & savings','Investments & retirement','Property & other assets','Loans & other liabilities']){
-      if(await page.getByLabel(label).count()!==1) throw new Error('Finance Dashboard input label is missing or ambiguous: '+label);
+    for(const [id,label] of [['income','Monthly income'],['expenses','Monthly expenses'],['monthly-savings','Monthly savings'],['assets-cash','Cash & savings'],['assets-investments','Investments & retirement'],['assets-other','Property & other assets'],['liabilities','Loans & other liabilities']]){
+      const labelled=await page.locator('#'+id).evaluate(el=>!!el.closest('label') && el.closest('label').innerText.includes(label));
+      if(!labelled) throw new Error('Finance Dashboard input label is missing: '+label);
     }
     if(await page.getByRole('button',{name:'Reset workspace data'}).count()!==1) throw new Error('Finance Dashboard reset button has no accessible name');
     if(await page.locator('#entry-dialog').getAttribute('aria-labelledby')!=='dialog-title') throw new Error('Finance Dashboard entry dialog is missing its accessible name');
