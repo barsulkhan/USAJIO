@@ -212,3 +212,9 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Added evidence-based status definitions and safeguards against unsupported claims about deployment, indexing, AdSense approval, legal compliance or calculator correctness.
 - [ ] Operational follow-through: after each meaningful work batch, update the work log and current status; update this plan for AdSense-related changes.
 - Note: this is a continuity/documentation mechanism, not a way to bypass ChatGPT usage limits or preserve a running session.
+
+
+### 2026-11-30 — Browser QA regression check follow-up
+- [x] Diagnosed the Net Worth privacy test failure as a GA4 telemetry false positive (run #209 logs showed a GA4 `/g/collect` page-view request).
+- [x] Refined test-only instrumentation to distinguish disclosed analytics telemetry from application data transfer while retaining outgoing request checks for entered financial values. Commit: `fe480e31817db9dd4f894b3a6291dd4d16522bcc`.
+- [ ] Run #210 is pending/in progress; browser regression result remains unverified. PR #92 remains unmerged until required checks pass.
