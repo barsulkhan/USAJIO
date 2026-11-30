@@ -504,3 +504,17 @@ For every future task, append:
 - [ ] Owner decision remains open: choose a sustainable dedicated email or functional contact form if one is wanted; the existing public GitHub issue route is documented but is not private support.
 - [ ] Verify GA4 consent/configuration behavior and any applicable consent requirements in a later technical/privacy pass; the code inspection confirms tag presence, not a full consent-law assessment.
 - Privacy policy commit: `5a40d11b928537859cf0cdb92d737f310e84b3c2`; work-plan update: `12f0a9817c5e054bed653feff1bf4447655d392d`.
+
+
+### 2026-11-30 — Phase 1 trust-page review batch 2: Editorial, About, Disclaimer and Terms
+- Status: Source-level review completed; site-wide navigation and live behavior remain pending.
+- [x] Read current `editorial.html`, `about.html`, `disclaimer.html` and `terms.html` from the main branch.
+- [x] Checked their claims against the existing project documentation and the previously reviewed Contact/Privacy pages. Confirmed that About's automated-test and currency-display statements are supported by project test documentation; browser-side calculator-input statements were treated as implementation descriptions, not as proof of zero network activity.
+- [x] Standardized all four review dates to 30 November 2026.
+- [x] Clarified Editorial Policy feedback route: public GitHub Issues for non-sensitive reports, not private support.
+- [x] Added cross-links from Terms to Privacy, Financial Disclaimer, Editorial Policy and Contact.
+- [x] Reviewed estimate limitations, non-advisory scope, third-party links and advertising-independence wording for source-level consistency.
+- [ ] Full-site navigation/footer link audit remains pending.
+- [ ] Live deployment, runtime network/privacy behavior, GA4 consent/configuration and jurisdiction-specific legal compliance remain unverified; this source review is not a legal opinion.
+- [ ] Owner decisions remain pending for a dedicated support channel and truthful maintainer/editor identity. No email, name or credential was invented.
+- Commits: Editorial `ecef7b1f21a94821935243f28ff2f81dd51b8126`; About `ce1d7a9a87ee0265988fc7363b06b0cdb7f10c4b`; Disclaimer `f0f963eb287e79f7a5c164a46f3d885245bdb3a5`; Terms `b3f33208f35a383bed41b0677d5dc9062c6f3854`; plan `44da556d8daf066f4f2361904b79c31fa80f060c`.
