@@ -65,7 +65,9 @@ Exit criteria: every HTML page has a documented role and a quality action (keep,
 - [ ] Add a real, maintainable contact route selected by the owner (e.g. a dedicated email address or a functional form); never publish a fabricated address.
 - [ ] Clarify who maintains the content and how corrections are submitted, without inventing personal qualifications or credentials.
 - [x] Ensure Privacy Policy explains the configured GA4 tag and links relevant Google privacy/opt-out information; verify consent/configuration details and update again if AdSense is later installed.
-- [ ] Standardize footer trust links across all 39 public HTML pages. Source audit completed: several calculator pages and homepage already expose all six links, while multiple older guides retain only a USAJIO home link and Finance Dashboard has a custom footer with no trust links. Implementation and post-change audit remain pending.
+- [x] Standardize site-information navigation on the previously identified pages with incomplete links: eight guide pages, Monthly Spending Planner, Rent vs Buy, Finance Dashboard, and six trust/policy pages. Existing custom footer structures and dashboard/planner controls were preserved.
+- [x] Re-fetched and checked all 11 changed content/tool footer pages: each now contains all six trust links (About, Contact, Privacy, Terms, Disclaimer, Editorial Policy). The six policy pages now include a matching site-information navigation block within the main content; they use no shared footer element.
+- [ ] Full automated regression/browser test and live deployment verification remain pending.
 - [x] Check policy language across the six trust pages for consistency; source-level wording review completed. This is not a jurisdiction-specific legal compliance opinion.
 
 Exit criteria: trust pages are accurate, discoverable, internally consistent and operational.
@@ -193,3 +195,12 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Confirmed navigation is inconsistent: several calculator pages and the homepage have a six-link trust footer; multiple guide pages use a minimal brand-only footer; Finance Dashboard has a separate custom footer with no trust links.
 - [ ] Standardize footer links without disturbing page-specific layout, dashboard controls or calculator behavior; then repeat the full 39-page audit.
 - This is a repository-source audit only; live deployment has not been verified.
+
+
+### 2026-11-30 — Phase 1 trust navigation standardization
+- [x] Added the six trust links (About, Contact, Privacy, Terms, Disclaimer, Editorial Policy) to eight older guide footers: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning and Student Loan.
+- [x] Standardized navigation on Monthly Spending Planner, Rent vs Buy and Finance Dashboard while preserving planner reset and dashboard reset controls.
+- [x] Added the same site-information navigation block to About, Contact, Privacy, Editorial Policy, Financial Disclaimer and Terms pages, which do not use a shared footer element.
+- [x] Re-fetched all 17 changed pages; verified all six links on the 11 pages with footers and verified the navigation block in the six policy pages.
+- [ ] Browser/visual regression and live GitHub Pages deployment verification remain pending. Do not claim the changes are live until checked.
+- Key commits include guide footers `8d901b2b5d7bbb4eee3cdbbff219b8c8b809ba5a`, `e03b7bc179841b0c0168a32fa556918accdc440c`, `80f5a764d6b5cd325a91320f1b06596e7566f99a`, `28d0f5e476ae9e3e48dcc6e4d93d704978e2944b`, `a429d57bef2ecb5d7d0ae6c7538911013978d4e5`; special layouts `eda5aa97cb417e6bd3e2989c00161a2444ac35a0`, `9f1ff5f9fa2ea439715d5c0db29a6996306959cb`, `072ef89d957774ca7cf2e08c8a9132acdae4b06d`; policy navigation `5bbd2a31bbe944065f5cb53a182e2b0b6914f0bd`, `8d97907e0f72f47c3b2d1a834f7ef28a9704f7b1`, `9083f7a315c02773e6a9da04b22ac0587c9352d9`, `1b42b2ef75694bd82e8a5efae57e29143fd5c788`, `92eda7fb54fbfb1ded052218b93c64c1e5fb5ed4`, `33335c610eb7b0fc6f0e5df923a3b0d040e197b8`.
