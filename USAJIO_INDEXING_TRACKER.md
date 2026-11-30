@@ -98,3 +98,23 @@ Important: this is the historical follow-up queue, not a verified current queue.
 - Verify the HELOC and Paycheck live pages and their GSC statuses.
 - After custom-domain purchase/connection, update and submit the custom-domain sitemap; then submit priority URLs for indexing.
 - Historical crawl: 38/38 pages returned HTTP 200 and were indexable on 2026-11-24. Sitemap was 37 URLs at that time; later page additions require the sitemap count to be refreshed.
+
+
+## H. New owner-requested indexing batch — Batch 02 (2026-11-30)
+
+Status: **Pending — URLs prepared for owner submission. No Request Indexing action has been performed by this assistant.** These ten URLs are excluded from Batch 01 to avoid repeating that set.
+
+1. https://barsulkhan.github.io/USAJIO/mortgage-refinance-calculator.html
+2. https://barsulkhan.github.io/USAJIO/net-worth-calculator.html
+3. https://barsulkhan.github.io/USAJIO/retirement-calculator.html
+4. https://barsulkhan.github.io/USAJIO/budgeting-guide.html
+5. https://barsulkhan.github.io/USAJIO/auto-financing-guide.html
+6. https://barsulkhan.github.io/USAJIO/credit-card-payoff.html
+7. https://barsulkhan.github.io/USAJIO/student-loan-guide.html
+8. https://barsulkhan.github.io/USAJIO/rent-affordability.html
+9. https://barsulkhan.github.io/USAJIO/credit-utilization.html
+10. https://barsulkhan.github.io/USAJIO/monthly-spending-planner.html
+
+Batch 02 rationale: first six are on the historical not-indexed queue; last four are in the current repository sitemap but were not present in the historical 27-URL inspection summary. Their current GSC status is unknown and must be inspected before Request Indexing. The batch is a pending worklist, not a claim that all ten are currently confirmed not indexed.
+
+For each URL, record URL Inspection date, Request Indexing date, and explicit GSC result separately. If inspection shows Indexed, move it to Indexed — Complete rather than requesting again.
