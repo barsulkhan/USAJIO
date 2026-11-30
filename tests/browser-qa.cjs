@@ -74,7 +74,7 @@ const server = http.createServer((req,res) => {
     await page.waitForLoadState('networkidle');
     await auditA11y('finance-dashboard.html');
     for(const [id,label] of [['income','Monthly income'],['expenses','Monthly expenses'],['monthly-savings','Monthly savings'],['assets-cash','Cash & savings'],['assets-investments','Investments & retirement'],['assets-other','Property & other assets'],['liabilities','Loans & other liabilities']]){
-      const labelled=await page.locator('#'+id).evaluate(el=>!!el.closest('label') && el.closest('label').innerText.includes(label));
+      const labelled=await page.locator('#'+id).evaluate((el,expectedLabel)=>!!el.closest('label') && el.closest('label').innerText.includes(expectedLabel),label);
       if(!labelled) throw new Error('Finance Dashboard input label is missing: '+label);
     }
     if(await page.getByRole('button',{name:'Reset workspace data'}).count()!==1) throw new Error('Finance Dashboard reset button has no accessible name');
