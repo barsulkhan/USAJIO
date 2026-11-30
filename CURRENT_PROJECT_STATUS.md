@@ -218,3 +218,12 @@
 - [ ] Complete line-by-line source/claim/link audit of all nine guides.
 - [ ] Get detailed Lighthouse report audit IDs for Finance Dashboard before editing its accessibility markup/styles.
 - [ ] No guide copy or dashboard code changed in this batch. No AdSense readiness/approval or legal compliance claim.
+
+
+## 2026-12-01 — Seven Money Guides expanded
+- [x] Added worked examples and relevant official-source links to Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics and Retirement Planning; review dates set to 1 Dec 2026.
+- [x] Rechecked examples and source links in all seven pages. Auto-finance term comparison, monthly budget arithmetic, credit utilization and dispute timing, avalanche/snowball priorities, emergency reserve arithmetic, mortgage P&I estimate, and retirement compounding example are included with appropriate hypothetical/no-guarantee caveats.
+- [x] Six trust-navigation links remain present on all seven pages.
+- [ ] Run browser QA on updated content and complete line-by-line source/link review of all nine guides.
+- [ ] Finance Dashboard Lighthouse Accessibility 96 still needs exact failed audit detail before any code change.
+- [ ] This content improvement does not certify legal compliance or AdSense approval.
