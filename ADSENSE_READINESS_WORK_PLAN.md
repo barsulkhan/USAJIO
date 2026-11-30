@@ -264,3 +264,16 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Cross-checked the Student Loan Guide's key 2026 statements against current Federal Student Aid guidance: SAVE ended by court order in March 2026; July 1, 2026 loan-disbursement date affects plan eligibility; RAP is a current option. Keep eligibility individualized by loan type/disbursement date and direct readers to their StudentAid.gov dashboard/servicer.
 - [ ] Guide content depth remains the largest editorial gap: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics and Retirement Planning need more practical worked examples/checklists. Student Loan Guide needs careful ongoing policy-date monitoring; Cash-Flow Budget Guide is deeper but still needs full section/source review.
 - [ ] No page copy was changed in this audit batch. Next: targeted improvements only where source-backed and useful, then content and browser QA. This is not AdSense approval or legal certification.
+
+
+### 2026-12-01 — Seven Money Guides expanded with worked examples
+- [x] Added source-linked, explicitly illustrative examples to Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics and Retirement Planning guides.
+- [x] Auto Financing: compared $25,000 financed at assumed 7% APR over 60 vs 72 months (about $495 vs $426/month; total payments about $29,702 vs $30,688, a roughly $986 difference). CFPB sources support comparing APR, term, amount financed and total payments, and reviewing optional add-ons/disclosures.
+- [x] Budgeting: added a $4,200 take-home sample allocation totaling $3,740, leaving $460 unassigned; included an annual $600 bill → $50 monthly set-aside example.
+- [x] Credit Score: added utilization arithmetic ($1,200/$6,000 = 20%; $2,500/$6,000 ≈ 41.7%) with explicit warning that no ratio guarantees a score; added CFPB 30-day/possible 45-day dispute investigation timing.
+- [x] Debt Payoff: added a differentiated avalanche/snowball example ($2,000 at 12%, $4,000 at 24%, $6,000 at 18%) and hardship/credit-counseling guidance linked to CFPB.
+- [x] Emergency Fund: added $1,800 essential monthly costs → $5,400 three-month milestone and $25/week → $1,300/year contribution arithmetic; emphasized targets are not universal.
+- [x] Mortgage Basics: added hypothetical $300,000, 6.5%, 30-year principal-and-interest estimate (~$1,896/month), explicitly excluding taxes, insurance, PMI, HOA and maintenance; linked CFPB Loan Estimate comparison guidance.
+- [x] Retirement Planning: added $200/month for 30 years at hypothetical 5% nominal annual return compounded monthly (~$166,452 before fees/taxes/inflation; $72,000 contributions) with no-guarantee caveat; noted 2026 401(k) employee deferral limit $24,500 and separate catch-up/plan rules per IRS.
+- [x] Updated review dates to 1 Dec 2026 on these seven pages and rechecked each for example text, source section, six trust links and expected external links.
+- [ ] These are source/code checks, not a full browser visual/assistive-tech QA or legal review. Re-run browser QA and validate all examples/links after content batch.
