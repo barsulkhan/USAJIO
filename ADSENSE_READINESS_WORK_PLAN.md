@@ -293,3 +293,9 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [ ] PR #93's first browser run failed because a Playwright `evaluate` callback referenced a Node-side loop variable. Corrected by passing the expected label as the evaluate argument. Follow-up run #216 is pending; do not merge until it passes.
 - [x] Added a numerical worked example and a practical checklist to seven guides in PR #94: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics and Retirement Planning. Each example states assumptions and limitations; official-source sections and links are retained.
 - [ ] PR #94 browser QA is pending. These are educational illustrations, not personalized financial recommendations; the retirement return is hypothetical and not guaranteed.
+
+
+### 2026-12-01 — Guide review-date CI assertion aligned
+- [x] Browser QA exposed a stale hard-coded expectation in `tests/browser-qa.cjs`: it expected 22 Nov 2026 for all guides except Student Loans, while the seven guides substantively reviewed/expanded on 1 Dec 2026 now carry that date.
+- [x] Updated the test's expected dates: seven reviewed guides expect 1 Dec 2026; Student Loans remains 24 Nov 2026; Cash-Flow Budget remains 22 Nov 2026.
+- [ ] Re-run browser QA and Lighthouse checks on PR #93 and PR #94 before merging. Current runs #46490065001, #46490075337 and #46490075182 were still running at the time of this update.
