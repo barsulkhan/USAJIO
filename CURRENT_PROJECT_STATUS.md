@@ -227,3 +227,11 @@
 - [ ] Run browser QA on updated content and complete line-by-line source/link review of all nine guides.
 - [ ] Finance Dashboard Lighthouse Accessibility 96 still needs exact failed audit detail before any code change.
 - [ ] This content improvement does not certify legal compliance or AdSense approval.
+
+
+## Finance Dashboard accessibility contrast fix — 2026-12-01
+- [x] Inspected desktop/mobile Lighthouse #185 JSON artifacts: one failed `color-contrast` audit with 13 affected text/control elements explains the Accessibility 96 score.
+- [x] Updated affected muted text colors to `#59677a`; calculated ratios range 5.25:1–5.76:1 against the affected backgrounds.
+- [x] Added an accessible name reference to the entry dialog (`aria-labelledby="dialog-title"`).
+- [x] PR #93 adds Finance Dashboard axe/WCAG 2.1 A/AA coverage and checks input/button/dialog accessible names: https://github.com/barsulkhan/USAJIO/pull/93.
+- [ ] Browser QA #215 and Pages deployment #228 still in progress at last check. PR #93 remains unmerged.
