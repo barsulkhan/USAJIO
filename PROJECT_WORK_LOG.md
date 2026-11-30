@@ -577,3 +577,13 @@ For every future task, append:
 - [x] Updated the request listener to exempt only the exact Google Analytics collection endpoint from the non-read-request assertion. The separate payload scan for the seeded private financial values remains active for all requests, including GA4.
 - [ ] Fresh CI rerun pending. PR #92 remains open/unmerged; no full browser QA pass claimed.
 - Fix commit: `79e2f09d75cc79cb1a4c9aaa5b1055fed1045446`.
+
+
+### 2026-12-01 — Trust navigation regression resolved; Privacy Policy deduplicated
+- Status: Browser QA passed; PR merged; performance audit and live deployment verification remain pending.
+- PR #92: https://github.com/barsulkhan/USAJIO/pull/92 — squash merge commit `1583917179fdf1dbb8b5f580c7ff7246ea813c76`.
+- Browser QA run #213 passed: https://github.com/barsulkhan/USAJIO/actions/runs/46486219117. The full six-link trust navigation assertion passed across sitemap-eligible HTML pages, along with the existing browser/calculator/privacy checks.
+- Run #212 had exposed actual omissions in `credit-card-minimum-payment.html` and `terms.html`; both were corrected on the PR branch before run #213.
+- Follow-up review of `privacy.html` found repeated future-AdSense disclosure text. Removed the duplicate paragraph and updated the review date. Commit: `74a15e37f3821bac12e372985ce83629ad881fca`.
+- Lighthouse run #185 (mobile + desktop) was still in progress at last check: https://github.com/barsulkhan/USAJIO/actions/runs/46486219277. Do not report performance scores until its logs/results complete.
+- Live GitHub Pages deployment, GA4 firing/consent configuration and jurisdiction-specific legal compliance remain unverified. No claim of AdSense approval/readiness is made.
