@@ -870,6 +870,10 @@ const server = http.createServer((req,res) => {
         lang:document.documentElement.lang,
         links:[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))
       }));
+      const requiredTrustLinks=['about.html','contact.html','privacy.html','terms.html','disclaimer.html','editorial.html'];
+      for(const trustHref of requiredTrustLinks){
+        if(!meta.links.some(href=>href===trustHref||href.endsWith('/'+trustHref))) pageIssues.push(file+' is missing trust navigation link '+trustHref);
+      }
       if(!meta.title) pageIssues.push(file+' has no document title');
       pageTitles.push(meta.title);
       if(!meta.description) pageIssues.push(file+' has no meta description');
