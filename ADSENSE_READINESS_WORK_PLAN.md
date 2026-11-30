@@ -277,3 +277,11 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Retirement Planning: added $200/month for 30 years at hypothetical 5% nominal annual return compounded monthly (~$166,452 before fees/taxes/inflation; $72,000 contributions) with no-guarantee caveat; noted 2026 401(k) employee deferral limit $24,500 and separate catch-up/plan rules per IRS.
 - [x] Updated review dates to 1 Dec 2026 on these seven pages and rechecked each for example text, source section, six trust links and expected external links.
 - [ ] These are source/code checks, not a full browser visual/assistive-tech QA or legal review. Re-run browser QA and validate all examples/links after content batch.
+
+
+### 2026-12-01 — Finance Dashboard accessibility finding fixed; regression QA pending
+- [x] Downloaded and inspected the Lighthouse #185 desktop and mobile JSON artifacts (15410411756 and 15407859840). The 96 accessibility score was caused by the single `color-contrast` audit failing on the same 13 low-contrast elements in both form factors; no other accessibility audit scored below pass in the detailed dashboard report.
+- [x] Updated dashboard CSS muted text colors for chart legend, quick-input labels, budget total, net-worth badge and footer/reset control from low-contrast grays to `#59677a`. Calculated contrast ratios are 5.25:1–5.76:1 against the affected backgrounds, above WCAG AA 4.5:1 for normal text.
+- [x] Added `aria-labelledby="dialog-title"` to the Finance Dashboard entry dialog.
+- [x] Opened PR #93 to add the dashboard to the browser QA axe/WCAG 2.1 A/AA audit and assert accessible names for its seven numeric inputs and reset control plus the dialog's accessible name: https://github.com/barsulkhan/USAJIO/pull/93.
+- [ ] Browser QA run #215 for PR #93 and Pages deploy run #228 for the dialog-name change are in progress; do not mark the regression fix fully verified until jobs finish. PR #93 remains unmerged.
