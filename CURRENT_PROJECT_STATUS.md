@@ -207,3 +207,14 @@
 - [x] Sampled desktop pages: Performance 100, Best Practices 100, SEO 100. Mobile: Performance 99–100, Best Practices 100, SEO 100.
 - [ ] Finance Dashboard Accessibility score is 96 on both mobile and desktop; other sampled pages scored 100. Investigate detailed Lighthouse report artifacts before changing code.
 - Note: these are CI lab results, not field Core Web Vitals or a substitute for manual screen-reader testing.
+
+
+## 2026-12-01 — Next content/accessibility audit batch
+- [x] Rechecked Lighthouse #185 job logs: Finance Dashboard Accessibility 96 on both mobile and desktop; all other sampled pages 100. Detailed failing audit IDs were not present in logs, and the connected GitHub interface could not read the Lighthouse ZIP artifact contents. No speculative code change.
+- [x] Source-reviewed all nine guides. Eight review dates are 22 Nov 2026; Student Loan Guide is 24 Nov 2026. All contain topic-specific sections and official-source links.
+- [x] Checked Cash-Flow Budget arithmetic: $1,800 biweekly annualized monthly average = $3,900; illustrative outflows = $3,740; remainder = $160.
+- [x] Verified Student Loan Guide's core 2026 federal repayment-change statements against current Federal Student Aid guidance. SAVE ended in March 2026 under a court order; repayment eligibility depends on loan type/disbursement date, including the 1 July 2026 transition; RAP is available for eligible Direct Loans.
+- [ ] Improve practical examples/checklists in the seven shorter guides: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning.
+- [ ] Complete line-by-line source/claim/link audit of all nine guides.
+- [ ] Get detailed Lighthouse report audit IDs for Finance Dashboard before editing its accessibility markup/styles.
+- [ ] No guide copy or dashboard code changed in this batch. No AdSense readiness/approval or legal compliance claim.
