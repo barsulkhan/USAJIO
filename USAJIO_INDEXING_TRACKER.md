@@ -171,3 +171,32 @@ All 15 URLs below were individually inspected in the connected Google Search Con
 15. [retirement-calculator.html](https://barsulkhan.github.io/USAJIO/retirement-calculator.html)
 
 Recheck details: all returned PASS / Submitted and indexed; the declared canonical and Google-selected canonical matched for each inspected URL. Last crawl timestamps are available in the 2026-11-30 Search Console inspection results. This current list supersedes older provisional/historical status notes for these 15 URLs.
+
+
+## K. Current remaining URLs — Search Console recheck (2026-11-30)
+
+The following 10 URLs were inspected on 2026-11-30 and Search Console currently reports **URL is unknown to Google** for each. These are the current unindexed/unknown queue to review for indexing submission:
+
+1. https://barsulkhan.github.io/USAJIO/credit-card-minimum-payment.html
+2. https://barsulkhan.github.io/USAJIO/rent-vs-buy.html
+3. https://barsulkhan.github.io/USAJIO/emergency-fund-guide.html
+4. https://barsulkhan.github.io/USAJIO/debt-payoff-guide.html
+5. https://barsulkhan.github.io/USAJIO/credit-score-guide.html
+6. https://barsulkhan.github.io/USAJIO/mortgage-basics-guide.html
+7. https://barsulkhan.github.io/USAJIO/retirement-planning-guide.html
+8. https://barsulkhan.github.io/USAJIO/cash-flow-budget-guide.html
+9. https://barsulkhan.github.io/USAJIO/cash-flow-planner.html
+10. https://barsulkhan.github.io/USAJIO/student-loan-payoff.html
+
+All 10 returned URL is unknown to Google. No Request Indexing action was performed by this assistant. Confirm the live page and sitemap/internal-link presence before submitting requests.
+
+## L. Batch 02 follow-up — five additional URLs now confirmed indexed (2026-11-30)
+
+These five URLs were re-inspected on 2026-11-30 and all returned **Submitted and indexed**. They are removed from the pending queue:
+1. net-worth-calculator.html — last crawl 2026-11-30 05:15:54 UTC.
+2. budgeting-guide.html — last crawl 2026-11-30 05:12:28 UTC.
+3. auto-financing-guide.html — last crawl 2026-11-30 05:10:27 UTC.
+4. student-loan-guide.html — last crawl 2026-11-30 05:11:26 UTC.
+5. monthly-spending-planner.html — last crawl 2026-11-30 05:13:55 UTC.
+
+Current reconciled confirmed Indexed total: 20 URLs (15 in section J plus these five). Current verified Unknown-to-Google queue: 10 URLs (section K). These are separate counts. The older Batch 02 pending list in sections H/I is historical and superseded by the current rechecks recorded here.
