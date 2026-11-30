@@ -285,3 +285,11 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Added `aria-labelledby="dialog-title"` to the Finance Dashboard entry dialog.
 - [x] Opened PR #93 to add the dashboard to the browser QA axe/WCAG 2.1 A/AA audit and assert accessible names for its seven numeric inputs and reset control plus the dialog's accessible name: https://github.com/barsulkhan/USAJIO/pull/93.
 - [ ] Browser QA run #215 for PR #93 and Pages deploy run #228 for the dialog-name change are in progress; do not mark the regression fix fully verified until jobs finish. PR #93 remains unmerged.
+
+
+### 2026-12-01 — Money Guide worked-example expansion and Dashboard regression test
+- [x] Inspected the Lighthouse mobile JSON artifact for `finance-dashboard.html`; the exact Accessibility deduction was the `color-contrast` audit with 13 affected nodes. Ratios ranged from 2.38:1 to 4.24:1 against the required 4.5:1. Affected items included chart legend text, monthly/asset field labels, budget total, net-worth tag, footer text and Reset button.
+- [x] Confirmed the main-branch CSS update uses darker foreground colors for the flagged text, and PR #93 adds dashboard axe/WCAG 2.1 A/AA and accessible-name regression coverage.
+- [ ] PR #93's first browser run failed because a Playwright `evaluate` callback referenced a Node-side loop variable. Corrected by passing the expected label as the evaluate argument. Follow-up run #216 is pending; do not merge until it passes.
+- [x] Added a numerical worked example and a practical checklist to seven guides in PR #94: Auto Financing, Budgeting, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics and Retirement Planning. Each example states assumptions and limitations; official-source sections and links are retained.
+- [ ] PR #94 browser QA is pending. These are educational illustrations, not personalized financial recommendations; the retirement return is hypothetical and not guaranteed.
