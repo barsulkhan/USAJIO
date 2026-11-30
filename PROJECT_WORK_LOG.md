@@ -537,3 +537,11 @@ For every future task, append:
 - [ ] Browser/visual regression, keyboard/accessibility check and live GitHub Pages deployment verification remain pending.
 - No calculator formulas or page URLs were changed.
 - Work plan commit: `f13454d6576009341ccf3d6d47fb42911fadedc1`.
+
+
+### 2026-11-30 — Trust navigation regression test PR opened
+- [x] Extended `tests/browser-qa.cjs` so every sitemap-eligible public HTML page must contain links to About, Contact, Privacy, Terms, Disclaimer and Editorial Policy.
+- [x] Opened test-only PR #92: https://github.com/barsulkhan/USAJIO/pull/92 (commit `e7c823a2674373134735f7d4d30357f6d320f298`).
+- [x] GitHub Actions Browser QA run #207 started: https://github.com/barsulkhan/USAJIO/actions/runs/46482990991.
+- [ ] At last check, run #207 was still `in_progress`; Playwright installation was running and test step had not started. No pass/fail result is claimed yet.
+- PR #92 remains open and unmerged pending CI result. The test changes only the QA script; it does not alter production pages.
