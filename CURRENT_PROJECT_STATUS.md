@@ -171,3 +171,9 @@
 - [ ] Latest Browser QA run #210 is still pending/in progress; no pass/fail result yet: https://github.com/barsulkhan/USAJIO/actions/runs/46484909274.
 - [ ] PR #92 remains open and unmerged. Do not merge until required checks pass.
 - Next action: inspect run #210 result/logs; fix any remaining test failures and update the work log/status again.
+
+
+## Browser QA follow-up — 2026-11-30
+- [x] Run #210 completed; the test step stopped at JavaScript parse time due to an incorrectly escaped regex in the GA4 telemetry filter. Playwright installation succeeded; browser assertions were not reached.
+- [x] Fixed regex escaping in `tests/browser-qa.cjs` on PR #92 branch. Commit: `b5d64ed697249988613645a7d9d755777e157bda`.
+- [ ] Await the new Actions run before assessing browser QA. PR #92 is still open/unmerged.
