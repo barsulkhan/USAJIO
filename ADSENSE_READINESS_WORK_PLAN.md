@@ -49,9 +49,9 @@ Prepare USAJIO for a future Google AdSense review by improving original user val
 
 ### Phase 0 — Baseline and governance (first)
 - [x] Save this plan in the repository.
-- [ ] Create a page inventory for all 40 HTML files: page type, user intent, unique value, source requirements, calculator/guide relationships, status and next action.
-- [ ] Mark utility/verification pages and duplicate routes separately from public content.
-- [ ] Establish a change log and owner approval checkpoints.
+- [ ] [x] Create a page inventory for all 40 HTML files: page type, user intent, unique value, source requirements, calculator/guide relationships, status and next action.
+[x] Mark utility/verification pages and duplicate routes separately from public content.
+[x] Establish a change log and owner approval checkpoints.
 
 Exit criteria: every HTML page has a documented role and a quality action (keep, improve, consolidate, or noindex/retire only after careful review).
 
