@@ -646,7 +646,7 @@ const server = http.createServer((req,res) => {
         const url=String(args[0]&&args[0].url||args[0]||'');
         // GA4 telemetry is intentionally disclosed in privacy.html; it is not calculator data storage.
         // The request listener below still checks every outgoing URL/body for entered financial values.
-        if(!/google-analytics\\.com\\/g\\/collect|googletagmanager\\.com\\/gtag\\/js/i.test(url)){
+        if(!/google-analytics\.com\/g\/collect|googletagmanager\.com\/gtag\/js/i.test(url)){
           window.__privacyCalls.fetch++;
           window.__privacyCalls.fetchUrls.push(url);
         }
