@@ -65,7 +65,7 @@ Exit criteria: every HTML page has a documented role and a quality action (keep,
 - [ ] Add a real, maintainable contact route selected by the owner (e.g. a dedicated email address or a functional form); never publish a fabricated address.
 - [ ] Clarify who maintains the content and how corrections are submitted, without inventing personal qualifications or credentials.
 - [x] Ensure Privacy Policy explains the configured GA4 tag and links relevant Google privacy/opt-out information; verify consent/configuration details and update again if AdSense is later installed.
-- [ ] Check navigation/footer links expose key trust pages from every page (site-wide link audit remains pending).
+- [ ] Standardize footer trust links across all 39 public HTML pages. Source audit completed: several calculator pages and homepage already expose all six links, while multiple older guides retain only a USAJIO home link and Finance Dashboard has a custom footer with no trust links. Implementation and post-change audit remain pending.
 - [x] Check policy language across the six trust pages for consistency; source-level wording review completed. This is not a jurisdiction-specific legal compliance opinion.
 
 Exit criteria: trust pages are accurate, discoverable, internally consistent and operational.
@@ -186,3 +186,10 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [ ] Site-wide navigation/footer link audit and live-page verification remain pending; source review does not establish live deployment, GA4 consent behavior or legal compliance.
 - [ ] Owner decisions remain pending for a dedicated support channel and truthful maintainer/editor identity; no details were invented.
 - Commits: Editorial `ecef7b1f21a94821935243f28ff2f81dd51b8126`; About `ce1d7a9a87ee0265988fc7363b06b0cdb7f10c4b`; Disclaimer `f0f963eb287e79f7a5c164a46f3d885245bdb3a5`; Terms `b3f33208f35a383bed41b0677d5dc9062c6f3854`.
+
+
+### 2026-11-30 — Phase 1 navigation audit: initial findings
+- [x] Fetched all 39 public HTML source files (excluding the Search Console verification file) and checked footer markup for links to About, Contact, Privacy, Terms, Disclaimer and Editorial Policy.
+- [x] Confirmed navigation is inconsistent: several calculator pages and the homepage have a six-link trust footer; multiple guide pages use a minimal brand-only footer; Finance Dashboard has a separate custom footer with no trust links.
+- [ ] Standardize footer links without disturbing page-specific layout, dashboard controls or calculator behavior; then repeat the full 39-page audit.
+- This is a repository-source audit only; live deployment has not been verified.
