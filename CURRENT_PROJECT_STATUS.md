@@ -94,3 +94,13 @@
 - No code, Pages configuration, or production deployment was changed. No unverified retry was triggered.
 - The attempt and limitation are recorded in `PROJECT_WORK_LOG.md` (commit `8d6ff6c39f2341fdf54a81500762acf23814d4d7`) and Roadmap Issue #85 (comment ID 7244187313).
 - Next step requiring a working GitHub Actions/Pages view: inspect `Actions → pages build and deployment`, verify the successful deployment commit, then load both live routes.
+
+
+## AdSense readiness programme — started 2026-11-30
+- Durable plan: [ADSENSE_READINESS_WORK_PLAN.md](https://github.com/barsulkhan/USAJIO/blob/main/ADSENSE_READINESS_WORK_PLAN.md).
+- The owner's AdSense screenshots show a **Low value content** issue for **infojano.com**. This is not a rejection of USAJIO; use it as a prevention lesson only.
+- USAJIO baseline: 2026-11-30 audit crawled 40/40 pages with HTTP 200 and indexable status; 38 URLs are listed in sitemap; Search Console sitemap “Couldn't fetch” discrepancy remains unresolved.
+- USAJIO GA4: property `properties/566292218`, stream `16449000943`, Measurement ID `G-6ZY3F20JDH`. Owner-provided Realtime screenshot shows 2 active users, page titles/views and events. Continue to check for duplicate events and longer-term data.
+- Main risks: guide and calculator page-by-page usefulness/originality/source depth not yet audited across all pages; contact channel needs an owner decision; privacy disclosures need a GA4/future ads accuracy check; sitemap/GSC discrepancy unresolved; current Lighthouse refresh blocked by insufficient credits.
+- Next: create 40-page inventory; review trust pages; improve first 10 guides with original, sourced, useful content; audit calculators for methods/examples/limitations/tests; technical and AdSense preflight only afterward.
+- No AdSense application or review request submitted. Do not submit until final checklist is complete and owner approves.
