@@ -640,9 +640,9 @@ const server = http.createServer((req,res) => {
     const privacyLeaks=[];
     const privateValues=['87654321','76543210','65432109','54321098','43210987','32109876','21098765','10987654','99887766','88776655'];
     await privacyPage.addInitScript(()=>{
-      window.__privacyCalls={fetch:0,xhr:0,beacon:0};
+      window.__privacyCalls={fetch:0,xhr:0,beacon:0,fetchUrls:[]};
       const originalFetch=window.fetch;
-      window.fetch=function(...args){window.__privacyCalls.fetch++;return originalFetch.apply(this,args);};
+      window.fetch=function(...args){window.__privacyCalls.fetch++;window.__privacyCalls.fetchUrls.push(String(args[0]&&args[0].url||args[0]||''));return originalFetch.apply(this,args);};
       const originalOpen=XMLHttpRequest.prototype.open;
       XMLHttpRequest.prototype.open=function(method,...args){if(!/^(GET|HEAD)$/i.test(String(method)))window.__privacyCalls.xhr++;return originalOpen.call(this,method,...args);};
       if(Navigator.prototype.sendBeacon){
