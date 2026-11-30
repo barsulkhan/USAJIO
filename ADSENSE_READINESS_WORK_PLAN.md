@@ -230,3 +230,13 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Run #211 reached browser tests; paycheck and 12-calculator known-answer suites passed before Net Worth privacy test stopped on GA4's disclosed `POST /g/collect` telemetry.
 - [x] Narrowed the test exception to the exact Google Analytics collection endpoint for the non-read-method assertion; financial-value URL/body scanning remains enabled.
 - [ ] Await fresh CI run. No browser QA pass or AdSense readiness certification is claimed; PR #92 remains unmerged.
+
+
+### 2026-12-01 — Phase 1 trust navigation QA and privacy-policy cleanup
+- [x] Browser QA run #213 passed on PR #92 head `2dc566cee40218053d69bbe3dacc32e3bff59f5c`; the site-wide six-link trust-navigation audit and existing calculator/privacy browser checks completed successfully.
+- [x] Fixed the two real navigation gaps exposed by run #212: added the six-link footer to `credit-card-minimum-payment.html` and the six-link policy navigation block to `terms.html`.
+- [x] Squash-merged PR #92: https://github.com/barsulkhan/USAJIO/pull/92. Merge commit: `1583917179fdf1dbb8b5f580c7ff7246ea813c76`.
+- [x] Follow-up source review found a repeated future-advertising disclosure paragraph in `privacy.html`; removed the duplicate and updated the review date to 1 December 2026. Commit: `74a15e37f3821bac12e372985ce83629ad881fca`.
+- [ ] Lighthouse run #185 mobile/desktop audit was still in progress at last check; inspect final results before recording performance outcome.
+- [ ] GitHub Pages deployment/live-page verification, GA4 runtime/consent behavior, and legal compliance review remain pending. Source edits and browser QA do not establish these.
+- [ ] Owner decisions remain pending for a dedicated support channel and truthful maintainer/editor identity; no email or identity was invented.
