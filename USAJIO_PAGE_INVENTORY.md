@@ -19,11 +19,11 @@ Source: Current `main` branch HTML files inspected directly. Visible main-conten
 |---|---:|---|
 | Homepage | 1 | Retain; improve clarity only where supported |
 | Guides / educational articles | 9 | Review depth, unique value, examples and official sourcing |
-| Calculators / interactive tools | 22 | Review explanations, formulas, assumptions, limitations and edge cases |
+| Calculators / interactive tools | 23 | Review explanations, formulas, assumptions, limitations and edge cases |
 | Trust / policy pages | 6 | Review operational accuracy and discoverability |
 | Duplicate homepage HTML | 1 | Keep canonical behavior; no separate content work |
 | Search Console verification | 1 | Keep intact; exclude from content/AdSense assessment |
-| **Total HTML files** | **40** | **38 public canonical content URLs + 2 technical/duplicate files** |
+| **Total HTML files** | **40** | **39 public HTML files (38 canonical URLs because index.html canonicalizes to /) + 1 verification file** |
 
 ## Page-by-page inventory
 
@@ -75,9 +75,8 @@ Status key:
 | `savings-goal.html` | Calculator | 540 | 3 / 16 | Has explanatory sections and FAQs heading; verify deposit timing, interest assumptions and goal-date calculations | Medium |
 | `student-loan-payoff.html` | Calculator | 467 | 1 / 9 | Explain federal vs private loan limitations, payment allocation and interest assumptions; align language with current student-loan guide | Medium fact-check |
 | `google4a4795e5c7c03eae.html` | Verification | 2 | 0 / 0 | Google Search Console ownership verification token; preserve exactly, exclude from content work | Technical |
-| `index.html` | Duplicate homepage route | See homepage | — | Crawl audit says this resolves canonically to `/`; keep unless there is a deliberate reason to rank a separate index.html URL | Technical |
 
-**Count note:** The table lists `index.html` only once as the homepage. The 40-file count consists of 38 public canonical pages plus the duplicate homepage file itself and the verification file. The duplicate homepage is already counted as one of the 38 public files in the source list; it is not a 39th public URL.
+**Count note:** The table lists `index.html` once as the homepage file. The 40-file count consists of 39 public HTML files plus the verification file. Because `index.html` canonicalizes to `/`, those 39 public files represent 38 canonical public URLs.
 
 ## Phase 0 completion checklist
 
