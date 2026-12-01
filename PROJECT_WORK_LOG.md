@@ -847,3 +847,12 @@ For every future task, append:
 
 - [x] Homepage claim audit: replaced the unsupported superlatives “Trusted Personal Finance Hub” and “Reliable & Accurate” with factual descriptions (“Practical Personal Finance Tools & Guides”, “Clear Assumptions & Limits”, “Plain-Language Education”). No claim of independent accreditation, guaranteed accuracy or external trust endorsement remains in the hero benefit copy.
 - [x] Updated Browser QA fixture for the Student Loan Guide's new December 2, 2026 substantive review date (test commit `65d0190afbc7dd127305cce0b6f6cff2e50c72c6`).
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 2
+- [x] Credit Card Payoff: inspected implementation in `script.js` (APR/12 monthly interest, fixed payment applied after interest, final payment capped to amount due, 1,200-month guard and payment-too-low condition). Independently recomputed the $4,500 / 24.99% APR / $200 example: 31 months, $1,634.71 interest, $6,134.71 total; matches page copy after rounding. Confirmed the page explicitly warns issuer daily-balance methods may differ; current CFPB interest calculation and daily periodic rate sources open.
+- [x] Compound Interest: checked code formula `monthlyRate=(1+annualRate/frequency)^(frequency/12)-1`, month-end contributions and 1–80 year range. Independently recomputed the $1,000 + $100/month at 5% monthly compounding for 10 years example: $17,175.24; matches page copy. SEC Investor.gov calculator and investing-risk references open.
+- [x] Debt-to-Income: checked implementation sums housing, auto, student, card minimum and other debt, divides by positive gross monthly income, rounds ratio to one decimal and uses 36%/43% only as explicitly non-universal educational bands. Worked example $2,300 / $6,000 = 38.3%; matches copy. Current CFPB DTI definition page opens.
+- [x] Emergency Fund: checked goal = essential costs × 1–24 months; gap never below zero; timeline = ceiling(gap / monthly contribution), no interest or withdrawals. Worked example $1,800 × 6 = $10,800; less $1,000 = $9,800; at $150/month = 66 months; matches copy. CFPB, FDIC and NCUA official source pages open; FDIC/NCUA coverage caveats are consistent with the pages.
+- [x] Refreshed the four pages' Last reviewed date to December 2, 2026 after substantive source/formula checks.
+- This is source and calculation inspection; no live browser/visual review or independent lender/issuer statement validation is claimed.
