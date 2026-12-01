@@ -376,3 +376,19 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Refreshed page word counts in the page inventory. The updated pages are now approximately 578–867 visible main words on the same extraction method.
 - [ ] Browser QA and mobile/desktop Lighthouse must complete on the latest PR #99 head before merge.
 - [ ] After PR #99 checks pass and it is merged, continue Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner, then audit remaining guide and calculator pages for specific gaps.
+
+
+### PR #99 — ten calculator content pages merged (2026-12-01)
+
+- [x] Merged PR #99: https://github.com/barsulkhan/USAJIO/pull/99, merge commit `8462a4ec8f1ef41e5e23f702fbe69a2b7bd75e24`.
+- [x] Latest-head Browser QA #46571089175 passed.
+- [x] Latest-head Lighthouse mobile/desktop #46571089128 passed.
+- [x] GitHub Pages deployment #46571729573 succeeded for merge commit `8462a4ec8f1ef41e5e23f702fbe69a2b7bd75e24`.
+- [ ] Manual live visual inspection remains separate and has not been claimed complete.
+
+### PR #100 — housing and budgeting tools content expansion
+
+- [x] Opened PR #100: https://github.com/barsulkhan/USAJIO/pull/100 for Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner.
+- [x] Checked examples against current JavaScript formulas and local-storage/export behavior; no calculation code changed.
+- [ ] Browser QA and Lighthouse mobile/desktop must pass on the latest PR head.
+- [ ] After merge, continue the remaining calculator/tool code-and-source audits: Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan, Mortgage, Savings Goal, Mortgage Refinance, Paycheck and HELOC.

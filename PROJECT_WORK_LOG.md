@@ -728,3 +728,19 @@ For every future task, append:
 - Checked the five pages against the current JavaScript implementations and relevant official sources (CFPB, SEC/Investor.gov, IRS, FDIC/NCUA as applicable). No application logic changed.
 - Updated `USAJIO_PAGE_INVENTORY.md`, `ADSENSE_READINESS_WORK_PLAN.md` and this work log on the same review branch. Latest page counts: Credit Utilization 595; Credit Card Minimum Payment 639; Retirement Calculator 731; Rent Affordability 578; Monthly Spending Planner 867 approximate visible main words.
 - [ ] Latest-head Browser QA and Lighthouse mobile/desktop remain pending; do not merge until all pass.
+
+
+### 2026-12-01 — PR #99 merged; PR #100 housing/budgeting content batch
+
+- [x] Merged PR #99 as `8462a4ec8f1ef41e5e23f702fbe69a2b7bd75e24`. Latest-head Browser QA #46571089175 passed and Lighthouse mobile/desktop #46571089128 passed.
+- [x] GitHub Pages deployment #46571729573 succeeded for the PR #99 merge SHA.
+- [x] Expanded four additional tools on branch `content/rent-buy-budget-dashboard-cashflow-2026-12-01`:
+  - `rent-vs-buy.html`: default seven-year scenario (approx. $203,969 renting, $173,783 buyer net cost, $119,817 sale proceeds; modeled break-even year 5), full cost interpretation and omitted-cost caveats; CFPB homebuying sources.
+  - `finance-dashboard.html`: metric definitions and checked examples ($1,300 monthly cash flow; $14,600 net worth), category reconciliation, localStorage and non-encrypted data model, backup/restore limitations.
+  - `monthly-budget.html`: checked $3,500 take-home / $2,350 expenses / $500 savings-debt / $650 remaining example; 50/30/20 target allocation explanation and CFPB spending guidance.
+  - `cash-flow-planner.html`: checked timing example showing $130 interim balance below a $250 buffer before a paycheck, explanation of weekly shortfalls and forecast limitations; CFPB cash-flow source.
+- [x] Approximate visible main counts on branch: Rent vs Buy 744; Finance Dashboard 749; Monthly Budget 733; Cash-Flow Planner 796.
+- [x] Updated page inventory and AdSense readiness work plan with merged PR #99 and current PR #100 work.
+- [ ] PR #100 Browser QA and mobile/desktop Lighthouse pending; do not merge until latest-head checks pass.
+- [ ] Next audit queue: Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan, Mortgage, Savings Goal, Mortgage Refinance, Paycheck and HELOC. Review content quality and calculation/source accuracy; do not pad pages to a word target.
+- No live visual QA claim and no AdSense approval claim.
