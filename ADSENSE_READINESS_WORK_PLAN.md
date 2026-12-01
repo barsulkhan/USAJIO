@@ -409,3 +409,11 @@ No AdSense application/review request has been submitted. This work does not gua
 - [ ] Browser QA and Lighthouse mobile/desktop pending on the latest PR #101 head.
 - [ ] After PR #101, the only calculator/tool page without a new expansion is the already substantial HELOC calculator/guide; review source freshness and accuracy rather than padding.
 - [ ] Then review the nine guides and six trust/policy pages for source accuracy, disclosure completeness, navigation and contact route; do not add arbitrary filler.
+
+
+#### Federal Student Aid 2026 repayment-rule refresh
+
+- [x] Updated the Student Loan Guide with current official distinctions for pre-/post-July 1, 2026 disbursements, Tiered Standard, RAP, eligible legacy IDR plans, Parent PLUS exclusions, the ICR/PAYE sunset by July 1, 2028 and SAVE transition notices.
+- [x] Added current Federal Student Aid SAVE borrower transition FAQs and IDR FAQs; refreshed review date to December 1, 2026.
+- [x] Recounted the guide at approximately 1,279 visible main words.
+- [ ] Recheck this fast-changing federal program information at each content review; borrowers must verify eligibility and deadlines in their own StudentAid.gov Dashboard and with their servicer.
