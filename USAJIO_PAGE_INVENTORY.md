@@ -295,3 +295,10 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Lighthouse Desktop and Mobile run #234: **both in progress**.
 - Previous QA runs #262 and #265 failed for documented fixture/timing issues; neither is counted as a pass. Latest run #267 includes the scoped description selector, local-date fixture and bounded waits for encrypted IndexedDB-backed UI updates.
 - Merge and deployment remain blocked until all three checks pass on the latest PR head and visual Browser QA is completed.
+
+
+### Finance Workspace validation update — 2026-12-02
+- The Finance Workspace route and supporting assets remain part of PR #105; implementation is not yet accepted as complete because Browser QA is failing in the new transaction-save metric assertion.
+- Browser QA run #268 passed all preceding calculator/privacy/responsive/monthly-planner checks but failed waiting for the Finance Workspace income metric to reflect the $4,200 transaction. A diagnostic assertion was added to capture form validity, modal/toast state, transaction table, app visibility, and browser errors.
+- Current diagnostic commit: `2f96f722689159703a878c9f7011ef14e1fb667f`. Fresh Browser QA #269 (`46715770082`) and Lighthouse run #236 (`46715769912`) are the only valid gates for this head; both were in progress at this update.
+- Status: pending functional fix, fresh Browser QA, Lighthouse Mobile and Desktop, visual review, mergeability confirmation, merge, and deployment verification. No deployment claim.
