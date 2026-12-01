@@ -262,3 +262,11 @@ This section supersedes earlier “Next action” text above wherever it conflic
 
 ### Next exact task
 Resume with Finance Workspace: inspect current main and PR #80 changed-file list; port only the workspace-specific assets and necessary tests to a new branch from current main; correct stale test fixtures; open a fresh PR; wait for and inspect all three latest-head checks. Do not merge on partial success.
+
+
+### Student Loan Guide — current federal rule refresh (2026-12-02)
+- Added Federal Student Aid's current IDR discharge tax caveat: balances discharged on/after January 1, 2026 may be treated as federal taxable income and likely state taxable income; PSLF has different federal treatment. State rules vary.
+- Added the temporary federal autopay 1-percentage-point interest-rate reduction through June 30, 2028 for eligible borrowers enrolled by December 31, 2026 or already enrolled.
+- Added explicit account-specific eligibility/servicer confirmation caveats and updated review date to December 2, 2026.
+- Source references: https://studentaid.gov/articles/faqs-idr-plan/ and https://studentaid.gov/articles/save/ (checked December 2, 2026).
+- Source-level word count estimate after update: 1456; not an AdSense word-count target. Browser QA, Lighthouse, visual review, merge and deployment are pending.
