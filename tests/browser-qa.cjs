@@ -874,7 +874,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#vault-submit').click();
     await page.waitForFunction(()=>!document.querySelector('#app')?.hidden,{timeout:10000});
     await page.locator('[data-open-form="transaction"]').first().click();
-    await page.locator('[name="description"]').fill('QA Salary Entry');
+    await page.locator('#entry-form [name="description"]').fill('QA Salary Entry');
     await page.locator('[name="type"]').selectOption('income');
     await page.locator('[name="amount"]').fill('4200');
     await page.locator('[name="category"]').selectOption('Salary');
