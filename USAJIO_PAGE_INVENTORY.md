@@ -267,10 +267,17 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 ## Finance Workspace addition — current-main port in progress (2026-12-01)
 
 - Baseline before this addition: 40 HTML files (39 public HTML files plus the Search Console verification file), 38 canonical public URLs, and 23 calculator/planner/tool pages.
-- Finance Workspace adds one public HTML route: **41 HTML files** (40 public HTML files plus one verification file), **39 canonical public URLs**, and **24 calculator/planner/tool pages**. `index.html` remains a duplicate homepage route canonicalized to the root.
+- Finance Workspace adds one public HTML route: **41 HTML files** (40 public HTML files plus one verification file), **40 sitemap URL entries (the root homepage plus 39 public routes)**, and **24 calculator/planner/tool pages**. `index.html` remains a duplicate homepage route canonicalized to the root.
 - New page: `finance-workspace.html` (approximately 541 visible source words before browser-rendered recount; this is not an AdSense word-count target). Supporting files: `finance-workspace.css`, `finance-workspace.js`, and `docs/finance-workspace-roadmap.md`.
 - Port source: PR #80's workspace-only assets were selectively copied from `feature/personal-finance-workspace` onto a fresh branch based on current `main` commit `64800992ff7f28d0ef037dbe89851abfb48c5623`. The old PR's Credit Utilization page and calculator logic were not copied because they are already present on current `main`.
 - JavaScript source inspection confirms `renderInsight()` terminates its final conditional string assignment before updating `$("insight-copy")`. This carries forward the old syntax fix but is not CI certification.
 - Browser QA retains current-main guide review-date expectations (December 1, 2026 where applicable; November 22, 2026 for Cash Flow Budget Guide), instead of the stale PR #80 test file. A dedicated Finance Workspace test now covers vault creation, income/budget/goal/debt entries, AES-GCM ciphertext-only IndexedDB storage, lock/unlock restoration and 375px overflow.
 - Lighthouse Mobile and Desktop URL matrices include `finance-workspace.html`.
 - Status: **In progress — source port prepared; Browser QA, Lighthouse Mobile/Desktop, visual browser review, merge and deployment remain unverified.**
+
+
+### Finance Workspace QA iteration — 2026-12-01
+- First Browser QA run #262 reached the new workspace test after all existing calculator, privacy, responsive and keyboard suites passed.
+- It failed because the test locator `[name="description"]` matched both the document meta-description and the transaction input. Scoped the locator to `#entry-form`; this is a test-fixture correction, not a runtime app defect.
+- Added an explicit source comment at `renderInsight()` documenting the semicolon boundary that prevents the old PR #80 syntax regression.
+- Rerun Browser QA and latest-head Lighthouse Mobile/Desktop are required; no pass or merge is claimed.
