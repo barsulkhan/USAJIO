@@ -471,3 +471,11 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Independently recomputed worked examples: Credit Card Payoff (31 months; $1,634.71 interest; $6,134.71 total), Compound Interest ($17,175.24 future value), DTI (38.3%) and Emergency Fund (66 months).
 - [x] Refreshed the four reviewed dates to December 2, 2026 after substantive review.
 - [ ] Live browser visual review and latest-head CI/deployment remain separate gates.
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 3
+- [x] Auto Loan, Mortgage, Loan and Paycheck Calculator page copy/examples checked against current source code and official source material.
+- [x] Recomputed the four visible worked examples independently; all published rounded values matched the implemented calculation paths.
+- [x] Paycheck Calculator's 2026 federal withholding schedules cross-checked against IRS Publication 15-T (2026); Social Security wage base/rate cross-checked against SSA. State/local withholding remains explicitly excluded and must not be presented as zero.
+- [x] Refreshed the four page review dates and Paycheck tax-year source-review note to December 2, 2026.
+- [ ] Live visual QA, latest-head CI and deployment remain separate release gates. No AdSense application or approval claim.
