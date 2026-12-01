@@ -315,3 +315,10 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Latest Browser QA #274 passed the Finance Workspace encrypted vault, income/budget/goal/debt flow, ciphertext-only storage, lock/unlock and responsive checks; it then failed the repository's trust-navigation audit because the new page did not link all six trust/policy pages.
 - Added a visible six-link site-information footer outside the vault/app shell and responsive styling. Commits: `5fb4a3e52b670ac73a22f161d01d49d2bd325a1f` and `d76d85050a8b7f64dd6e1079f5395af7ba3fcd39`.
 - Latest-head CI must rerun on the new PR head before merge.
+
+
+### Finance Workspace contrast audit — 2026-12-02
+- Lighthouse on the earlier PR #105 head reported Finance Workspace Accessibility 94 (Mobile and Desktop); no individual failing audit ID was included in the job log.
+- Source contrast inspection found several muted/small text colors below WCAG 4.5:1 on light surfaces. Darkened muted and accent text colors in `finance-workspace.css`; preserved text on dark cards.
+- CSS commits: `b4c3c6a30f5d5e49ac16ebab46c55844ecab3262`, `502432b31fa1f2ebdf2d705588eb6c9f9abef268`.
+- Await fresh latest-head Browser QA and Lighthouse to assess the change; no new score/pass is claimed.
