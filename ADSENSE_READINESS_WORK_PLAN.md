@@ -338,3 +338,29 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Removed duplicated worked-example sections from five Money Guides and consolidated the auto-financing comparison into one consistent calculation; clarified utilization/retirement example assumptions and removed duplicate emergency-fund source listing.
 - [x] PR #95 merge commit: `214fbcdebae6e5400166d4bfbf3a1a6ca9b7f334`.
 - [ ] GitHub Pages deployment for this latest merge is queued as run #46568776639; verify its completion before treating this content revision as live.
+
+
+### 2026-12-01 — Fresh 40-file content recount and first calculator-depth batch
+
+**Principle:** improve each public page's usefulness, not its word count. Google does not specify a preferred/minimum word count for Search; AdSense guidance asks for unique, relevant content and a good user experience. The page inventory now records a fresh approximate main-content recount and a prioritized per-page queue. Counts are only triage signals; interactive tools must be judged by the quality of the actual tool plus clear explanation.
+
+- [x] Recount all 40 repository HTML files from the current source, excluding header/navigation/footer/scripts/styles from approximate visible `<main>` text.
+- [x] Reconcile the 40 files as 39 public HTML files plus one Search Console verification file; the homepage duplicate canonical leaves 38 canonical public URLs.
+- [x] Identify the current lowest-count public pages and distinguish calculator/tool pages from trust/policy pages.
+- [x] Research current Google AdSense Help and Search Central guidance: unique/relevant content, original analysis, completeness, trust and accuracy; no universal minimum word count.
+- [x] Open a content-quality branch and expand five calculator pages with checked worked examples, method explanations, scope/edge-case caveats and official sources:
+  - Credit Card Payoff: simplified $4,500 / 24.99% APR / $200 monthly-payment example; explain issuer daily-balance differences and excluded promo/fee/new-purchase cases.
+  - Compound Interest: $1,000 initial + $100 month-end for 10 years at hypothetical 5% nominal monthly compounding; about $17,175.24 future value, $13,000 contributions and $4,175.24 modeled growth.
+  - Debt-to-Income: $2,300 entered monthly debt / $6,000 gross income = 38.3%; explain lender definitions and that 36%/43% are not universal approval rules.
+  - Emergency Fund: $1,800 essential costs × 6 months = $10,800 target; $1,000 current savings leaves $9,800; $150/month implies 66 months under a no-interest/no-withdrawal assumption.
+  - Net Worth: sample assets $313,000 minus liabilities $215,000 = $98,000; explain valuation date, double counting and illiquid assets.
+- [x] Independently recompute the example arithmetic and inspect the live JavaScript calculation logic before writing the copy.
+- [ ] Browser QA and desktop/mobile Lighthouse for the five-page content branch.
+- [ ] Review PR diff and merge only after all required checks pass.
+- [ ] After merge, verify GitHub Pages workflow success; public visual verification remains separate.
+- [ ] Continue page-by-page improvements in this order: Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability, Monthly Spending Planner; then Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner; then final guide and trust-page source/accuracy review.
+- [ ] For every changed page, verify no duplicate/filler copy, formulas match the actual tool, all new external links resolve to authoritative sources, internal links are contextual, and the page date changes only after substantive review.
+
+**Research sources:** AdSense page-readiness guidance https://support.google.com/adsense/answer/7299563 ; AdSense content approval troubleshooting https://support.google.com/adsense/answer/81904 ; Google Search Central people-first content guidance https://developers.google.com/search/docs/fundamentals/creating-helpful-content ; CFPB DTI https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/ ; CFPB emergency savings https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/ ; CFPB card interest https://www.consumerfinance.gov/ask-cfpb/how-does-my-credit-card-company-calculate-the-amount-of-interest-i-owe-en-51/ ; SEC Investor.gov compound interest https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator ; FDIC deposit coverage https://www.fdic.gov/resources/deposit-insurance/faq .
+
+No AdSense application/review request has been submitted. This work does not guarantee approval.
