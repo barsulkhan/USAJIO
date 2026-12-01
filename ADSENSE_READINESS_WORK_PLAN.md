@@ -423,3 +423,12 @@ No AdSense application/review request has been submitted. This work does not gua
 
 - [x] Updated the Retirement Planning Guide with the IRS-announced $25,500 employee 401(k) elective-deferral limit for 2027, up from $24,500 for 2026; retained catch-up and plan-specific caveats.
 - [x] Added the November 12, 2026 IRS announcement link and refreshed the inventory count.
+
+
+### 2026-12-01 — PR #101 merged and PR #102 HELOC review
+
+- [x] PR #101 merged as `93fff80a19b10605e335735aa2a237b389e520b6`; Browser QA, Lighthouse Mobile/Desktop and GitHub Pages deployment passed.
+- [x] Completed a 40-file HTML recount; the current public-page inventory separates the 39 public HTML files from the one Search Console verification file.
+- [x] PR #102 adds a formula-checked HELOC default example, transparent annual/monthly fee timing assumptions, current CFPB booklet URL and updated review date.
+- [ ] Run latest-head Browser QA and Lighthouse Mobile/Desktop for PR #102 before merge.
+- [ ] Continue the remaining guide and trust-page review: factual claims, official-source links, internal navigation, disclosure completeness and contact route. Do not inflate short trust pages or force word-count targets.
