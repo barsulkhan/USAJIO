@@ -444,3 +444,11 @@ No AdSense application/review request has been submitted. This work does not gua
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass before merge.
 
 - [x] HELOC Calculator: clarified that monthly fee is included in displayed phase payments, while upfront and annual fees appear only in the separate total-cost estimate; refreshed the visible-content count to ~1,703.
+
+
+### 2026-12-02 — Phase 2 source freshness: Student Loan Guide follow-up
+- [x] Rechecked the Federal Student Aid SAVE and IDR FAQs against the current guide.
+- [x] Updated student-loan guide with the current tax treatment caveat for IDR discharges on/after January 1, 2026, distinguishing PSLF federal tax treatment and warning that state rules vary.
+- [x] Added the temporary 1-percentage-point federal autopay interest-rate reduction available to eligible borrowers enrolled by December 31, 2026 (or already enrolled), through June 30, 2028; directs readers to confirm account eligibility with servicer.
+- [x] Review date refreshed to December 2, 2026; word count tracked as a diagnostic only.
+- [ ] This content-only branch still requires Browser QA, Lighthouse Mobile/Desktop, visual review, merge and deployment verification.
