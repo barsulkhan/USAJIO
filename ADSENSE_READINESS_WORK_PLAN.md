@@ -452,3 +452,6 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Added the temporary 1-percentage-point federal autopay interest-rate reduction available to eligible borrowers enrolled by December 31, 2026 (or already enrolled), through June 30, 2028; directs readers to confirm account eligibility with servicer.
 - [x] Review date refreshed to December 2, 2026; word count tracked as a diagnostic only.
 - [ ] This content-only branch still requires Browser QA, Lighthouse Mobile/Desktop, visual review, merge and deployment verification.
+
+
+- [x] Retirement Calculator current-rule update: added the 2027 general catch-up limit ($8,500) and special age-60–63 catch-up limit ($11,750), in addition to the $25,500 regular elective-deferral limit; clarified eligibility/plan caveats and updated the review date. Checked against IRS IR-2026-136 and Notice 2026-66.
