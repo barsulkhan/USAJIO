@@ -773,3 +773,10 @@ For every future task, append:
 - [x] Added current FSA primary-source links and updated review date to December 1, 2026.
 - [x] Recounted Student Loan Guide at ~1,279 visible main words.
 - [ ] Re-run PR #101 Browser QA and Lighthouse on latest head; guide update is included in PR #101 and remains unmerged.
+
+
+### 2026-12-01 — Retirement Planning Guide 2027 IRS limit update
+
+- [x] Added the IRS-announced 2027 employee 401(k) elective-deferral limit of $25,500, up from $24,500 in 2026, with catch-up and plan-specific caveats.
+- [x] Added direct IRS announcement link and updated page inventory count to ~485 visible main words.
+- [ ] Included in PR #101; latest-head Browser QA and Lighthouse must pass before merge.
