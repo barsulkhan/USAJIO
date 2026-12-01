@@ -764,3 +764,12 @@ For every future task, append:
 - [x] Recounted these eight pages: approximately 760–1,089 visible main-content words after expansion.
 - [ ] Latest-head Browser QA and Lighthouse mobile/desktop for PR #101 remain pending.
 - No calculator logic changed. No live visual QA or AdSense approval claim.
+
+
+### 2026-12-01 — Federal Student Aid repayment rule refresh
+
+- [x] Rechecked Student Loan Guide against current Federal Student Aid SAVE borrower FAQs and IDR FAQs (published/updated October 2026).
+- [x] Expanded section 3 with current plan eligibility distinctions for pre-/post-July 1, 2026 disbursements, Tiered Standard, RAP, Parent PLUS exclusions, IBR/ICR/PAYE eligibility, ICR/PAYE sunset by July 1, 2028 and SAVE transition notice deadlines.
+- [x] Added current FSA primary-source links and updated review date to December 1, 2026.
+- [x] Recounted Student Loan Guide at ~1,279 visible main words.
+- [ ] Re-run PR #101 Browser QA and Lighthouse on latest head; guide update is included in PR #101 and remains unmerged.
