@@ -67,6 +67,20 @@ const server = http.createServer((req,res) => {
     }
 
 
+    
+    // Finance Dashboard accessibility regression coverage, including WCAG AA contrast.
+    const dashboard=await page.goto('http://127.0.0.1:4173/finance-dashboard.html');
+    if(!dashboard || !dashboard.ok()) throw new Error('Finance Dashboard failed to load');
+    await page.waitForLoadState('networkidle');
+    await auditA11y('finance-dashboard.html');
+    for(const [id,label] of [['income','Monthly income'],['expenses','Monthly expenses'],['monthly-savings','Monthly savings'],['assets-cash','Cash & savings'],['assets-investments','Investments & retirement'],['assets-other','Property & other assets'],['liabilities','Loans & other liabilities']]){
+      const labelled=await page.locator('#'+id).evaluate((el,expectedLabel)=>!!el.closest('label') && el.closest('label').innerText.includes(expectedLabel),label);
+      if(!labelled) throw new Error('Finance Dashboard input label is missing: '+label);
+    }
+    if(await page.getByRole('button',{name:'Reset workspace data'}).count()!==1) throw new Error('Finance Dashboard reset button has no accessible name');
+    if(await page.locator('#entry-dialog').getAttribute('aria-labelledby')!=='dialog-title') throw new Error('Finance Dashboard entry dialog is missing its accessible name');
+
+
     // 2026 Paycheck Calculator: IRS Pub. 15-T percentage-method and FICA known answers.
     await page.goto('http://127.0.0.1:4173/paycheck-calculator.html');
     const paycheckCalc=async(input)=>await page.evaluate(v=>window.calculatePaycheck2026(v),input);
@@ -902,7 +916,7 @@ const server = http.createServer((req,res) => {
         for(const attribute of ['property="og:type"','property="og:site_name"','property="og:title"','property="og:description"','property="og:url"','name="twitter:card"']){
           if(!source.includes(attribute)) pageIssues.push(file+' is missing social metadata '+attribute);
         }
-        const expectedGuideReviewDate=file==='student-loan-guide.html'?'Last reviewed: November 24, 2026':'Last reviewed: November 22, 2026';
+        const expectedGuideReviewDate=file==='student-loan-guide.html'?'Last reviewed: November 24, 2026':file==='cash-flow-budget-guide.html'?'Last reviewed: November 22, 2026':'Last reviewed: December 1, 2026';
         if(!source.includes(expectedGuideReviewDate)) pageIssues.push(file+' is missing the current guide review date');
         if(!source.includes('Official sources and further reading')) pageIssues.push(file+' is missing its official-source section');
         const officialLinks=[...source.matchAll(/href="https:\/\/(?:www\.)?(?:consumerfinance\.gov|consumer\.gov|consumer\.ftc\.gov|irs\.gov|investor\.gov|studentaid\.gov|www\.annualcreditreport\.com)\//g)];
