@@ -325,3 +325,9 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Recalculated examples: auto loan $25,000 at 7% APR over 60/72 months; mortgage $300,000 at 6.5% for 30 years; retirement $200 monthly for 30 years at 5% nominal return compounded monthly. Displayed values match rounded calculations.
 - [ ] Browser QA #221 and Lighthouse #188 are running/queued. Do not merge until checks pass.
 - [ ] Continue the remaining guide-by-guide factual/source/link review; no AdSense readiness or legal-compliance claim.
+
+
+### PR #95 scope update — 2026-12-01
+- [x] Extended the same deduplication pass to Debt Payoff Guide: retained the original avalanche/snowball worked comparison and removed a second example that repeated the same concept with different balances.
+- [x] PR #95 now covers six guides total (Auto Financing, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning), across six changed HTML files. Latest PR head: `58e82c1d92d6ae0524550d34b45ba38acd3d9e9a`.
+- [ ] Latest-head Browser QA #46565046868 and Lighthouse #46565046815 are in progress; only these latest-head results should be used for merge approval.
