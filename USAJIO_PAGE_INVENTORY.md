@@ -104,7 +104,7 @@ Begin Phase 1 by reviewing the six trust/policy pages in this order: Contact, Pr
 
 ## Fresh visible-content recount — 2026-12-01
 
-This recount was run against the current repository sources on 1 December 2026. Counts are approximate visible text extracted from each page's `<main>` element after removing scripts, styles, navigation, header and footer. Form labels, button text, disclaimers and tool instructions remain included. The Search Console verification file has no `<main>` and is listed separately. These are triage figures, not AdSense minimums or targets. Interactive tools should be assessed on the usefulness of the working tool plus its explanation, not by article word count alone.
+This recount was run against all 40 HTML files on the current `main` branch on 1 December 2026, plus the HELOC review-branch update now proposed in PR #102. Counts exclude navigation, headers, footers, scripts and styles; they include visible calculator labels, instructions, methodology and disclaimers. Counts are approximate visible text extracted from each page's `<main>` element after removing scripts, styles, navigation, header and footer. Form labels, button text, disclaimers and tool instructions remain included. The Search Console verification file has no `<main>` and is listed separately. These are triage figures, not AdSense minimums or targets. Interactive tools should be assessed on the usefulness of the working tool plus its explanation, not by article word count alone.
 
 | File | Approx. main words | Type | Editorial signal / next action |
 |---|---:|---|---|
@@ -117,36 +117,36 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `editorial.html` | 446 | Trust | Ensure stated review process is actually followed |
 | `auto-financing-guide.html` | 443 | Guide | Add deeper offer-comparison/contract scenarios only where they add distinct value |
 | `budgeting-guide.html` | 561 | Guide | Add irregular-income and plan-vs-actual case if not duplicative |
-| `cash-flow-budget-guide.html` | 1,009 | Guide | Stronger depth; fact-check every example and source |
+| `cash-flow-budget-guide.html` | 1009 | Guide | Stronger depth; fact-check every example and source |
 | `credit-score-guide.html` | 632 | Guide | Verify model caveats, report review and dispute steps |
-| `debt-payoff-guide.html` | 514 | Guide | Check payoff comparison and hardship guidance |
+| `debt-payoff-guide.html` | 727 | Guide | Check payoff comparison and hardship guidance |
 | `emergency-fund-guide.html` | 722 | Guide | PR #97 merged and deployed; added variable-income, transfer-safety and insured-account guidance |
 | `mortgage-basics-guide.html` | 476 | Guide | Check complete housing-cost and Loan Estimate comparison examples |
-| `retirement-planning-guide.html` | 485* | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
-| `student-loan-guide.html` | 1,279* | Guide | Updated with current RAP/Tiered Standard, July 2026 disbursement and SAVE transition details from Federal Student Aid |
-| `auto-loan-calculator.html` | 786* | Calculator | Explain amount financed, APR, term and cost assumptions |
-| `cash-flow-planner.html` | 796* | Planner | Expanded with timing example, safety-buffer interpretation and forecast limitations |
-| `compound-interest.html` | 463* | Calculator | Expanded with frequency/contribution timing, example and SEC sources in this branch |
-| `credit-card-minimum-payment.html` | 639* | Calculator | Explain issuer-specific minimum formulas and interest/fee limits |
-| `credit-card-payoff.html` | 464* | Calculator | Expanded with worked payoff, daily-interest caveat and CFPB sources in this branch |
-| `credit-utilization.html` | 595* | Calculator | Explain per-card vs aggregate use, reporting timing and score-model caveats |
-| `debt-payoff.html` | 796* | Calculator | Check amortization, extra-payment and multiple-debt assumptions |
-| `debt-to-income.html` | 511* | Calculator | Expanded with worked DTI example and CFPB source in this branch |
-| `emergency-fund.html` | 544* | Calculator | Expanded with target/timeline example, savings safety and CFPB/FDIC/NCUA sources in this branch |
-| `finance-dashboard.html` | 749* | Interactive tool | Expanded metric definitions, example calculations, local storage and backup/privacy explanation |
-| `heloc-calculator.html` | 1,374 | Calculator + guide | Detailed; recheck assumptions, limitations and source freshness |
-| `loan-calculator.html` | 793* | Calculator | Verify amortization, schedules and comparison logic |
-| `monthly-budget.html` | 733* | Planner | Expanded budget example, 50/30/20 allocation caveats and month-end review |
-| `monthly-spending-planner.html` | 867* | Planner | Explain transaction history, month changes, privacy and CSV behavior |
-| `mortgage-calculator.html` | 825* | Calculator | Explain taxes, insurance, PMI, HOA and payment assumptions |
-| `mortgage-refinance-calculator.html` | 1,041* | Calculator | Validate break-even, closing costs and remaining-term comparisons |
-| `net-worth-calculator.html` | 536* | Calculator | Expanded with asset/liability example, double-counting guidance and SEC/FDIC sources in this branch |
-| `paycheck-calculator.html` | 1,089* | Calculator | Keep Federal + employee FICA-only coverage explicit; state/local taxes excluded |
-| `rent-affordability.html` | 578* | Calculator | Explain gross/net income, recurring housing costs and lender/landlord differences |
-| `rent-vs-buy.html` | 744* | Calculator | Expanded seven-year worked scenario, break-even meaning and omitted costs |
-| `retirement-calculator.html` | 731* | Calculator | Add verified source/methodology and explain inflation, risk and employer match |
-| `savings-goal.html` | 826* | Calculator | Verify deposit timing, interest assumptions and goal-date calculation |
-| `student-loan-payoff.html` | 760* | Calculator | Align federal/private limitations and interest assumptions with the guide |
+| `retirement-planning-guide.html` | 485 | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
+| `student-loan-guide.html` | 1279 | Guide | Updated with current RAP/Tiered Standard, July 2026 disbursement and SAVE transition details from Federal Student Aid |
+| `auto-loan-calculator.html` | 786 | Calculator | Explain amount financed, APR, term and cost assumptions |
+| `cash-flow-planner.html` | 796 | Planner | Expanded with timing example, safety-buffer interpretation and forecast limitations |
+| `compound-interest.html` | 463 | Calculator | Expanded with frequency/contribution timing, example and SEC sources in this branch |
+| `credit-card-minimum-payment.html` | 639 | Calculator | Explain issuer-specific minimum formulas and interest/fee limits |
+| `credit-card-payoff.html` | 464 | Calculator | Expanded with worked payoff, daily-interest caveat and CFPB sources in this branch |
+| `credit-utilization.html` | 595 | Calculator | Explain per-card vs aggregate use, reporting timing and score-model caveats |
+| `debt-payoff.html` | 796 | Calculator | Check amortization, extra-payment and multiple-debt assumptions |
+| `debt-to-income.html` | 511 | Calculator | Expanded with worked DTI example and CFPB source in this branch |
+| `emergency-fund.html` | 544 | Calculator | Expanded with target/timeline example, savings safety and CFPB/FDIC/NCUA sources in this branch |
+| `finance-dashboard.html` | 749 | Interactive tool | Expanded metric definitions, example calculations, local storage and backup/privacy explanation |
+| `heloc-calculator.html` | 1668 | Calculator + guide | Detailed; recheck assumptions, limitations and source freshness |
+| `loan-calculator.html` | 793 | Calculator | Verify amortization, schedules and comparison logic |
+| `monthly-budget.html` | 733 | Planner | Expanded budget example, 50/30/20 allocation caveats and month-end review |
+| `monthly-spending-planner.html` | 867 | Planner | Explain transaction history, month changes, privacy and CSV behavior |
+| `mortgage-calculator.html` | 825 | Calculator | Explain taxes, insurance, PMI, HOA and payment assumptions |
+| `mortgage-refinance-calculator.html` | 1041 | Calculator | Validate break-even, closing costs and remaining-term comparisons |
+| `net-worth-calculator.html` | 536 | Calculator | Expanded with asset/liability example, double-counting guidance and SEC/FDIC sources in this branch |
+| `paycheck-calculator.html` | 1089 | Calculator | Keep Federal + employee FICA-only coverage explicit; state/local taxes excluded |
+| `rent-affordability.html` | 578 | Calculator | Explain gross/net income, recurring housing costs and lender/landlord differences |
+| `rent-vs-buy.html` | 744 | Calculator | Expanded seven-year worked scenario, break-even meaning and omitted costs |
+| `retirement-calculator.html` | 731 | Calculator | Add verified source/methodology and explain inflation, risk and employer match |
+| `savings-goal.html` | 826 | Calculator | Verify deposit timing, interest assumptions and goal-date calculation |
+| `student-loan-payoff.html` | 760 | Calculator | Align federal/private limitations and interest assumptions with the guide |
 | `google4a4795e5c7c03eae.html` | 3 | Verification | Preserve exact verification token; exclude from content assessment |
 
 * Counts marked with * were measured on review branches. The first ten expanded pages are now merged to `main` via PR #99; the latest four are in PR #100 and remain unmerged. Other counts are from `main` at the time of the recount.
@@ -156,8 +156,8 @@ This recount was run against the current repository sources on 1 December 2026. 
 - 40 HTML files total: 39 public HTML files plus one Search Console verification file. Of the public files, `index.html` canonicalizes to the root, leaving 38 canonical public URLs.
 - Public page groups remain: 1 homepage, 9 guides, 23 calculators/planners/tools and 6 trust/policy pages.
 - After the current branch's expansions, the remaining pages under approximately 300 extracted main words include `contact.html` (207) and `terms.html` (237). These are trust pages, so do not inflate them with article copy; review whether their disclosures, navigation and contact route are complete. Other remaining tool pages should be prioritized by missing functionality explanation and usefulness, not just count.
-- The twenty-two calculator/tool pages expanded across PRs #99–#101 measure approximately 463–1,089 words using the same extraction method. The Student Loan Guide was also updated with current 2026 federal repayment-plan details and now measures approximately 1,279 words. PRs #99 and #100 (14 pages) are merged to `main`; the eight pages in PR #101 are still pending. The only unexpanded calculator/tool page is `heloc-calculator.html` (1,374 words), which is already substantial and should receive accuracy/source-freshness review rather than padding. Counts marked with * were measured on review branches; 14 are merged and eight are pending PR #101.
-- Next content batch after PR #101: audit the HELOC calculator/guide for current source freshness and calculation assumptions, then conduct a page-by-page accuracy/source/internal-link review of all nine guides and six trust/policy pages. Do not pad the already substantial HELOC page or trust pages; only make changes where a specific reader-facing gap is found.
+- The 22-page expansion across PRs #99–#101 is merged to `main`. PR #102 adds a checked worked HELOC example, fee-timing assumptions and a corrected link to the September 2026 CFPB booklet. All 23 calculator/planner/tool pages now have page-specific methodology or worked-example content; the HELOC page is approximately 1,668 visible main words after its accuracy/source review. The Student Loan Guide is approximately 1,279 words after its current 2026 policy refresh. All figures in the table reflect the current `main` content except the HELOC count, which is measured on the PR #102 review branch.
+- Next content batch after PR #102: conduct a page-by-page accuracy/source/internal-link review of all nine guides and six trust/policy pages. Do not pad pages simply because they are shorter; add material only where a reader-facing gap is found.
 - For each tool page, add only the most useful missing elements: plain-language input definitions, calculation method, worked example checked against the actual JavaScript, interpretation, edge cases/limitations, authoritative sources where claims need support, and contextual internal links.
 - Trust pages are not to be inflated to arbitrary article lengths. Their job is accurate disclosure, contactability, transparency and navigation.
 - Guides should be evaluated for topic completeness and distinctiveness, not forced to a fixed word count. Where a guide already answers its reader's question comprehensively, preserve it rather than padding.
@@ -189,14 +189,14 @@ This recount was run against the current repository sources on 1 December 2026. 
 - Added Monthly Budget example ($3,500 take-home, $2,350 expenses, $500 savings/debt, $650 remainder) and editable 50/30/20 grouping explanation.
 - Added Cash-Flow Planner timing example showing a $130 interim balance below a $250 buffer before a paycheck arrives, plus recurring-date rules and forecast limitations.
 - Current review-branch counts: Rent vs Buy 744; Finance Dashboard 749; Monthly Budget 733; Cash-Flow Planner 796 approximate visible main words.
-- PR #100 is open; Browser QA and mobile/desktop Lighthouse are required before merge.
+- PR #100 merged as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`; Browser QA, Lighthouse Mobile/Desktop and GitHub Pages deployment passed.
 
 
 ### PR #101 — eight further calculator/tool pages (2026-12-01)
 
 - Loan Calculator 793 words; Debt Payoff 796; Student Loan Payoff 760; Auto Loan Calculator 786; Mortgage Calculator 825; Savings Goal 826; Mortgage Refinance 1,041; Paycheck Calculator 1,089 (approximate visible main-content counts).
 - Added formula-matched worked examples and tool-specific limitations. Sources include CFPB, Federal Student Aid, IRS and SSA.
-- PR #101 is open and awaiting Browser QA plus mobile/desktop Lighthouse on its latest head.
+- PR #101 merged as `93fff80a19b10605e335735aa2a237b389e520b6`; latest-head Browser QA and Lighthouse Mobile/Desktop passed, and GitHub Pages deployment succeeded.
 - After PR #101, all 22 of the site's 23 calculator/planner/tool pages will have received a substantive content expansion. HELOC remains the exception because it already has approximately 1,374 visible main words and detailed methodology; audit its factual accuracy and source freshness rather than adding filler.
 
 
@@ -212,3 +212,13 @@ This recount was run against the current repository sources on 1 December 2026. 
 
 - Updated the US 401(k) limit note: $24,500 for 2026 and $25,500 for 2027, with catch-up/plan-specific caveats and a direct IRS announcement link.
 - Current visible main-content count: approximately 485 words.
+
+
+### PR #102 — HELOC worked example and complete inventory refresh (2026-12-01)
+
+- Added a default-input worked example to `heloc-calculator.html`: $50,000 at 8.5%, 10-year interest-only draw, 20-year repayment; $354.17 draw payment, $433.91 repayment payment, $79.74 payment shock, and $499.19 repayment payment under a hypothetical +2 percentage-point stress rate.
+- Reconciled default modeled interest and fees: $42,500 draw interest + $54,138.79 repayment interest + $3,750 entered fees = $100,388.79 across the 30-year modeled period.
+- Clarified that annual fees are charged for each started year and monthly fees for every modeled month; fees do not stop early if the balance is repaid before the modeled term.
+- Corrected the September 2026 CFPB HELOC booklet link to the official PDF path. Updated editorial review date to December 1, 2026.
+- Recounted all 40 HTML files: 39 public files plus one Search Console verification file. The fresh table reflects all current page counts; all 23 calculator/planner/tool pages have now received page-specific content work.
+- Google does not set a preferred word count. The inventory is a diagnostic only: assess original value, completeness, accuracy, sources, user experience and actual functionality—not arbitrary word targets.
