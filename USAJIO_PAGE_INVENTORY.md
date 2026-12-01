@@ -302,3 +302,10 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Browser QA run #268 passed all preceding calculator/privacy/responsive/monthly-planner checks but failed waiting for the Finance Workspace income metric to reflect the $4,200 transaction. A diagnostic assertion was added to capture form validity, modal/toast state, transaction table, app visibility, and browser errors.
 - Current diagnostic commit: `2f96f722689159703a878c9f7011ef14e1fb667f`. Fresh Browser QA #269 (`46715770082`) and Lighthouse run #236 (`46715769912`) are the only valid gates for this head; both were in progress at this update.
 - Status: pending functional fix, fresh Browser QA, Lighthouse Mobile and Desktop, visual review, mergeability confirmation, merge, and deployment verification. No deployment claim.
+
+
+### Finance Workspace validation update — 2026-12-02 (runtime defect fixed)
+- Browser QA run #270 completed with failure and identified the runtime cause: openApp() registered a resize listener for undefined drawChart, while the implemented chart function is renderChart(). This exception interrupted the first app render after the vault was created/saved and explains the unchanged income metric.
+- Fixed the handler in finance-workspace.js: drawChart → renderChart (commit 8164291499eee89d2da477abbe7640b450cdb349).
+- Latest-head Browser QA #271 (46716948995) and Lighthouse Mobile/Desktop #238 (46716948938) were automatically queued for the fix commit.
+- Status remains pending those checks, visual review, merge and deployment verification. Prior-head Lighthouse success does not satisfy the latest-head gate.
