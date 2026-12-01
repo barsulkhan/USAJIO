@@ -791,3 +791,5 @@ For every future task, append:
 - [x] Recounted the four pages: 593, 648, 630 and 642 approximate visible main words.
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop pending.
 - No calculator logic changed; no live visual QA or AdSense approval claim.
+
+- [x] Student Loan Guide: changed “ended in March 2026” to the exact current Federal Student Aid formulation (“a federal court order ended the SAVE Plan, and it is no longer available to borrowers”), avoiding an unnecessary date-specific claim.
