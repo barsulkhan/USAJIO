@@ -806,3 +806,5 @@ For every future task, append:
 - [x] Student Loan Guide SAVE statement aligned with current Federal Student Aid FAQ.
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop pending.
 - No calculator logic changed; no live visual QA or AdSense approval claim.
+
+- [x] HELOC Calculator: clarified payment-output fee inclusion: entered monthly fee is included in the displayed phase payment; upfront and annual fees are included in the separate total-cost estimate, not spread into monthly installments. Recounted page at ~1,703 visible main words.
