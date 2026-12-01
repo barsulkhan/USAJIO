@@ -46,6 +46,7 @@ async function boot(){
   try{const record=await dbGet();showGate(record?"unlock":"create")}
   catch(e){console.error(e);toast("This browser could not open secure local storage.")}
 }
+// Redraw the existing chart renderer after viewport changes; do not reference an undefined callback.
 function openApp(){$("vault-gate").hidden=true;$("app").hidden=false;$("today-label").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}).toUpperCase();$("currency").value=state.currency||"USD";render();window.addEventListener("resize",renderChart)}
 function lock(){cryptoKey=null;state={currency:"USD",transactions:[],budgets:[],goals:[],debts:[]};showGate("unlock")}
 function setView(view){activeView=view;document.querySelectorAll(".view-panel").forEach(x=>x.classList.toggle("active",x.id==="view-"+view));document.querySelectorAll(".side-nav [data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));$("view-title").textContent=({overview:"Overview",transactions:"Transactions",budgets:"Budgets",goals:"Savings goals",debts:"Debt planner",settings:"Privacy & data"})[view]||"Overview";window.scrollTo({top:0,behavior:"smooth"})}
