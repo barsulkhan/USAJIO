@@ -843,3 +843,7 @@ For every future task, append:
 - [x] Weekly Cash Flow Planner: checked daily event aggregation, weekly summaries, recurring schedule rules, shortfall-week and below-buffer-day counters against `cash-flow-planner.js`; explanatory copy accurately describes same-day aggregation and unmodeled bank/payment timing.
 - [x] Finance Dashboard: checked cash flow, net worth, goal/debt totals, currency formatting and separate category budget behavior against `finance-dashboard.js`; visible storage/backup and manual-entry caveats match. No edit needed.
 - This is a repository source/code audit, not live browser visual certification. No changes were made to calculator formulas in this batch.
+
+
+- [x] Homepage claim audit: replaced the unsupported superlatives “Trusted Personal Finance Hub” and “Reliable & Accurate” with factual descriptions (“Practical Personal Finance Tools & Guides”, “Clear Assumptions & Limits”, “Plain-Language Education”). No claim of independent accreditation, guaranteed accuracy or external trust endorsement remains in the hero benefit copy.
+- [x] Updated Browser QA fixture for the Student Loan Guide's new December 2, 2026 substantive review date (test commit `65d0190afbc7dd127305cce0b6f6cff2e50c72c6`).
