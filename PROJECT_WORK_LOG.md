@@ -689,3 +689,12 @@ For every future task, append:
 - [x] Extended the same deduplication pass to Debt Payoff Guide: retained the original avalanche/snowball worked comparison and removed a second example that repeated the same concept with different balances.
 - [x] PR #95 now covers six guides total (Auto Financing, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning), across six changed HTML files. Latest PR head: `58e82c1d92d6ae0524550d34b45ba38acd3d9e9a`.
 - [ ] Latest-head Browser QA #46565046868 and Lighthouse #46565046815 are in progress; only these latest-head results should be used for merge approval.
+
+
+### 2026-12-01 — PR #95 merged; deployment queued
+- [x] Resumed after connection interruption and verified PR #95 contents and checks.
+- [x] Browser QA run #46565046868 passed.
+- [x] Performance/Lighthouse run #46565046815 passed on mobile and desktop.
+- [x] PR #95 merged (squash) as `214fbcdebae6e5400166d4bfbf3a1a6ca9b7f334`.
+- [x] Changes are editorial deduplication/clarification across auto-financing, credit-score, emergency-fund, mortgage and retirement guides; no calculator logic changed.
+- [ ] Pages run #46568776639 is queued for the merge commit. Verify it completes successfully and then inspect live URLs.
