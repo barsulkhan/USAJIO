@@ -876,3 +876,11 @@ For every future task, append:
 - [x] Refreshed all four page review dates to December 2, 2026. Corrected the Debt Payoff default values so the live default scenario matches its documented example.
 - Official sources checked: CFPB HELOC explainer (Aug 28, 2026), CFPB Loan Estimate explainer, CFPB student-loan consolidation/refinance guidance and FTC debt-relief scam guidance.
 - This is source/code and independent arithmetic review, not live visual QA or a lender/servicer quote. No calculation formulas were changed.
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 5
+- [x] Rent vs. Buy: inspected `rent-vs-buy.js` and the page assumptions. Verified monthly mortgage amortization, monthly home appreciation, annual rent increases, buyer cash/ownership-cost accumulation, estimated sale proceeds after selling costs and remaining mortgage, renter insurance, and first modeled break-even year. Recomputed the default seven-year example: rent + renter insurance $203,969; buyer net cost $173,783; estimated sale proceeds $119,817; modeled break-even year 5. Matches page copy. Confirmed omitted investment returns, inflation, taxes, utilities, moving, local transfer taxes, capital-gains tax and repair overruns are disclosed.
+- [x] Savings Goal: checked the required monthly contribution formula `max(0, target-current)/months`, input bounds and zero-gap behavior. Recomputed $5,000 target − $500 saved over 18 months = $250/month; matches page copy. Confirmed the no-interest assumption is explicit.
+- [x] Net Worth: checked aggregation of five asset inputs minus five liability inputs, non-negative input validation and finite-result guard. Recomputed assets $313,000 less liabilities $215,000 = $98,000; matches page copy. Confirmed double-counting guidance and the distinction between net worth and available cash are explicit.
+- [x] Refreshed the three pages' visible review dates to December 2, 2026.
+- This is a source/code and arithmetic review, not live visual certification or an independent appraisal/account reconciliation.
