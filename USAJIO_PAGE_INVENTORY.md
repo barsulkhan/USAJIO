@@ -149,7 +149,7 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `student-loan-payoff.html` | 463 | Calculator | Align federal/private limitations and interest assumptions with the guide |
 | `google4a4795e5c7c03eae.html` | 3 | Verification | Preserve exact verification token; exclude from content assessment |
 
-* Updated word count is measured on the current content-expansion branch, not yet on `main`. Other counts are from `main` at the time of the recount.
+* Counts marked with * were measured on review branches. The first ten expanded pages are now merged to `main` via PR #99; the latest four are in PR #100 and remain unmerged. Other counts are from `main` at the time of the recount.
 
 ### Recount summary and prioritization
 
