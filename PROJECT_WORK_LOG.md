@@ -716,3 +716,15 @@ For every future task, append:
 - [ ] Browser QA and Lighthouse mobile/desktop pending; PR not yet opened at this log point. Do not merge or deploy before checks pass.
 - [ ] Next calculator content batch: Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability and Monthly Spending Planner; then Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner.
 - No AdSense review request, no claim of approval, no calculator logic changes and no production deployment made in this batch.
+
+
+### 2026-12-01 — Second calculator/tool expansion added to PR #99 (QA pending)
+
+- Expanded `credit-utilization.html`: $2,000 combined balance / $12,000 total limits = 16.7%; at a 10% comparison target, modeled paydown is $800. Added per-card/aggregate explanation, timing and scoring-model caveats, and CFPB links.
+- Expanded `credit-card-minimum-payment.html`: $5,000 balance, 24% APR, 3% of interest-inclusive balance, $25 floor. First payment is $153; under monthly APR/12 and cent-rounding assumptions, payoff is 224 months, modeled interest $8,414.02, total paid $13,414.02. Added CFPB report/statement sources and issuer-variation limitations.
+- Expanded `retirement-calculator.html`: default $25,000 balance + $500 month-end monthly contribution for 25 years at hypothetical 6% gives ~$445,441 nominal, $175,000 total contributions and ~$270,441 modeled growth; 3% inflation produces ~$212,745 today's-dollar estimate. Clarified the simplified employer-match percentage and added IRS 2026/2027 contribution-limit sources.
+- Expanded `rent-affordability.html`: with sample values, cash available for rent/utilities is $2,400, cash-flow rent limit after $200 utilities is $2,200, 30% gross-income guideline is $1,800, and suggested rent is the lower $1,800; about $400 remains after listed costs and rent.
+- Expanded `monthly-spending-planner.html`: added workflow, example separating $900 net cash flow from $300 budget remaining, localStorage data/privacy explanation, CSV/JSON backup behavior and month-end reconciliation checklist.
+- Checked the five pages against the current JavaScript implementations and relevant official sources (CFPB, SEC/Investor.gov, IRS, FDIC/NCUA as applicable). No application logic changed.
+- Updated `USAJIO_PAGE_INVENTORY.md`, `ADSENSE_READINESS_WORK_PLAN.md` and this work log on the same review branch. Latest page counts: Credit Utilization 595; Credit Card Minimum Payment 639; Retirement Calculator 731; Rent Affordability 578; Monthly Spending Planner 867 approximate visible main words.
+- [ ] Latest-head Browser QA and Lighthouse mobile/desktop remain pending; do not merge until all pass.
