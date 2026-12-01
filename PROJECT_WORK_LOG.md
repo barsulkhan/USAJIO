@@ -872,3 +872,11 @@ For every future task, append:
 - Earlier Lighthouse Mobile and Desktop jobs for the prior head completed successfully, but are not substituted for the latest-head required gates.
 - [ ] Await and inspect all three latest-head checks; fix any further failures; complete visual browser review; merge only after all gates pass; verify Pages deployment and live route separately.
 - PR #105 remains open; no merge or deployment has been performed.
+
+
+### 2026-12-02 — Finance Workspace trust-navigation QA correction
+- Browser QA run #274 on head `3a50328e1890fef94ad3b7c678e2309397b18c82` passed the new encrypted-vault transaction flow, storage, lock/unlock and 375px responsive checks, then failed the site-wide trust-navigation audit because Finance Workspace lacked the six policy links.
+- [x] Added About, Contact, Privacy, Terms, Disclaimer and Editorial Policy links in a visible site-information footer outside the vault/app shell so the links remain available before and after vault unlock.
+- [x] Added responsive footer styling in `finance-workspace.css`.
+- Commits: HTML `5fb4a3e52b670ac73a22f161d01d49d2bd325a1f`; CSS `d76d85050a8b7f64dd6e1079f5395af7ba3fcd39`.
+- [ ] New latest-head Browser QA and Lighthouse Mobile/Desktop are required; no prior-head result is reused. No merge or deployment.
