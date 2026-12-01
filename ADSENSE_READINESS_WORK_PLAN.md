@@ -479,3 +479,11 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Paycheck Calculator's 2026 federal withholding schedules cross-checked against IRS Publication 15-T (2026); Social Security wage base/rate cross-checked against SSA. State/local withholding remains explicitly excluded and must not be presented as zero.
 - [x] Refreshed the four page review dates and Paycheck tax-year source-review note to December 2, 2026.
 - [ ] Live visual QA, latest-head CI and deployment remain separate release gates. No AdSense application or approval claim.
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 4
+- [x] Debt Payoff, HELOC, Mortgage Refinance and Student Loan Payoff page copy and examples checked against implementation and authoritative source material.
+- [x] Recomputed the four worked examples. Corrected a real Debt Payoff default-input mismatch (the two APRs were reversed relative to the documented example) and rechecked Snowball/Avalanche outputs after correction.
+- [x] Verified HELOC fee timing and stress scenario, refinance break-even/full-term interest comparison, and Student Loan Payoff's simplified monthly-interest model and federal-plan exclusions.
+- [x] Refreshed the four visible review dates to December 2, 2026.
+- [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass after these changes; live visual QA and deployment remain separate gates.
