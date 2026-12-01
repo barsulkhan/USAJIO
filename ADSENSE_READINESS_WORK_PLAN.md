@@ -399,16 +399,16 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Merged PR #100 as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`.
 - [x] Latest-head Browser QA #46571931453 passed.
 - [x] Lighthouse mobile/desktop #46571931455 passed.
-- [ ] Verify GitHub Pages deployment for the PR #100 merge SHA before marking deploy complete.
+- [x] GitHub Pages deployment #46572611844 succeeded for the PR #100 merge SHA.
 
 ### PR #101 — eight further calculators
 
 - [x] Opened PR #101: https://github.com/barsulkhan/USAJIO/pull/101.
 - [x] Added worked examples and caveats to Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan Calculator, Mortgage Calculator, Savings Goal, Mortgage Refinance and Paycheck Calculator.
 - [x] Independently checked examples against JavaScript and current official sources.
-- [ ] Browser QA and Lighthouse mobile/desktop pending on the latest PR #101 head.
-- [ ] After PR #101, the only calculator/tool page without a new expansion is the already substantial HELOC calculator/guide; review source freshness and accuracy rather than padding.
-- [ ] Then review the nine guides and six trust/policy pages for source accuracy, disclosure completeness, navigation and contact route; do not add arbitrary filler.
+- [x] Latest-head Browser QA #46573641499 and Lighthouse mobile/desktop #46573641479 passed for PR #101.
+- [x] HELOC page audited and given a worked example plus clarified fee assumptions in PR #102; latest-head tests are pending.
+- [ ] Continue guide and trust/policy review for source accuracy, disclosure completeness, navigation and contact route; do not add arbitrary filler.
 
 
 #### Federal Student Aid 2026 repayment-rule refresh
