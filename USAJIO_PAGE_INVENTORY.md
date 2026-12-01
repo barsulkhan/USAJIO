@@ -42,14 +42,14 @@ Status key:
 | `terms.html` | Trust | 190 | 0 / 1 | Covers estimates, educational use and third-party sites; check completeness and consistency with current tools | Medium |
 | `disclaimer.html` | Trust | 510 | 0 / 3 | Covers estimates, professional advice, external sources and advertising independence; verify all statements match current site | Medium |
 | `editorial.html` | Trust | 427 | 0 / 1 | Explains research, source selection, calculator standards and corrections; verify the described review process is implemented and evidenced | High |
-| `auto-financing-guide.html` | Guide | 271 | 2 / 3 | Short; includes official sources section. Expand practical offer-comparison example and contract/fee checklist with sourced details | High |
-| `budgeting-guide.html` | Guide | 310 | 2 / 3 | Short; has actionable steps and sources. Add worked monthly budget example and irregular-income/expense guidance | High |
+| `auto-financing-guide.html` | Guide | 593 | 2 / 3 | Short; includes official sources section. Expand practical offer-comparison example and contract/fee checklist with sourced details | High |
+| `budgeting-guide.html` | Guide | 648 | 2 / 3 | Short; has actionable steps and sources. Add worked monthly budget example and irregular-income/expense guidance | High |
 | `cash-flow-budget-guide.html` | Guide | 1,010 | 7 / 11 | Stronger depth, worked example and source/internal links; verify example arithmetic and current source links | Low |
 | `credit-score-guide.html` | Guide | 307 | 4 / 2 | Short; sourced and reviewed. Add practical report-review example, dispute steps and clear score-model caveats | High |
 | `debt-payoff-guide.html` | Guide | 339 | 2 / 4 | Short; covers repayment methods and required payments. Add worked snowball/avalanche comparison and interest-cost trade-offs | High |
 | `emergency-fund-guide.html` | Guide | 286 | 1 / 3 | Short; actionable steps but limited sources. Add realistic target examples and evidence-based guidance for variable income | High |
-| `mortgage-basics-guide.html` | Guide | 289 | 2 / 3 | Short; covers principal, down payment and other costs. Add a worked monthly-cost example and APR/closing-cost comparison | High |
-| `retirement-planning-guide.html` | Guide | 302 | 2 / 3 | Short; reviewed and sourced. Add contribution/match example, risk/time-horizon caveats and current official references | High |
+| `mortgage-basics-guide.html` | Guide | 630 | 2 / 3 | Short; covers principal, down payment and other costs. Add a worked monthly-cost example and APR/closing-cost comparison | High |
+| `retirement-planning-guide.html` | Guide | 642 | 2 / 3 | Short; reviewed and sourced. Add contribution/match example, risk/time-horizon caveats and current official references | High |
 | `student-loan-guide.html` | Guide | 1,086 | 9 / 3 | Detailed guide with FAQ and official sources; high-priority factual check because it discusses 2026 federal repayment changes | High fact-check |
 | `auto-loan-calculator.html` | Calculator | 524 | 4 / 13 | Explains estimate and financing considerations; test total cost, fees, taxes and extra-payment assumptions | Medium |
 | `cash-flow-planner.html` | Interactive planner | 390 | 3 / 14 | Functional form present; review forecast assumptions, empty/error states and data handling/privacy explanation | Medium |
@@ -222,3 +222,13 @@ This recount was run against all 40 HTML files on the current `main` branch on 1
 - Corrected the September 2026 CFPB HELOC booklet link to the official PDF path. Updated editorial review date to December 1, 2026.
 - Recounted all 40 HTML files: 39 public files plus one Search Console verification file. The fresh table reflects all current page counts; all 23 calculator/planner/tool pages have now received page-specific content work.
 - Google does not set a preferred word count. The inventory is a diagnostic only: assess original value, completeness, accuracy, sources, user experience and actual functionality—not arbitrary word targets.
+
+
+### PR #104 — targeted money-guide improvements (2026-12-01)
+
+- Auto Financing Guide: added negative-equity trade-in example and CFPB primary-source link.
+- Budgeting Guide: replaced repetitive surplus example with variable-income planning and stronger-month allocation.
+- Mortgage Basics Guide: added all-in monthly housing-cost example and CFPB five-year Loan Estimate comparison.
+- Retirement Planning Guide: added employer-match example and 2027 IRA/401(k) catch-up limits from IRS.
+- Student Loan Guide: aligned SAVE status wording with the current Federal Student Aid FAQ; no longer states a specific month not present in the linked FSA source.
+- Approximate visible main-content counts: Auto Financing 593; Budgeting 648; Mortgage Basics 630; Retirement Planning 642. Student Loan Guide received only a small wording correction.

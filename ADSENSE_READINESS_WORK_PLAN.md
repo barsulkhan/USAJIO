@@ -432,3 +432,15 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] PR #102 adds a formula-checked HELOC default example, transparent annual/monthly fee timing assumptions, current CFPB booklet URL and updated review date.
 - [ ] Run latest-head Browser QA and Lighthouse Mobile/Desktop for PR #102 before merge.
 - [ ] Continue the remaining guide and trust-page review: factual claims, official-source links, internal navigation, disclosure completeness and contact route. Do not inflate short trust pages or force word-count targets.
+
+
+### 2026-12-01 — PR #104 targeted money-guide improvements
+
+- [x] Added a variable-income budgeting example; removed a repetitive second surplus scenario.
+- [x] Added auto-loan negative-equity trade-in example and CFPB primary-source link.
+- [x] Added an all-in mortgage-cost example and the CFPB five-year Loan Estimate comparison method.
+- [x] Added employer-match example and IRS 2027 retirement limits/catch-up details.
+- [x] Aligned Student Loan Guide SAVE status wording with current Federal Student Aid FAQ.
+- [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass before merge.
+
+- [x] HELOC Calculator: clarified that monthly fee is included in displayed phase payments, while upfront and annual fees appear only in the separate total-cost estimate; refreshed the visible-content count to ~1,703.

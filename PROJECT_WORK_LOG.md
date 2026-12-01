@@ -794,3 +794,17 @@ For every future task, append:
 - [x] Recounted all 40 HTML files: 39 public pages and one verification file. Approximate visible main words are in `USAJIO_PAGE_INVENTORY.md`; counts exclude navigation/header/footer/scripts/styles.
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop for PR #102 pending on commit `1a24077c77b9bd9b6829b0978bdff8dfdc801c8e`.
 - [ ] Next: review nine money guides and six trust/policy pages for source freshness, completeness, links and disclosures. No arbitrary word-count padding.
+
+
+### 2026-12-01 — PR #104 guide refresh ported to current main
+
+- [x] Rebased the four guide improvements and Student Loan Guide wording correction onto current main after PR #102 merged.
+- [x] Auto negative equity: $18,000 payoff less $15,000 trade value = $3,000 negative equity; CFPB source verified.
+- [x] Budget variable-income scenario: $2,700–$3,600 recent monthly take-home values; stronger-month allocation totals $900.
+- [x] Mortgage example: $1,896.20 P&I + $300 property tax + $150 insurance + $120 PMI + $75 HOA = $2,541.20 illustrative monthly outflow; CFPB five-year comparison method verified.
+- [x] Retirement example: $60,000 salary × 3% = $1,800 employee contribution and $1,800 hypothetical employer match; 2027 limits verified against IRS IR-2026-136 and IRB 2026-48.
+- [x] Student Loan Guide SAVE statement aligned with current Federal Student Aid FAQ.
+- [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop pending.
+- No calculator logic changed; no live visual QA or AdSense approval claim.
+
+- [x] HELOC Calculator: clarified payment-output fee inclusion: entered monthly fee is included in the displayed phase payment; upfront and annual fees are included in the separate total-cost estimate, not spread into monthly installments. Recounted page at ~1,703 visible main words.
