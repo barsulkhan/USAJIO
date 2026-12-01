@@ -663,3 +663,13 @@ For every future task, append:
 - [ ] Latest Pages deployment for that exact main commit is queued: run #46564188884. An earlier deployment for PR #93 merge commit #46564173330 was cancelled after PR #94 merged; wait for the latest run and verify its deployed build SHA.
 - [ ] Live browser/HTTP verification of the GitHub Pages content remains separate from workflow success and is not yet claimed.
 - Note: the supplied `USAJIO_new_chat_handoff.txt` was not present at the repository root (404). Used the repository's `RESUME_SYSTEM.md`, current status, work log, AdSense plan and Issue #85 as the durable handoff sources; no prior completed work was repeated.
+
+
+
+### 2026-12-01 — GitHub Pages deployment completed
+- [x] Rechecked latest Pages workflow run #46564257880: status `completed`, conclusion `success`.
+- [x] Verified run head SHA is current main commit `4530e58996eb93cd6fce883c55f8d2e27b7ac7fd`.
+- [x] Inspected deployment job steps: setup, checkout, Pages configuration, artifact upload, artifact registration wait and Deploy to GitHub Pages all completed successfully.
+- [x] Re-fetched repository source for homepage, Finance Dashboard and all seven updated Money Guide pages; each exists on main and returned its current blob SHA.
+- [ ] Tried opening the public GitHub Pages homepage and changed routes, but the available web reader reported the URLs inaccessible. Do not interpret this as a site failure; separate live HTTP/browser verification remains unknown.
+- Deployment workflow evidence: https://github.com/barsulkhan/USAJIO/actions/runs/46564257880
