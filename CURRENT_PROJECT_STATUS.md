@@ -299,3 +299,11 @@
 - [x] Extended the same deduplication pass to Debt Payoff Guide: retained the original avalanche/snowball worked comparison and removed a second example that repeated the same concept with different balances.
 - [x] PR #95 now covers six guides total (Auto Financing, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning), across six changed HTML files. Latest PR head: `58e82c1d92d6ae0524550d34b45ba38acd3d9e9a`.
 - [ ] Latest-head Browser QA #46565046868 and Lighthouse #46565046815 are in progress; only these latest-head results should be used for merge approval.
+
+
+## Money Guide editorial cleanup — merged (2026-12-01)
+- [x] PR #95 merged: https://github.com/barsulkhan/USAJIO/pull/95
+- [x] Browser QA passed: https://github.com/barsulkhan/USAJIO/actions/runs/46565046868
+- [x] Lighthouse mobile + desktop passed: https://github.com/barsulkhan/USAJIO/actions/runs/46565046815
+- [x] Merge commit: `214fbcdebae6e5400166d4bfbf3a1a6ca9b7f334`.
+- [ ] Latest Pages run #46568776639 is queued for this exact main commit. Previous main deployment #46565116019 succeeded for SHA `c950b74e49f73f7e0f1378a5c8c22f41847ebbd4`, before PR #95. Verify the newer run before claiming this revision is deployed.
