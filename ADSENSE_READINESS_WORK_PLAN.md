@@ -176,7 +176,7 @@ At the end of each session report:
 
 ## Current next task
 
-Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Financial Disclaimer and Terms, and resolve the owner decision on a dedicated email or functional contact form. Do not submit AdSense yet.
+Phase 2 and Phase 3 source audits are underway. Continue the remaining calculator/tool page-by-page review, then complete the site-wide source/link and live visual QA passes. Finance Workspace PR #105 and content/source refresh PR #106 must each pass latest-head Browser QA plus Lighthouse Mobile/Desktop before merge. Keep owner-dependent contact identity, custom-domain and AdSense submission decisions blocked for owner approval; do not submit AdSense yet.
 
 
 ### 2026-11-30 — Phase 1 trust-page review batch 2: Editorial, About, Disclaimer and Terms
