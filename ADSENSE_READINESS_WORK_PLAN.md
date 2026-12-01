@@ -316,3 +316,12 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] The workflow checked out and deployed main commit `4530e58996eb93cd6fce883c55f8d2e27b7ac7fd`, which includes the PR #93/#94 merges and the three project-record updates.
 - [x] Pages deployment job completed all steps successfully, including artifact registration and `Deploy to GitHub Pages`.
 - [ ] Independent live HTTP/browser inspection remains unavailable in this session (the live URLs could not be fetched by the available web reader). Workflow deployment is confirmed; visual/live-content inspection is not claimed.
+
+
+
+### 2026-12-01 — Guide content audit batch: reduce repeated examples
+- [x] Reviewed the updated examples/checklists in five Money Guides and found several repeated worked examples restating the same calculation.
+- [x] PR #95 consolidates repeated examples in Auto Financing, Credit Score, Emergency Fund, Mortgage Basics and Retirement Planning; retains the distinct calculation, assumptions and practical checklist; removes one duplicate CFPB emergency-fund source link. PR: https://github.com/barsulkhan/USAJIO/pull/95.
+- [x] Recalculated examples: auto loan $25,000 at 7% APR over 60/72 months; mortgage $300,000 at 6.5% for 30 years; retirement $200 monthly for 30 years at 5% nominal return compounded monthly. Displayed values match rounded calculations.
+- [ ] Browser QA #221 and Lighthouse #188 are running/queued. Do not merge until checks pass.
+- [ ] Continue the remaining guide-by-guide factual/source/link review; no AdSense readiness or legal-compliance claim.
