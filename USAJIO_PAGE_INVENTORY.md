@@ -281,3 +281,9 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - It failed because the test locator `[name="description"]` matched both the document meta-description and the transaction input. Scoped the locator to `#entry-form`; this is a test-fixture correction, not a runtime app defect.
 - Added an explicit source comment at `renderInsight()` documenting the semicolon boundary that prevents the old PR #80 syntax regression.
 - Rerun Browser QA and latest-head Lighthouse Mobile/Desktop are required; no pass or merge is claimed.
+
+
+### Finance Workspace QA iteration — second run #265
+- Browser QA #265 passed all existing suites and entered the workspace transaction flow, then failed at the immediate income-metric assertion after clicking Save.
+- The form handler performs asynchronous AES-GCM encryption and IndexedDB persistence; Playwright's click completion does not await that async event handler. Replaced immediate assertions with explicit bounded waits for the rendered income/debt metrics and made the test date use the browser's local calendar date.
+- This is a QA synchronization correction; the runtime flow is not yet marked passed until the rerun succeeds.
