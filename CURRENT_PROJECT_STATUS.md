@@ -249,3 +249,26 @@
 ## 2026-12-01 — CI review-date assertion maintenance
 - [x] Corrected stale browser QA expected review dates for the seven guides reviewed/expanded on 1 Dec 2026. Student Loan remains 24 Nov 2026; Cash-Flow Budget remains 22 Nov 2026.
 - [ ] New PR #93 browser QA run #46490065001, PR #94 browser QA run #46490075337, and PR #94 Lighthouse run #46490075182 were still in progress. Do not merge until checks complete successfully.
+
+
+
+## সর্বশেষ অবস্থা — 2026-12-01: PR #93/#94 MERGED; Pages deployment pending
+### Done
+- [x] তিনটি requested CI run-ই success:
+  - PR #93 Browser QA #46490065001 — success.
+  - PR #94 Browser QA #46490075337 — success.
+  - PR #94 Lighthouse #46490075182 — mobile ও desktop উভয় job success.
+- [x] PR #93 squash-merge: https://github.com/barsulkhan/USAJIO/pull/93 ; merge commit `898f62ed6f6b3a830dd6cf99a919ab001131116b`.
+- [x] PR #94 squash-merge: https://github.com/barsulkhan/USAJIO/pull/94 ; merge commit/current main `63c051d4e2a74be47d9d45ad0c7ac4fcb4776ee8`.
+- [x] Issue #85-এ CI/merge/deployment pending অবস্থা যোগ করা হয়েছে (সর্বশেষ comment link work log-এ থাকবে)।
+### In Progress / Pending
+- [ ] Latest main commit-এর GitHub Pages deployment run #46564188884 queued; completed success এবং deployed SHA মিলিয়ে দেখুন।
+- [ ] Deployment successful হলে live site URL এবং Finance Dashboard/Money Guide changed pages HTTP/browser-এ verify করুন। Workflow success-কে visual QA হিসেবে উপস্থাপন করবেন না।
+- [ ] নয়টি Money Guide-এর line-by-line factual/source/link review বাকি; সাতটি গাইডে নতুন examples/checklists থাকলেও QA pass AdSense approval বা legal review নয়।
+### Next exact action
+1. Actions run https://github.com/barsulkhan/USAJIO/actions/runs/46564188884-এর final result ও job log পরীক্ষা করুন।
+2. Success হলে deployed build version/main SHA `63c051d4e2a74be47d9d45ad0c7ac4fcb4776ee8`-এর সঙ্গে মিলিয়ে live routes খুলে দেখুন।
+3. Deployment verification-এর ফল এই status, work log, AdSense plan এবং Issue #85-এ নথিবদ্ধ করুন।
+### Still open / not certified
+- USAJIO AdSense readiness/approval, jurisdiction-specific legal compliance, GA4 runtime/consent behavior এবং সম্পূর্ণ live visual/accessibility certification—কোনোটিই এই merge/CI ফল থেকে অনুমান করা যাবে না।
+- `USAJIO_new_chat_handoff.txt` repository root-এ পাওয়া যায়নি; `RESUME_SYSTEM.md`-এ থাকা handoff protocol অনুসরণ করা হয়েছে।
