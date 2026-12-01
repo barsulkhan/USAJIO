@@ -149,7 +149,7 @@ This recount was run against all 40 HTML files on the current `main` branch on 1
 | `student-loan-payoff.html` | 760 | Calculator | Align federal/private limitations and interest assumptions with the guide |
 | `google4a4795e5c7c03eae.html` | 3 | Verification | Preserve exact verification token; exclude from content assessment |
 
-* Counts marked with * were measured on review branches. The first ten expanded pages are now merged to `main` via PR #99; the latest four are in PR #100 and remain unmerged. Other counts are from `main` at the time of the recount.
+* Counts in the fresh table are measured on `main`, except the HELOC count, which is measured on the PR #102 review branch.
 
 ### Recount summary and prioritization
 
@@ -171,7 +171,7 @@ This recount was run against all 40 HTML files on the current `main` branch on 1
 - No word-count threshold, number of articles or content change guarantees AdSense approval. The site should not be submitted until the complete readiness preflight is done and the owner approves.
 
 
-### Second calculator/tool expansion — 2026-12-01 (PR #99 branch, QA pending)
+### Second calculator/tool expansion — 2026-12-01 (PR #99, merged)
 
 - Added a source-backed worked example and explanation to Credit Utilization (16.7% total example; $800 paydown to a 10% scenario), including per-card vs aggregate and reporting-time caveats.
 - Added a minimum-payment scenario to Credit Card Minimum Payment ($5,000 at 24% APR with 3%/25-dollar-floor assumptions: 224 months, $8,414.02 modeled interest), with issuer variation explained from CFPB's 2025 market report.
@@ -182,7 +182,7 @@ This recount was run against all 40 HTML files on the current `main` branch on 1
 - Remaining work order: Rent vs Buy, Finance Dashboard, Monthly Budget, Cash-Flow Planner; then remaining page-specific source, trust and accuracy review.
 
 
-### PR #100 content expansion — 2026-12-01
+### PR #100 content expansion — 2026-12-01 (merged)
 
 - Added a checked seven-year Rent vs Buy example from the tool's default assumptions: approximately $203,969 renter cost versus $173,783 buyer net cost, $119,817 estimated sale proceeds, and modeled break-even in year five. Caveats include opportunity cost, taxes, inflation, omitted expenses and the simplified PMI estimate.
 - Added Finance Dashboard metric definitions and examples ($1,300 monthly cash flow; $14,600 net worth), clarified category/expense reconciliation and documented localStorage, non-encryption, backup and restore limitations.
@@ -192,12 +192,12 @@ This recount was run against all 40 HTML files on the current `main` branch on 1
 - PR #100 merged as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`; Browser QA, Lighthouse Mobile/Desktop and GitHub Pages deployment passed.
 
 
-### PR #101 — eight further calculator/tool pages (2026-12-01)
+### PR #101 — eight further calculator/tool pages (2026-12-01, merged)
 
 - Loan Calculator 793 words; Debt Payoff 796; Student Loan Payoff 760; Auto Loan Calculator 786; Mortgage Calculator 825; Savings Goal 826; Mortgage Refinance 1,041; Paycheck Calculator 1,089 (approximate visible main-content counts).
 - Added formula-matched worked examples and tool-specific limitations. Sources include CFPB, Federal Student Aid, IRS and SSA.
 - PR #101 merged as `93fff80a19b10605e335735aa2a237b389e520b6`; latest-head Browser QA and Lighthouse Mobile/Desktop passed, and GitHub Pages deployment succeeded.
-- After PR #101, all 22 of the site's 23 calculator/planner/tool pages will have received a substantive content expansion. HELOC remains the exception because it already has approximately 1,374 visible main words and detailed methodology; audit its factual accuracy and source freshness rather than adding filler.
+- After PR #101, 22 of the 23 calculator/planner/tool pages had substantive expansion. PR #102 now adds a worked HELOC scenario and fee-timing/source updates; all 23 tools are covered.
 
 
 ### Federal Student Aid rule refresh — Student Loan Guide
