@@ -272,3 +272,13 @@
 ### Still open / not certified
 - USAJIO AdSense readiness/approval, jurisdiction-specific legal compliance, GA4 runtime/consent behavior এবং সম্পূর্ণ live visual/accessibility certification—কোনোটিই এই merge/CI ফল থেকে অনুমান করা যাবে না।
 - `USAJIO_new_chat_handoff.txt` repository root-এ পাওয়া যায়নি; `RESUME_SYSTEM.md`-এ থাকা handoff protocol অনুসরণ করা হয়েছে।
+
+
+
+## GitHub Pages — deployment SUCCESS (2026-12-01)
+- [x] Latest Pages run #46564257880 completed with conclusion `success`: https://github.com/barsulkhan/USAJIO/actions/runs/46564257880.
+- [x] Deployed source SHA matches current main: `4530e58996eb93cd6fce883c55f8d2e27b7ac7fd`. This includes PR #93/#94 merges and all three project-document updates.
+- [x] Deployment job's artifact registration and `Deploy to GitHub Pages` steps both completed successfully.
+- [x] Confirmed homepage, Finance Dashboard and seven changed Money Guide files are present in main repository source.
+- [ ] Independent public live-page HTTP/browser inspection is still unverified: the web reader could not access the GitHub Pages URLs. Workflow deployment success is confirmed, but do not claim visual/live content QA.
+- Next: when a browser/live HTTP fetch is available, check homepage, Finance Dashboard and the seven updated guides; then continue the nine-guide line-by-line source/claim/link audit.
