@@ -305,3 +305,11 @@ The following four calculator pages have now received a source/code audit agains
 - Loan Calculator — cent-rounded amortization schedule, extra principal, final payment and CSV/print assumptions; example $1,880.67 interest, or $1,626.43 with $25 extra monthly.
 - Paycheck Calculator — 2026 IRS Publication 15-T annual percentage method schedules and W-4 adjustments, SSA wage base and employee FICA rates; example gross $2,000 biweekly, Social Security $124 and Medicare $29.
 Visible review dates refreshed to December 2, 2026 after review. These are source/code checks, not live visual QA or external lender/payroll certification.
+
+
+## Phase 3 calculator audit update — 2026-12-02 (batch 4)
+- Debt Payoff — checked single-debt and multi-debt payoff logic, minimum-payment handling, budget rollover and strategy ordering. Corrected reversed APR defaults so the live sample matches the worked example: $2,500 Personal loan at 12%, $5,000 Credit card A at 24%; Snowball 38 months/$2,886.21 interest; Avalanche 37 months/$2,548.22.
+- HELOC — verified draw/repayment payment logic, fee timing, stress scenario and CLTV estimate; default worked total $100,388.79 interest plus fees.
+- Mortgage Refinance — verified payment schedules, break-even and net-interest-savings calculations; default $6,000-cost example break-even 34 months and modeled net savings $47,033.43.
+- Student Loan Payoff — verified fixed-payment monthly-interest model and federal-loan daily-accrual caveat; default example 106 months and $6,567.46 interest.
+- Refreshed visible review dates to December 2, 2026. The Debt Payoff default inputs were corrected to match the published example. Source/code audit is not live visual QA or lender/servicer certification.
