@@ -831,3 +831,15 @@ For every future task, append:
 
 
 - [x] Added current 2027 retirement-plan catch-up limits to Retirement Savings Calculator: $8,500 generally for eligible participants age 50+ in most 401(k), 403(b) and governmental 457 plans; $11,750 for eligible ages 60–63. Clarified these are additional to the regular $25,500 elective-deferral limit and remain subject to plan terms/eligibility. Updated review date to December 2, 2026. IRS IR-2026-136 checked.
+
+
+### 2026-12-02 — Calculator/tool copy-to-code audit batch
+- [x] Credit Utilization: verified individual and aggregate formulas, target paydown calculation, 3-card scope, input bounds and reporting/model caveats against `script.js`; copy matches implementation. No edit needed.
+- [x] Credit Card Minimum Payment: verified monthly interest = balance × APR ÷ 12, percentage/floor minimum rule, cap at amount due, cent rounding, 1,200-month guard and worked example against `credit-card-minimum-payment.js`; copy and exclusions match. No edit needed.
+- [x] Retirement Savings Calculator: verified monthly equivalent return, month-end contribution timing, employer-match uplift and inflation-adjusted scenario formula against `script.js`; updated 2027 catch-up amounts in this PR.
+- [x] Rent Affordability: verified cash-flow capacity, utilities deduction, gross-income guideline and lower-of-two rent result against `script.js`; example and caveats match. No edit needed.
+- [x] Monthly Spending Planner: inspected transaction validation, calendar-month assignment, budget/actual/net calculations, localStorage persistence and CSV/JSON backup flows against `monthly-spending-planner.js`; visible copy accurately describes browser-local unencrypted storage and import replacement. No edit needed.
+- [x] Monthly Budget Planner: checked total expenses, remaining cash, remaining share, 50/30/20 target sum and category assignment against `script.js`; example arithmetic and caveats match.
+- [x] Weekly Cash Flow Planner: checked daily event aggregation, weekly summaries, recurring schedule rules, shortfall-week and below-buffer-day counters against `cash-flow-planner.js`; explanatory copy accurately describes same-day aggregation and unmodeled bank/payment timing.
+- [x] Finance Dashboard: checked cash flow, net worth, goal/debt totals, currency formatting and separate category budget behavior against `finance-dashboard.js`; visible storage/backup and manual-entry caveats match. No edit needed.
+- This is a repository source/code audit, not live browser visual certification. No changes were made to calculator formulas in this batch.
