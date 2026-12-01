@@ -299,3 +299,12 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Browser QA exposed a stale hard-coded expectation in `tests/browser-qa.cjs`: it expected 22 Nov 2026 for all guides except Student Loans, while the seven guides substantively reviewed/expanded on 1 Dec 2026 now carry that date.
 - [x] Updated the test's expected dates: seven reviewed guides expect 1 Dec 2026; Student Loans remains 24 Nov 2026; Cash-Flow Budget remains 22 Nov 2026.
 - [ ] Re-run browser QA and Lighthouse checks on PR #93 and PR #94 before merging. Current runs #46490065001, #46490075337 and #46490075182 were still running at the time of this update.
+
+
+
+### 2026-12-01 — Money Guide and Finance Dashboard QA/merge milestone
+- [x] PR #93 merged after its latest Browser QA run passed: https://github.com/barsulkhan/USAJIO/pull/93 ; run https://github.com/barsulkhan/USAJIO/actions/runs/46490065001 (success). The PR adds Finance Dashboard axe/WCAG 2.1 A/AA coverage and accessible-name assertions, alongside the dashboard contrast/dialog accessibility corrections.
+- [x] PR #94 merged after Browser QA and both Lighthouse profiles passed: https://github.com/barsulkhan/USAJIO/pull/94 ; Browser QA https://github.com/barsulkhan/USAJIO/actions/runs/46490075337 (success), Lighthouse https://github.com/barsulkhan/USAJIO/actions/runs/46490075182 (mobile + desktop success). It adds worked examples and practical checklists to seven Money Guides.
+- [x] Both PRs were squash-merged to main. PR #93 merge commit: `898f62ed6f6b3a830dd6cf99a919ab001131116b`; PR #94 merge commit/current main: `63c051d4e2a74be47d9d45ad0c7ac4fcb4776ee8`.
+- [ ] GitHub Pages deployment for the latest main commit is queued as run #46564188884. Verify its final success and deployed SHA before claiming the latest changes are live.
+- [ ] Continue the line-by-line claim/source/link audit of all nine guides; browser QA and Lighthouse passing do not certify financial/legal advice or AdSense approval.
