@@ -434,3 +434,5 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Recounted the four pages at approximately 593, 648, 630 and 642 visible main words respectively.
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass before merge.
 - [ ] Continue the remaining five guide pages with source/accuracy/link checks; expand only where a specific reader need is not yet covered.
+
+- [x] Student Loan Guide: aligned SAVE status wording with the current Federal Student Aid FAQ, which says a federal court order ended SAVE and it is no longer available; removed the more precise March date from the linked-source sentence.
