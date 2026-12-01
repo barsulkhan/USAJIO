@@ -392,3 +392,20 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Checked examples against current JavaScript formulas and local-storage/export behavior; no calculation code changed.
 - [ ] Browser QA and Lighthouse mobile/desktop must pass on the latest PR head.
 - [ ] After merge, continue the remaining calculator/tool code-and-source audits: Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan, Mortgage, Savings Goal, Mortgage Refinance, Paycheck and HELOC.
+
+
+### PR #100 merged — housing and budgeting tools (2026-12-01)
+
+- [x] Merged PR #100 as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`.
+- [x] Latest-head Browser QA #46571931453 passed.
+- [x] Lighthouse mobile/desktop #46571931455 passed.
+- [ ] Verify GitHub Pages deployment for the PR #100 merge SHA before marking deploy complete.
+
+### PR #101 — eight further calculators
+
+- [x] Opened PR #101: https://github.com/barsulkhan/USAJIO/pull/101.
+- [x] Added worked examples and caveats to Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan Calculator, Mortgage Calculator, Savings Goal, Mortgage Refinance and Paycheck Calculator.
+- [x] Independently checked examples against JavaScript and current official sources.
+- [ ] Browser QA and Lighthouse mobile/desktop pending on the latest PR #101 head.
+- [ ] After PR #101, the only calculator/tool page without a new expansion is the already substantial HELOC calculator/guide; review source freshness and accuracy rather than padding.
+- [ ] Then review the nine guides and six trust/policy pages for source accuracy, disclosure completeness, navigation and contact route; do not add arbitrary filler.
