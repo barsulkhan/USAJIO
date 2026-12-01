@@ -232,3 +232,33 @@ This recount was run against all 40 HTML files on the current `main` branch on 1
 - Retirement Planning Guide: added employer-match example and 2027 IRA/401(k) catch-up limits from IRS.
 - Student Loan Guide: aligned SAVE status wording with the current Federal Student Aid FAQ; no longer states a specific month not present in the linked FSA source.
 - Approximate visible main-content counts: Auto Financing 593; Budgeting 648; Mortgage Basics 630; Retirement Planning 642. Student Loan Guide received only a small wording correction.
+
+
+## Session handoff status — 2026-12-01 (latest verified)
+
+This section supersedes earlier “Next action” text above wherever it conflicts. Status reflects verified GitHub merge/check/deployment evidence, not assumptions.
+
+### Completed and verified
+- [x] Phase 0: inventory of all 40 HTML files (38 canonical public URLs, 9 guides, 23 calculators/tools, 6 trust/policy pages; plus duplicate homepage file and Search Console verification file) and initial priorities.
+- [x] Phase 1 source review of all six trust/policy pages: Contact, Privacy, Editorial Policy, About, Disclaimer and Terms. Navigation standardization was implemented and Browser QA passed in PR #92; source review is not a legal-compliance certification.
+- [x] PR #96 Credit Score Guide improvements merged (prior work log contains commit and QA evidence).
+- [x] PR #97 Emergency Fund Guide and PR #98 Debt Payoff Guide merged (see their PR/workflow evidence and earlier log entries).
+- [x] PRs #99, #100 and #101: calculator/tool content expansions merged; latest-head Browser QA and Lighthouse Mobile/Desktop passed as recorded above.
+- [x] PR #102 HELOC example, fee/source wording and inventory refresh merged as commit `7b3721b5a499003108657f5419607dd842c1f537`; Pages deployment run #46577013058 succeeded.
+- [x] PR #104 Auto Financing, Budgeting, Mortgage Basics, Retirement Planning and Student Loan guide updates merged as commit `f1862e6a7087733e78503183d0810e60069696c8`. Latest-head Browser QA, Lighthouse Mobile and Lighthouse Desktop all passed.
+- [x] PR #104 GitHub Pages deployment run #46662405528 completed successfully (main SHA `f1862e6a7087733e78503183d0810e60069696c8`).
+
+### Still pending / not certified
+- [ ] Finance Workspace from old PR #80: a JavaScript syntax error in `finance-workspace.js` was fixed on the old branch (commit `5f1375dbec640536b998c7e2fa579d089289be24`), but that fix has no verified CI run. PR #80 is based on an old main and is not mergeable. Do not merge it.
+- [ ] Safely port only the required Finance Workspace files/features onto a fresh branch from current main; inspect PR #80 changed files and compare each against main first. Update stale browser-test fixtures (including the old guide review-date expectation) before running CI.
+- [ ] Run latest-head Browser QA, Lighthouse Mobile and Lighthouse Desktop for the fresh Finance Workspace PR. Merge only if all required checks pass and GitHub reports it mergeable.
+- [ ] Full live visual/manual QA across all pages is not certified by repository inventory or CI alone.
+- [ ] Owner decision: choose a real, sustainable public contact channel (email or working form); do not invent one.
+- [ ] Owner decision: decide whether to publish a maintainer/editor identity; do not invent qualifications or credentials.
+- [ ] Custom domain purchase/connection is pending owner action. Keep temporary GitHub Pages sitemap troubleshooting paused until then; after domain connection, update/submit the custom-domain sitemap and verify Search Console processing.
+- [ ] Search Console priority URL indexing requests and index-status follow-up remain pending owner/tool access and should not be claimed complete.
+- [ ] GA4: use a separate USAJIO property; never connect the existing infojano.com property. Verify runtime/consent behavior.
+- [ ] AdSense readiness preflight and submission are not complete. No approval or guaranteed readiness is claimed. Complete phases 1–5 and owner review first.
+
+### Next exact task
+Resume with Finance Workspace: inspect current main and PR #80 changed-file list; port only the workspace-specific assets and necessary tests to a new branch from current main; correct stale test fixtures; open a fresh PR; wait for and inspect all three latest-head checks. Do not merge on partial success.
