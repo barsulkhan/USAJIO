@@ -293,3 +293,9 @@
 - [ ] Browser QA #221 in progress; Lighthouse #188 queued. সফল না হওয়া পর্যন্ত merge নয়।
 - [x] সর্বশেষ পূর্ববর্তী main SHA `7f6c7c47136e934f722e24c6a71f94d9b644097b`-এর Pages deployment #46564802818 success.
 - [ ] PR #95 merge হলে নতুন Pages deployment এবং live content verification আবার করতে হবে।
+
+
+### PR #95 scope update — 2026-12-01
+- [x] Extended the same deduplication pass to Debt Payoff Guide: retained the original avalanche/snowball worked comparison and removed a second example that repeated the same concept with different balances.
+- [x] PR #95 now covers six guides total (Auto Financing, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning), across six changed HTML files. Latest PR head: `58e82c1d92d6ae0524550d34b45ba38acd3d9e9a`.
+- [ ] Latest-head Browser QA #46565046868 and Lighthouse #46565046815 are in progress; only these latest-head results should be used for merge approval.
