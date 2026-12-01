@@ -282,3 +282,14 @@
 - [x] Confirmed homepage, Finance Dashboard and seven changed Money Guide files are present in main repository source.
 - [ ] Independent public live-page HTTP/browser inspection is still unverified: the web reader could not access the GitHub Pages URLs. Workflow deployment success is confirmed, but do not claim visual/live content QA.
 - Next: when a browser/live HTTP fetch is available, check homepage, Finance Dashboard and the seven updated guides; then continue the nine-guide line-by-line source/claim/link audit.
+
+
+
+## সর্বশেষ কাজ — Money Guide content cleanup PR #95 (2026-12-01)
+- [x] পাঁচটি Guide-এ একই হিসাব পুনরাবৃত্তি করা worked-example section একত্র করা হয়েছে: Auto Financing, Credit Score, Emergency Fund, Mortgage Basics, Retirement Planning.
+- [x] Auto-loan, mortgage P&I এবং retirement compounding-এর হিসাব পুনরায় গণনা করে প্রকাশিত rounded values মিলিয়ে দেখা হয়েছে।
+- [x] Emergency Fund Guide-এর একই CFPB URL-কে দুইটি আলাদা source হিসেবে দেখানোর duplicate link সরানো হয়েছে।
+- [x] PR #95 খোলা: https://github.com/barsulkhan/USAJIO/pull/95.
+- [ ] Browser QA #221 in progress; Lighthouse #188 queued. সফল না হওয়া পর্যন্ত merge নয়।
+- [x] সর্বশেষ পূর্ববর্তী main SHA `7f6c7c47136e934f722e24c6a71f94d9b644097b`-এর Pages deployment #46564802818 success.
+- [ ] PR #95 merge হলে নতুন Pages deployment এবং live content verification আবার করতে হবে।
