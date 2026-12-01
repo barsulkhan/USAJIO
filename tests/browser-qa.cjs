@@ -880,7 +880,7 @@ const server = http.createServer((req,res) => {
     await page.locator('[name="category"]').selectOption('Salary');
     await page.locator('[name="date"]').fill(await page.evaluate(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}));
     await page.locator('#save-entry').click();
-    await page.waitForFunction(()=>document.querySelector('#metric-income')?.textContent.includes('4,200'),{timeout:10000});
+    await page.waitForFunction(()=>document.querySelector('#metric-income')?.textContent.includes('4,200'),null,{timeout:15000}).catch(async error=>{const diag=await page.evaluate(()=>({income:document.querySelector('#metric-income')?.textContent,modalHidden:document.querySelector('#modal')?.hidden,formVisible:!!document.querySelector('#entry-form'),toast:document.querySelector('#toast')?.textContent,formType:document.querySelector('#entry-form')?.checkValidity(),transactions:document.querySelector('#transaction-rows')?.innerText,appHidden:document.querySelector('#app')?.hidden}));throw new Error('Finance Workspace transaction did not update income metric: '+JSON.stringify({diag,browserErrors:errors.slice(-12),cause:error.message}));});
     await page.locator('[data-open-form="budget"]').first().click();
     await page.locator('[name="category"]').selectOption('Groceries');
     await page.locator('[name="limit"]').fill('500');
