@@ -832,3 +832,9 @@ For every future task, append:
 - Commit/PR: pending.
 - Merge/deployment: not performed.
 - Follow-up: open a fresh PR, inspect mergeability and latest-head Browser QA + Lighthouse Mobile + Lighthouse Desktop; merge only after all three succeed.
+
+
+#### Finance Workspace QA iteration — first run #262
+- Browser QA #262 failed at the new Finance Workspace test because `[name="description"]` matched the meta-description and transaction input. Existing calculator known-answer, privacy, prior workspace dashboard, responsive and keyboard checks had passed before the new test reached this locator.
+- Scoped the transaction description selector to `#entry-form [name="description"]`; added a source comment marking the `renderInsight()` statement boundary that carries forward the PR #80 syntax fix.
+- The failure is recorded, not counted as a pass. A new head commit triggers a fresh Browser QA and Lighthouse Mobile/Desktop run before any merge decision.
