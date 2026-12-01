@@ -741,7 +741,7 @@ For every future task, append:
   - `cash-flow-planner.html`: checked timing example showing $130 interim balance below a $250 buffer before a paycheck, explanation of weekly shortfalls and forecast limitations; CFPB cash-flow source.
 - [x] Approximate visible main counts on branch: Rent vs Buy 744; Finance Dashboard 749; Monthly Budget 733; Cash-Flow Planner 796.
 - [x] Updated page inventory and AdSense readiness work plan with merged PR #99 and current PR #100 work.
-- [ ] PR #100 Browser QA and mobile/desktop Lighthouse pending; do not merge until latest-head checks pass.
+- [x] PR #100 Browser QA #46571931453 and Lighthouse #46571931455 passed; merged as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`.
 - [ ] Next audit queue: Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan, Mortgage, Savings Goal, Mortgage Refinance, Paycheck and HELOC. Review content quality and calculation/source accuracy; do not pad pages to a word target.
 - No live visual QA claim and no AdSense approval claim.
 
@@ -750,7 +750,7 @@ For every future task, append:
 
 - [x] Merged PR #100 as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`.
 - [x] Latest-head Browser QA #46571931453 passed; Lighthouse mobile/desktop #46571931455 passed.
-- [ ] GitHub Pages deployment for PR #100 is pending verification.
+- [x] GitHub Pages deployment #46572611844 succeeded for PR #100.
 - [x] Updated `rent-vs-buy.html`, `finance-dashboard.html`, `monthly-budget.html` and `cash-flow-planner.html` with formula-matched examples, privacy/forecast explanations and CFPB sources.
 - [x] Opened PR #101 with eight further calculator/tool page expansions:
   - Loan Calculator: $10,000 at 7% for five years; $25 extra per month reduces modeled term from 60 to 53 months and interest from $1,880.67 to $1,626.43.
@@ -762,7 +762,7 @@ For every future task, append:
   - Mortgage Refinance: $280,000 at 7.25% vs 6.25%, 25 years and $6,000 costs; $176.79 monthly reduction, 34-month payment break-even and $47,033.43 simplified net interest savings.
   - Paycheck: $52,000 salary paid biweekly = $2,000 gross; employee Social Security $124 and Medicare $29 before federal income-tax withholding and any other deductions.
 - [x] Recounted these eight pages: approximately 760–1,089 visible main-content words after expansion.
-- [ ] Latest-head Browser QA and Lighthouse mobile/desktop for PR #101 remain pending.
+- [x] Latest-head Browser QA #46573641499 and Lighthouse Mobile/Desktop #46573641479 passed for PR #101.
 - No calculator logic changed. No live visual QA or AdSense approval claim.
 
 
@@ -772,11 +772,25 @@ For every future task, append:
 - [x] Expanded section 3 with current plan eligibility distinctions for pre-/post-July 1, 2026 disbursements, Tiered Standard, RAP, Parent PLUS exclusions, IBR/ICR/PAYE eligibility, ICR/PAYE sunset by July 1, 2028 and SAVE transition notice deadlines.
 - [x] Added current FSA primary-source links and updated review date to December 1, 2026.
 - [x] Recounted Student Loan Guide at ~1,279 visible main words.
-- [ ] Re-run PR #101 Browser QA and Lighthouse on latest head; guide update is included in PR #101 and remains unmerged.
+- [x] PR #101 guide and calculator updates passed latest-head Browser QA and Lighthouse; merged and deployed.
 
 
 ### 2026-12-01 — Retirement Planning Guide 2027 IRS limit update
 
 - [x] Added the IRS-announced 2027 employee 401(k) elective-deferral limit of $25,500, up from $24,500 in 2026, with catch-up and plan-specific caveats.
 - [x] Added direct IRS announcement link and updated page inventory count to ~485 visible main words.
-- [ ] Included in PR #101; latest-head Browser QA and Lighthouse must pass before merge.
+- [x] Retirement Planning Guide 2027 limit update passed latest-head Browser QA and Lighthouse in PR #101; merged and deployed.
+
+
+### 2026-12-01 — PR #101 merged; HELOC and full inventory review
+
+- [x] Confirmed PR #101 merge commit `93fff80a19b10605e335735aa2a237b389e520b6`.
+- [x] Latest-head Browser QA #46573641499 passed.
+- [x] Latest-head Lighthouse Mobile/Desktop #46573641479 passed.
+- [x] GitHub Pages deployment #46575086227 completed successfully.
+- [x] Audited `heloc-calculator.html` formula and fee assumptions; page already had substantial risk, comparison, FAQ and source content, so added one default scenario instead of filler.
+- [x] Added default example: $50,000 balance, 8.5% rate, 10-year interest-only draw and 20-year repayment; $354.17 draw payment, $433.91 repayment payment, $79.74 shock, $499.19 at hypothetical 10.5% repayment rate.
+- [x] Verified modeled interest/fees: $42,500 draw interest + $54,138.79 repayment interest + $3,750 fees = $100,388.79. Clarified fee-timing assumptions and corrected official CFPB September 2026 HELOC booklet URL.
+- [x] Recounted all 40 HTML files: 39 public pages and one verification file. Approximate visible main words are in `USAJIO_PAGE_INVENTORY.md`; counts exclude navigation/header/footer/scripts/styles.
+- [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop for PR #102 pending on commit `1a24077c77b9bd9b6829b0978bdff8dfdc801c8e`.
+- [ ] Next: review nine money guides and six trust/policy pages for source freshness, completeness, links and disclosures. No arbitrary word-count padding.
