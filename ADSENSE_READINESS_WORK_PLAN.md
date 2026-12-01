@@ -364,3 +364,15 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 **Research sources:** AdSense page-readiness guidance https://support.google.com/adsense/answer/7299563 ; AdSense content approval troubleshooting https://support.google.com/adsense/answer/81904 ; Google Search Central people-first content guidance https://developers.google.com/search/docs/fundamentals/creating-helpful-content ; CFPB DTI https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/ ; CFPB emergency savings https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/ ; CFPB card interest https://www.consumerfinance.gov/ask-cfpb/how-does-my-credit-card-company-calculate-the-amount-of-interest-i-owe-en-51/ ; SEC Investor.gov compound interest https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator ; FDIC deposit coverage https://www.fdic.gov/resources/deposit-insurance/faq .
 
 No AdSense application/review request has been submitted. This work does not guarantee approval.
+
+
+#### Second content batch added to PR #99 — five more calculator/tool pages
+
+- [x] Credit Utilization: per-card/aggregate example and reporting/model caveats; CFPB sources.
+- [x] Credit Card Minimum Payment: checked $5,000 / 24% APR / 3% plus $25 floor example (224 months; ~$8,414.02 modeled interest); explains issuer formula differences using the CFPB 2025 Credit Card Market Report.
+- [x] Retirement Calculator: checked $25,000 current balance + $500 month-end contribution for 25 years at hypothetical 6% (about $445,441 nominal; about $212,745 in today's dollars at 3% inflation). Clarifies that the match input is only a simplified percentage uplift and does not reproduce plan rules. Adds IRS 2026 ($24,500) and 2027 ($25,500) elective-deferral limit references.
+- [x] Rent Affordability: worked comparison of cash-flow capacity and 25/30/35% gross-income scenarios; clarifies move-in and lease costs and that no percentage is universal.
+- [x] Monthly Spending Planner: usage workflow, distinction between net cash flow and budget remaining, local-storage/privacy/backup explanation and month-end checklist. Copy checked against actual localStorage, CSV export and JSON import/export implementation.
+- [x] Refreshed page word counts in the page inventory. The updated pages are now approximately 578–867 visible main words on the same extraction method.
+- [ ] Browser QA and mobile/desktop Lighthouse must complete on the latest PR #99 head before merge.
+- [ ] After PR #99 checks pass and it is merged, continue Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner, then audit remaining guide and calculator pages for specific gaps.
