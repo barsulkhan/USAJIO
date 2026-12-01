@@ -3,49 +3,38 @@
 
 ## সর্বশেষ যাচাইকৃত হ্যান্ডঅফ — 2026-12-02
 
-**Main baseline:** PR #105 ও #106 উভয়ই main-এর 64800992ff7f28d0ef037dbe89851abfb48c5623 baseline থেকে তৈরি; কোনোটি এখনও merge হয়নি। Production deployment পরিবর্তন করা হয়নি।
+**Main baseline:** PR #105 ও #106 main-এর `64800992ff7f28d0ef037dbe89851abfb48c5623` থেকে তৈরি। কোনোটিই এখনও merge হয়নি; production deployment পরিবর্তন করা হয়নি।
 
 ### Open PRs and current gates
 
 - **Finance Workspace PR #105:** https://github.com/barsulkhan/USAJIO/pull/105
-  - Latest head: 1897635cdf577be085f53a47a0b4e7ba3ac28190.
-  - Browser QA run #276 passed.
-  - Lighthouse run #243: Mobile and Desktop jobs both completed successfully.
-  - GitHub reports mergeable. **Do not merge yet:** rendered visual review of the PR branch has not been completed. The current GitHub connector exposes source, logs and Lighthouse results but no rendered PR preview/screenshot capture. No Pages deployment has been performed.
-  - Main runtime fix: Finance Workspace chart resize handler now calls renderChart(), not undefined drawChart(). Added six trust/policy links in a visible site-information footer.
+  - Latest head: `0b18c7f1b8aefefa484036eefe01ce28908ae503`.
+  - Browser QA #290 passed on the contrast-adjusted code head `502432b31fa1f2ebdf2d705588eb6c9f9abef268`; latest-head Browser QA #291 is still in progress after a docs-only handoff update.
+  - Lighthouse Mobile/Desktop #257 (contrast-adjusted code head) and #258 (latest docs head) are still in progress.
+  - GitHub reports mergeable. **Do not merge yet:** rendered visual review of the PR branch is not completed. The current GitHub integration exposes source, logs and Lighthouse results but no rendered PR preview/screenshot capture. No Pages deployment has been performed.
+  - Fixes include the `renderChart()` resize callback, six-link visible site-information footer, and darker text/accent colors after Lighthouse Accessibility 94 indicated a contrast concern. Earlier Lighthouse on the pre-contrast head had Performance/Best Practices/SEO at 100 for the workspace route; Accessibility was 94.
 - **Finance content / AdSense quality PR #106:** https://github.com/barsulkhan/USAJIO/pull/106
-  - Latest head: da183baa7228625a746ee5f6fd8eb05a8cb41545.
-  - Browser QA run #287 and Lighthouse run #254 were in progress at last check. Earlier runs #278–#280 failed only because the guide-date test fixture expected December 1 after a substantive Student Loan Guide review-date update; fixture was corrected to December 2 in commit 65d0190afbc7dd127305cce0b6b6cff2e50c72c6.
-  - Content changes: Student Loan Guide now covers current IDR discharge tax treatment and the temporary 1-percentage-point federal autopay reduction; Retirement Calculator now includes 2027 catch-up limits ($8,500 general age 50+, $11,750 eligible ages 60–63); homepage unsupported “Trusted” and “Reliable & Accurate” claims were replaced with factual wording.
-  - Work log, page inventory and AdSense readiness plan are updated on the PR branch. Sampled official CFPB/FTC/Federal Student Aid/IRS source pages were checked.
+  - Latest head: `1d354a657defd97c1d5793715f7e0c2f7c2cfcb6`.
+  - Browser QA #288 passed. Lighthouse Mobile/Desktop #255 are still in progress.
+  - Content changes: Student Loan Guide now covers current IDR discharge tax treatment and the temporary 1-percentage-point federal autopay reduction; Retirement Calculator includes 2027 catch-up limits ($8,500 general age 50+, $11,750 eligible ages 60–63); homepage unsupported “Trusted” and “Reliable & Accurate” claims were replaced with factual wording.
+  - The stale Student Loan Guide review-date test fixture was updated to December 2, 2026. Work log, page inventory, AdSense plan and current-status handoff were refreshed on the branch.
 - **No merge, production deployment, AdSense submission or approval claim** for either PR.
 
 ### AdSense / content-quality progress
 
-- Ten priority guide pages and six trust/policy pages have been source-structure reviewed. Current official source links were sampled and verified; this is not a complete external-link crawl or live visual certification.
+- Ten priority guide pages and six trust/policy pages have been source-structure reviewed. Sampled current official CFPB/FTC/Federal Student Aid/IRS destinations were opened; this is not a complete external-link crawl or live visual certification.
 - Formula/copy cross-check completed for Credit Utilization, Credit Card Minimum Payment, Retirement Savings, Rent Affordability, Monthly Spending Planner, Monthly Budget Planner, Weekly Cash Flow Planner and Finance Dashboard. No formula mismatch found in that batch.
 - Homepage unsupported trust/accuracy superlatives removed in PR #106.
-- Still owner-dependent: custom-domain purchase/connection; real public contact channel; truthful maintainer/editor identity; final AdSense submission decision. Do not invent or change these.
+- Owner-dependent items remain: custom-domain purchase/connection; real public contact channel; truthful maintainer/editor identity; final AdSense submission decision. Do not invent or change these.
 - AdSense readiness is **not complete** and approval is not guaranteed.
 
 ### Exact next actions
 
-1. Inspect PR #106 latest-head Browser QA #287 and Lighthouse Mobile/Desktop #254; fix any failures and rerun on the newest head.
+1. Inspect PR #105 latest-head Browser QA #291 and Lighthouse #257/#258; fix any failures and inspect the contrast score changes.
 2. Keep PR #105 unmerged until rendered visual review is genuinely available; automated QA/Lighthouse are not substitutes for that review.
-3. After PR #106 gates pass, perform its source/diff review and keep it separate from PR #105 merge decision.
-4. For any merge, verify the resulting GitHub Pages deployment and public route before claiming production status.
-5. Continue remaining page-by-page content/source audits and complete the AdSense preflight only after all phases and owner decisions are resolved.
-
-
-
-এই ফাইলটি নতুন চ্যাটে প্রথমে পড়তে হবে। বিস্তারিত ঐতিহাসিক কাজ, commit, validation ও source notes-এর জন্য `PROJECT_WORK_LOG.md` এবং অগ্রাধিকার/চেকলিস্টের জন্য Issue #85 পড়ুন। আগের কাজ পুনরায় করবেন না।
-
-## Repository
-- GitHub: https://github.com/barsulkhan/USAJIO
-- Live site: https://barsulkhan.github.io/USAJIO/
-- Roadmap: https://github.com/barsulkhan/USAJIO/issues/85
-- Work log: https://github.com/barsulkhan/USAJIO/blob/main/PROJECT_WORK_LOG.md
-- Previous handoff: https://github.com/barsulkhan/USAJIO/blob/main/NEXT_CHAT_HANDOFF.md
+3. Inspect PR #106 Lighthouse #255; Browser QA #288 already passed on the latest head. Fix any failure and rerun on newest head.
+4. After required gates pass, review each PR diff separately. For any merge, verify GitHub Pages deployment and public route before claiming production status.
+5. Continue remaining page-by-page content/source audits and complete AdSense preflight only after all phases and owner decisions are resolved.
 
 ## আজকের প্রধান কাজ — Paycheck Calculator MVP: MERGED
 - PR #91: https://github.com/barsulkhan/USAJIO/pull/91
