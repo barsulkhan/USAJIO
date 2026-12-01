@@ -683,3 +683,9 @@ For every future task, append:
 - [x] Cross-checked relevant CFPB auto-loan comparison and credit-report dispute guidance, and current Federal Student Aid guidance for 2026 repayment-plan dates/SAVE status.
 - [ ] PR #95 Browser QA run #221 is in progress; Lighthouse run #188 is queued. Await results before merge.
 - [ ] Public Pages workflow #46564802818 succeeded for main SHA `7f6c7c47136e934f722e24c6a71f94d9b644097b`; live URL visual/HTTP inspection still not available.
+
+
+### PR #95 scope update — 2026-12-01
+- [x] Extended the same deduplication pass to Debt Payoff Guide: retained the original avalanche/snowball worked comparison and removed a second example that repeated the same concept with different balances.
+- [x] PR #95 now covers six guides total (Auto Financing, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning), across six changed HTML files. Latest PR head: `58e82c1d92d6ae0524550d34b45ba38acd3d9e9a`.
+- [ ] Latest-head Browser QA #46565046868 and Lighthouse #46565046815 are in progress; only these latest-head results should be used for merge approval.
