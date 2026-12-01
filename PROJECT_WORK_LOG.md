@@ -854,3 +854,11 @@ For every future task, append:
 - Earlier Browser QA runs #262 and #265 failed at the new test fixture (first selector ambiguity; then assertion timing after async encrypted save). Both causes were corrected and explicitly recorded; neither run is represented as passing.
 - Latest fixture uses `#entry-form [name="description"]`, browser-local date construction, and bounded waits for income/debt metric updates after asynchronous persistence.
 - Do not merge until all three checks pass on this latest head, then perform visual Browser QA and verify Pages deployment after merge.
+
+
+### 2026-12-02 — Finance Workspace Browser QA failure triage
+- Latest completed Browser QA run #268 (`46714954808`) failed in the new Finance Workspace transaction flow: the monthly income metric did not reach the expected $4,200 within the assertion window (test line 883). All earlier calculator, privacy, responsive, and monthly planner checks in that run passed.
+- Inspected the workflow log and exact test source. This is a functional QA failure, not a selector failure; the transaction assertion lacked diagnostic context. Updated the test to wait with the correct Playwright options signature and capture the metric, modal state, toast, form validity, transaction table, app visibility, and recent browser errors if the assertion fails.
+- Diagnostic commit: `2f96f722689159703a878c9f7011ef14e1fb667f`.
+- Fresh validation for that commit: Browser QA run #269 (`46715770082`), Lighthouse Mobile/Desktop run #236 (`46715769912`); at handoff both were still in progress. Do not reuse earlier-head results as validation for a newer commit.
+- PR #105 remains open and mergeable; no merge or deployment has been performed. Next: inspect run #269 failure diagnostics or success, then address the underlying behavior before proceeding to merge gates.
