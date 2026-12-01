@@ -123,7 +123,7 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `emergency-fund-guide.html` | 722 | Guide | PR #97 merged and deployed; added variable-income, transfer-safety and insured-account guidance |
 | `mortgage-basics-guide.html` | 476 | Guide | Check complete housing-cost and Loan Estimate comparison examples |
 | `retirement-planning-guide.html` | 471 | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
-| `student-loan-guide.html` | 1,080 | Guide | Monitor fast-changing federal repayment rules and source dates |
+| `student-loan-guide.html` | 1,279* | Guide | Updated with current RAP/Tiered Standard, July 2026 disbursement and SAVE transition details from Federal Student Aid |
 | `auto-loan-calculator.html` | 786* | Calculator | Explain amount financed, APR, term and cost assumptions |
 | `cash-flow-planner.html` | 796* | Planner | Expanded with timing example, safety-buffer interpretation and forecast limitations |
 | `compound-interest.html` | 463* | Calculator | Expanded with frequency/contribution timing, example and SEC sources in this branch |
@@ -156,7 +156,7 @@ This recount was run against the current repository sources on 1 December 2026. 
 - 40 HTML files total: 39 public HTML files plus one Search Console verification file. Of the public files, `index.html` canonicalizes to the root, leaving 38 canonical public URLs.
 - Public page groups remain: 1 homepage, 9 guides, 23 calculators/planners/tools and 6 trust/policy pages.
 - After the current branch's expansions, the remaining pages under approximately 300 extracted main words include `contact.html` (207) and `terms.html` (237). These are trust pages, so do not inflate them with article copy; review whether their disclosures, navigation and contact route are complete. Other remaining tool pages should be prioritized by missing functionality explanation and usefulness, not just count.
-- The twenty-two calculator/tool pages expanded across PRs #99–#101 measure approximately 463–1,089 words using the same extraction method. PRs #99 and #100 (14 pages) are merged to `main`; the eight pages in PR #101 are still pending. The only unexpanded calculator/tool page is `heloc-calculator.html` (1,374 words), which is already substantial and should receive accuracy/source-freshness review rather than padding. Counts marked with * were measured on review branches; 14 are merged and eight are pending PR #101.
+- The twenty-two calculator/tool pages expanded across PRs #99–#101 measure approximately 463–1,089 words using the same extraction method. The Student Loan Guide was also updated with current 2026 federal repayment-plan details and now measures approximately 1,279 words. PRs #99 and #100 (14 pages) are merged to `main`; the eight pages in PR #101 are still pending. The only unexpanded calculator/tool page is `heloc-calculator.html` (1,374 words), which is already substantial and should receive accuracy/source-freshness review rather than padding. Counts marked with * were measured on review branches; 14 are merged and eight are pending PR #101.
 - Next content batch after PR #101: audit the HELOC calculator/guide for current source freshness and calculation assumptions, then conduct a page-by-page accuracy/source/internal-link review of all nine guides and six trust/policy pages. Do not pad the already substantial HELOC page or trust pages; only make changes where a specific reader-facing gap is found.
 - For each tool page, add only the most useful missing elements: plain-language input definitions, calculation method, worked example checked against the actual JavaScript, interpretation, edge cases/limitations, authoritative sources where claims need support, and contextual internal links.
 - Trust pages are not to be inflated to arbitrary article lengths. Their job is accurate disclosure, contactability, transparency and navigation.
@@ -198,3 +198,11 @@ This recount was run against the current repository sources on 1 December 2026. 
 - Added formula-matched worked examples and tool-specific limitations. Sources include CFPB, Federal Student Aid, IRS and SSA.
 - PR #101 is open and awaiting Browser QA plus mobile/desktop Lighthouse on its latest head.
 - After PR #101, all 22 of the site's 23 calculator/planner/tool pages will have received a substantive content expansion. HELOC remains the exception because it already has approximately 1,374 visible main words and detailed methodology; audit its factual accuracy and source freshness rather than adding filler.
+
+
+### Federal Student Aid rule refresh — Student Loan Guide
+
+- Updated `student-loan-guide.html` to clarify the current 2026 distinction between pre-July 1 and on/after-July 1 disbursements: Standard/Graduated/Extended vs Tiered Standard fixed plans; IBR/ICR/PAYE eligibility by loan type; RAP availability and Parent PLUS exclusions; ICR/PAYE sunset by July 1, 2028; and SAVE transition notices/deadlines.
+- Added the October 2026 Federal Student Aid SAVE borrower FAQs and current IDR FAQs as primary sources.
+- Updated the review date to December 1, 2026. Approximate visible main content is now 1,279 words.
+- This is a high-change policy area; recheck official FSA guidance before any future annual review or before giving borrower-specific eligibility information.
