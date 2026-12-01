@@ -308,3 +308,11 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Both PRs were squash-merged to main. PR #93 merge commit: `898f62ed6f6b3a830dd6cf99a919ab001131116b`; PR #94 merge commit/current main: `63c051d4e2a74be47d9d45ad0c7ac4fcb4776ee8`.
 - [ ] GitHub Pages deployment for the latest main commit is queued as run #46564188884. Verify its final success and deployed SHA before claiming the latest changes are live.
 - [ ] Continue the line-by-line claim/source/link audit of all nine guides; browser QA and Lighthouse passing do not certify financial/legal advice or AdSense approval.
+
+
+
+### 2026-12-01 — GitHub Pages deployment confirmed for latest project records
+- [x] Latest Pages workflow run #46564257880 completed successfully: https://github.com/barsulkhan/USAJIO/actions/runs/46564257880.
+- [x] The workflow checked out and deployed main commit `4530e58996eb93cd6fce883c55f8d2e27b7ac7fd`, which includes the PR #93/#94 merges and the three project-record updates.
+- [x] Pages deployment job completed all steps successfully, including artifact registration and `Deploy to GitHub Pages`.
+- [ ] Independent live HTTP/browser inspection remains unavailable in this session (the live URLs could not be fetched by the available web reader). Workflow deployment is confirmed; visual/live-content inspection is not claimed.
