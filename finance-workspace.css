@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 :focus-visible{outline:3px solid #3f82df;outline-offset:3px}.btn:focus-visible,.nav-item:focus-visible,.icon-btn:focus-visible{outline-offset:2px}.check-row input:focus-visible{outline-offset:4px}
+
+.site-info-footer{padding:20px 18px 26px;background:#f5f7fb;border-top:1px solid var(--line)}.site-info-footer .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 20px}.site-info-footer a{color:#647188;font-size:11px;text-decoration:none}.site-info-footer a:hover{color:#14866b;text-decoration:underline}
