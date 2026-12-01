@@ -100,3 +100,72 @@ Status key:
 ## Next action
 
 Begin Phase 1 by reviewing the six trust/policy pages in this order: Contact, Privacy, Editorial Policy, About, Disclaimer, Terms. Do not invent contact details, author credentials or editorial processes.
+
+
+## Fresh visible-content recount — 2026-12-01
+
+This recount was run against the current repository sources on 1 December 2026. Counts are approximate visible text extracted from each page's `<main>` element after removing scripts, styles, navigation, header and footer. Form labels, button text, disclaimers and tool instructions remain included. The Search Console verification file has no `<main>` and is listed separately. These are triage figures, not AdSense minimums or targets. Interactive tools should be assessed on the usefulness of the working tool plus its explanation, not by article word count alone.
+
+| File | Approx. main words | Type | Editorial signal / next action |
+|---|---:|---|---|
+| `index.html` | 719 | Homepage | Retain; review claims and user paths |
+| `about.html` | 415 | Trust | Verify process statements and maintainers |
+| `contact.html` | 207 | Trust | Owner decision still needed for sustainable contact route |
+| `privacy.html` | 435 | Trust | Verify GA4 and future advertising/consent disclosures against runtime |
+| `terms.html` | 237 | Trust | Review completeness and consistency |
+| `disclaimer.html` | 515 | Trust | Recheck scope and all product disclaimers |
+| `editorial.html` | 446 | Trust | Ensure stated review process is actually followed |
+| `auto-financing-guide.html` | 443 | Guide | Add deeper offer-comparison/contract scenarios only where they add distinct value |
+| `budgeting-guide.html` | 561 | Guide | Add irregular-income and plan-vs-actual case if not duplicative |
+| `cash-flow-budget-guide.html` | 1,009 | Guide | Stronger depth; fact-check every example and source |
+| `credit-score-guide.html` | 632 | Guide | Verify model caveats, report review and dispute steps |
+| `debt-payoff-guide.html` | 514 | Guide | Check payoff comparison and hardship guidance |
+| `emergency-fund-guide.html` | 722 | Guide | PR #97 adds variable-income, transfer-safety and insured-account guidance; recheck after merge |
+| `mortgage-basics-guide.html` | 476 | Guide | Check complete housing-cost and Loan Estimate comparison examples |
+| `retirement-planning-guide.html` | 471 | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
+| `student-loan-guide.html` | 1,080 | Guide | Monitor fast-changing federal repayment rules and source dates |
+| `auto-loan-calculator.html` | 518 | Calculator | Explain amount financed, APR, term and cost assumptions |
+| `cash-flow-planner.html` | 382 | Planner | Explain forecast, date timing, data storage and empty/error states |
+| `compound-interest.html` | 463* | Calculator | Expanded with frequency/contribution timing, example and SEC sources in this branch |
+| `credit-card-minimum-payment.html` | 274 | Calculator | Explain issuer-specific minimum formulas and interest/fee limits |
+| `credit-card-payoff.html` | 464* | Calculator | Expanded with worked payoff, daily-interest caveat and CFPB sources in this branch |
+| `credit-utilization.html` | 255 | Calculator | Explain per-card vs aggregate use, reporting timing and score-model caveats |
+| `debt-payoff.html` | 460 | Calculator | Check amortization, extra-payment and multiple-debt assumptions |
+| `debt-to-income.html` | 511* | Calculator | Expanded with worked DTI example and CFPB source in this branch |
+| `emergency-fund.html` | 544* | Calculator | Expanded with target/timeline example, savings safety and CFPB/FDIC/NCUA sources in this branch |
+| `finance-dashboard.html` | 321 | Interactive tool | Explain browser-side storage, vault, export, privacy and accessibility |
+| `heloc-calculator.html` | 1,374 | Calculator + guide | Detailed; recheck assumptions, limitations and source freshness |
+| `loan-calculator.html` | 450 | Calculator | Verify amortization, schedules and comparison logic |
+| `monthly-budget.html` | 316 | Planner | Clarify category totals, timing and negative/zero cases |
+| `monthly-spending-planner.html` | 261 | Planner | Explain transaction history, month changes, privacy and CSV behavior |
+| `mortgage-calculator.html` | 526 | Calculator | Explain taxes, insurance, PMI, HOA and payment assumptions |
+| `mortgage-refinance-calculator.html` | 660 | Calculator | Validate break-even, closing costs and remaining-term comparisons |
+| `net-worth-calculator.html` | 536* | Calculator | Expanded with asset/liability example, double-counting guidance and SEC/FDIC sources in this branch |
+| `paycheck-calculator.html` | 712 | Calculator | Keep Federal + employee FICA-only coverage explicit; state/local taxes excluded |
+| `rent-affordability.html` | 224 | Calculator | Explain gross/net income, recurring housing costs and lender/landlord differences |
+| `rent-vs-buy.html` | 327 | Calculator | Add/verify time horizon, maintenance, transaction and opportunity-cost comparisons |
+| `retirement-calculator.html` | 276 | Calculator | Add verified source/methodology and explain inflation, risk and employer match |
+| `savings-goal.html` | 538 | Calculator | Verify deposit timing, interest assumptions and goal-date calculation |
+| `student-loan-payoff.html` | 463 | Calculator | Align federal/private limitations and interest assumptions with the guide |
+| `google4a4795e5c7c03eae.html` | 3 | Verification | Preserve exact verification token; exclude from content assessment |
+
+* Updated word count is measured on the current content-expansion branch, not yet on `main`. Other counts are from `main` at the time of the recount.
+
+### Recount summary and prioritization
+
+- 40 HTML files total: 39 public HTML files plus one Search Console verification file. Of the public files, `index.html` canonicalizes to the root, leaving 38 canonical public URLs.
+- Public page groups remain: 1 homepage, 9 guides, 23 calculators/planners/tools and 6 trust/policy pages.
+- The current low-word-count triage candidates (under approximately 300 extracted main words) are `rent-affordability.html` (224), `terms.html` (237), `credit-utilization.html` (255), `monthly-spending-planner.html` (261), `credit-card-minimum-payment.html` (274) and `retirement-calculator.html` (276). This is not an automatic instruction to add paragraphs: inspect whether each tool itself already delivers substantial value and what explanation is genuinely missing.
+- The five pages expanded in the current branch move from approximately 159–216 words to 463–544 words using the same extraction method: Credit Card Payoff, Compound Interest, Debt-to-Income, Emergency Fund and Net Worth. Recount after merge and browser verification.
+- Next content batch: Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability and Monthly Spending Planner. Then review Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner.
+- For each tool page, add only the most useful missing elements: plain-language input definitions, calculation method, worked example checked against the actual JavaScript, interpretation, edge cases/limitations, authoritative sources where claims need support, and contextual internal links.
+- Trust pages are not to be inflated to arbitrary article lengths. Their job is accurate disclosure, contactability, transparency and navigation.
+- Guides should be evaluated for topic completeness and distinctiveness, not forced to a fixed word count. Where a guide already answers its reader's question comprehensively, preserve it rather than padding.
+
+### AdSense / Google quality research applied
+
+- Google's AdSense Help says sites need unique, relevant content and a good user experience; it identifies insufficient content and content-quality issues separately. It does not publish a universal minimum word count for approval: https://support.google.com/adsense/answer/7299563
+- Google's approval troubleshooting guidance describes insufficient content as too little text or incomplete pages and content-quality issues as not enough original, rich content that gives users a reason to visit: https://support.google.com/adsense/answer/81904
+- Google Search Central explicitly says there is no preferred word count. Its self-assessment emphasizes original analysis, completeness, substantial value, trust, accuracy and people-first purpose: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Finance pages are YMYL topics, so source quality, accuracy, scope, clear limitations and trustworthy presentation matter particularly. Do not fabricate author credentials or claim professional review.
+- No word-count threshold, number of articles or content change guarantees AdSense approval. The site should not be submitted until the complete readiness preflight is done and the owner approves.
