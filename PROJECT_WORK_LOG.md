@@ -829,9 +829,10 @@ For every future task, append:
 - JavaScript source inspection confirms `renderInsight()` now terminates the final conditional string assignment before updating `#insight-copy`; the old PR #80 syntax fix is carried forward, but not yet CI-certified.
 - Browser QA is based on current main's `tests/browser-qa.cjs`, preserving its up-to-date guide review-date fixtures rather than replacing it with the stale PR #80 test file. Added end-to-end checks for vault creation, income/budget/goal/debt flows, AES-GCM ciphertext-only persistence, lock/unlock restoration and 375px layout.
 - Validation so far: compared PR #80 against current main; inspected ported source and current test/Lighthouse configuration; verified prior PR #104 Pages deployment run #46662405528 completed successfully. No new Browser QA or Lighthouse run has yet been performed.
-- Commit/PR: pending.
+- PR #105 opened: https://github.com/barsulkhan/USAJIO/pull/105.
+- Latest PR head at this handoff: `cf318682faf315a8c68d408cb12f61c47eda3ffc`; GitHub currently reports it mergeable.
 - Merge/deployment: not performed.
-- Follow-up: open a fresh PR, inspect mergeability and latest-head Browser QA + Lighthouse Mobile + Lighthouse Desktop; merge only after all three succeed.
+- Follow-up: wait for Browser QA #267 and Lighthouse Mobile/Desktop #234, then inspect latest-head results and complete visual Browser QA; merge only after all required gates pass.
 
 
 #### Finance Workspace QA iteration — first run #262
@@ -844,3 +845,12 @@ For every future task, append:
 - The second Browser QA run passed all existing suites and progressed through the workspace transaction entry, then failed because the test asserted the income metric immediately after the Save click. The UI's submit handler awaits encryption and IndexedDB persistence asynchronously.
 - Updated the fixture to wait up to 10 seconds for income/debt metric updates and to generate the transaction date from the browser's local calendar date, avoiding UTC/local-month boundary mismatch.
 - Await a fresh Browser QA and both Lighthouse variants for the new head before considering merge.
+
+
+#### Latest run handoff — 2026-12-01
+- PR #105 head: `cf318682faf315a8c68d408cb12f61c47eda3ffc`; open, mergeable at last check.
+- Browser QA run #267 is in progress.
+- Lighthouse performance audit run #234 is in progress with separate Desktop and Mobile jobs.
+- Earlier Browser QA runs #262 and #265 failed at the new test fixture (first selector ambiguity; then assertion timing after async encrypted save). Both causes were corrected and explicitly recorded; neither run is represented as passing.
+- Latest fixture uses `#entry-form [name="description"]`, browser-local date construction, and bounded waits for income/debt metric updates after asynchronous persistence.
+- Do not merge until all three checks pass on this latest head, then perform visual Browser QA and verify Pages deployment after merge.
