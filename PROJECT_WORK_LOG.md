@@ -818,3 +818,17 @@ For every future task, append:
 - [ ] Finance Workspace remains pending: PR #80 is stale/unmergeable; syntax fix commit `5f1375dbec640536b998c7e2fa579d089289be24` has no verified CI. Port selectively to a fresh branch from current main, fix stale test fixtures, and require Browser QA + Lighthouse Mobile + Lighthouse Desktop before merge.
 - [ ] Owner actions remain: decide a real public contact route and maintainer/editor identity; purchase/connect custom domain before sitemap migration; create/use a separate USAJIO GA4 property; review and approve AdSense submission only after full preflight.
 - Next task: inspect PR #80 changed files against current main, then create a clean Finance Workspace PR.
+
+
+### 2026-12-01 — Finance Workspace selectively ported from PR #80 onto current main
+- Status: In progress; fresh branch prepared, validation and PR review pending.
+- Current main base: `64800992ff7f28d0ef037dbe89851abfb48c5623`.
+- New branch: `feature/finance-workspace-current-main-2026-12-01`.
+- Compared PR #80's 10 changed paths against current main. `credit-utilization.html` and its `script.js` logic are already present on current main and were deliberately not copied. Existing homepage content, main QA fixture and current site assets were retained where already current.
+- Ported the Finance Workspace page, JavaScript, CSS and product roadmap; added the homepage workspace promotion, sitemap route, and Lighthouse Mobile/Desktop URL entries.
+- JavaScript source inspection confirms `renderInsight()` now terminates the final conditional string assignment before updating `#insight-copy`; the old PR #80 syntax fix is carried forward, but not yet CI-certified.
+- Browser QA is based on current main's `tests/browser-qa.cjs`, preserving its up-to-date guide review-date fixtures rather than replacing it with the stale PR #80 test file. Added end-to-end checks for vault creation, income/budget/goal/debt flows, AES-GCM ciphertext-only persistence, lock/unlock restoration and 375px layout.
+- Validation so far: compared PR #80 against current main; inspected ported source and current test/Lighthouse configuration; verified prior PR #104 Pages deployment run #46662405528 completed successfully. No new Browser QA or Lighthouse run has yet been performed.
+- Commit/PR: pending.
+- Merge/deployment: not performed.
+- Follow-up: open a fresh PR, inspect mergeability and latest-head Browser QA + Lighthouse Mobile + Lighthouse Desktop; merge only after all three succeed.
