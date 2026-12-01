@@ -880,3 +880,10 @@ For every future task, append:
 - [x] Added responsive footer styling in `finance-workspace.css`.
 - Commits: HTML `5fb4a3e52b670ac73a22f161d01d49d2bd325a1f`; CSS `d76d85050a8b7f64dd6e1079f5395af7ba3fcd39`.
 - [ ] New latest-head Browser QA and Lighthouse Mobile/Desktop are required; no prior-head result is reused. No merge or deployment.
+
+
+### 2026-12-02 — Finance Workspace Lighthouse accessibility follow-up
+- [x] Reviewed Lighthouse output for PR #105 head `1897635cdf577be085f53a47a0b4e7ba3ac28190`: Mobile and Desktop Performance/Best Practices/SEO were strong; Finance Workspace Accessibility scored 94 on both form factors. The Lighthouse log did not expose individual failing audit IDs, so no single cause is claimed.
+- [x] Independently inspected text-color declarations in `finance-workspace.css` and calculated WCAG contrast ratios. Several muted/secondary text colors were below 4.5:1 on light surfaces (including `#9ba5b5`, `#9aa4b4`, `#8792a4`, `#77839a`, and low-contrast green/red/purple text accents).
+- [x] Darkened light-surface text tokens and accent text colors while preserving the light/dark card distinction; CSS commits `b4c3c6a30f5d5e49ac16ebab46c55844ecab3262` and `502432b31fa1f2ebdf2d705588eb6c9f9abef268`.
+- [ ] Fresh latest-head Browser QA and Lighthouse Mobile/Desktop must complete before deciding whether the contrast change improved the score. No result is assumed from the earlier head.
