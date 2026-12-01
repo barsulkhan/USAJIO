@@ -838,3 +838,9 @@ For every future task, append:
 - Browser QA #262 failed at the new Finance Workspace test because `[name="description"]` matched the meta-description and transaction input. Existing calculator known-answer, privacy, prior workspace dashboard, responsive and keyboard checks had passed before the new test reached this locator.
 - Scoped the transaction description selector to `#entry-form [name="description"]`; added a source comment marking the `renderInsight()` statement boundary that carries forward the PR #80 syntax fix.
 - The failure is recorded, not counted as a pass. A new head commit triggers a fresh Browser QA and Lighthouse Mobile/Desktop run before any merge decision.
+
+
+#### Finance Workspace QA iteration — run #265
+- The second Browser QA run passed all existing suites and progressed through the workspace transaction entry, then failed because the test asserted the income metric immediately after the Save click. The UI's submit handler awaits encryption and IndexedDB persistence asynchronously.
+- Updated the fixture to wait up to 10 seconds for income/debt metric updates and to generate the transaction date from the browser's local calendar date, avoiding UTC/local-month boundary mismatch.
+- Await a fresh Browser QA and both Lighthouse variants for the new head before considering merge.
