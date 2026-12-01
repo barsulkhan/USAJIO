@@ -487,3 +487,10 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Verified HELOC fee timing and stress scenario, refinance break-even/full-term interest comparison, and Student Loan Payoff's simplified monthly-interest model and federal-plan exclusions.
 - [x] Refreshed the four visible review dates to December 2, 2026.
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass after these changes; live visual QA and deployment remain separate gates.
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 5
+- [x] Rent vs. Buy, Savings Goal and Net Worth pages checked against their current JavaScript implementations and visible assumptions.
+- [x] Recomputed all three worked examples; outputs match page copy and limitations are stated.
+- [x] Refreshed all three visible review dates to December 2, 2026.
+- [ ] Latest-head Browser QA/Lighthouse and live visual QA remain release gates.
