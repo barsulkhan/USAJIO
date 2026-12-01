@@ -331,3 +331,10 @@ Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Fi
 - [x] Extended the same deduplication pass to Debt Payoff Guide: retained the original avalanche/snowball worked comparison and removed a second example that repeated the same concept with different balances.
 - [x] PR #95 now covers six guides total (Auto Financing, Credit Score, Debt Payoff, Emergency Fund, Mortgage Basics, Retirement Planning), across six changed HTML files. Latest PR head: `58e82c1d92d6ae0524550d34b45ba38acd3d9e9a`.
 - [ ] Latest-head Browser QA #46565046868 and Lighthouse #46565046815 are in progress; only these latest-head results should be used for merge approval.
+
+
+### 2026-12-01 — Money Guide editorial cleanup merged
+- [x] PR #95 merged after all required checks passed: browser QA, Lighthouse mobile and Lighthouse desktop.
+- [x] Removed duplicated worked-example sections from five Money Guides and consolidated the auto-financing comparison into one consistent calculation; clarified utilization/retirement example assumptions and removed duplicate emergency-fund source listing.
+- [x] PR #95 merge commit: `214fbcdebae6e5400166d4bfbf3a1a6ca9b7f334`.
+- [ ] GitHub Pages deployment for this latest merge is queued as run #46568776639; verify its completion before treating this content revision as live.
