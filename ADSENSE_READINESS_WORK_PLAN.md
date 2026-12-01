@@ -462,3 +462,6 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Worked examples, calculation descriptions, storage/backup behavior and stated limitations matched the inspected code. No formula change was needed.
 - [x] Retirement Savings Calculator's 2027 catch-up contribution guidance was refreshed in PR #106.
 - [ ] Remaining calculator audits, live visual QA and current-head CI/deployment evidence remain open.
+
+
+- [x] Reviewed homepage hero trust/quality wording and replaced unsupported “Trusted” / “Reliable & Accurate” superlatives with factual descriptions of the tools, visible assumptions and plain-language educational content.
