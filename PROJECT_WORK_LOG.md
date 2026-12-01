@@ -818,3 +818,13 @@ For every future task, append:
 - [ ] Finance Workspace remains pending: PR #80 is stale/unmergeable; syntax fix commit `5f1375dbec640536b998c7e2fa579d089289be24` has no verified CI. Port selectively to a fresh branch from current main, fix stale test fixtures, and require Browser QA + Lighthouse Mobile + Lighthouse Desktop before merge.
 - [ ] Owner actions remain: decide a real public contact route and maintainer/editor identity; purchase/connect custom domain before sitemap migration; create/use a separate USAJIO GA4 property; review and approve AdSense submission only after full preflight.
 - Next task: inspect PR #80 changed files against current main, then create a clean Finance Workspace PR.
+
+
+### 2026-12-02 — Student Loan Guide current-rule source refresh
+- [x] Rechecked Federal Student Aid's current SAVE transition and IDR FAQs against the Student Loan Guide.
+- [x] Added the newly material 2026 IDR discharge-tax caveat: Federal Student Aid says balances discharged on or after January 1, 2026 may be taxable as federal income and likely taxable at state level; PSLF has different federal tax treatment. Copy directs readers to verify current federal/state rules and their own circumstances.
+- [x] Added the temporary federal autopay interest-rate reduction: eligible borrowers enrolled by December 31, 2026 (or already enrolled) may receive a 1-percentage-point reduction through June 30, 2028; guide explicitly says confirm eligibility and terms with servicer.
+- [x] Refreshed visible review date to December 2, 2026. Current source-level word-count estimate: 1456 words (not a target).
+- [x] Source evidence: Federal Student Aid SAVE FAQ (published October 2026) and IDR FAQ (published August 2026), checked December 2, 2026; IRS 2027 retirement limit remains $25,500 per IR-2026-136 and Notice 2026-66.
+- [ ] Browser QA, latest-head Lighthouse Mobile/Desktop, visual review, merge and Pages deployment remain pending for this separate content PR.
+- No calculator logic changed. No AdSense application or approval claim.
