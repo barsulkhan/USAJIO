@@ -120,12 +120,12 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `cash-flow-budget-guide.html` | 1,009 | Guide | Stronger depth; fact-check every example and source |
 | `credit-score-guide.html` | 632 | Guide | Verify model caveats, report review and dispute steps |
 | `debt-payoff-guide.html` | 514 | Guide | Check payoff comparison and hardship guidance |
-| `emergency-fund-guide.html` | 722 | Guide | PR #97 adds variable-income, transfer-safety and insured-account guidance; recheck after merge |
+| `emergency-fund-guide.html` | 722 | Guide | PR #97 merged and deployed; added variable-income, transfer-safety and insured-account guidance |
 | `mortgage-basics-guide.html` | 476 | Guide | Check complete housing-cost and Loan Estimate comparison examples |
 | `retirement-planning-guide.html` | 471 | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
 | `student-loan-guide.html` | 1,080 | Guide | Monitor fast-changing federal repayment rules and source dates |
 | `auto-loan-calculator.html` | 518 | Calculator | Explain amount financed, APR, term and cost assumptions |
-| `cash-flow-planner.html` | 382 | Planner | Explain forecast, date timing, data storage and empty/error states |
+| `cash-flow-planner.html` | 796* | Planner | Expanded with timing example, safety-buffer interpretation and forecast limitations |
 | `compound-interest.html` | 463* | Calculator | Expanded with frequency/contribution timing, example and SEC sources in this branch |
 | `credit-card-minimum-payment.html` | 639* | Calculator | Explain issuer-specific minimum formulas and interest/fee limits |
 | `credit-card-payoff.html` | 464* | Calculator | Expanded with worked payoff, daily-interest caveat and CFPB sources in this branch |
@@ -133,17 +133,17 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `debt-payoff.html` | 460 | Calculator | Check amortization, extra-payment and multiple-debt assumptions |
 | `debt-to-income.html` | 511* | Calculator | Expanded with worked DTI example and CFPB source in this branch |
 | `emergency-fund.html` | 544* | Calculator | Expanded with target/timeline example, savings safety and CFPB/FDIC/NCUA sources in this branch |
-| `finance-dashboard.html` | 321 | Interactive tool | Explain browser-side storage, vault, export, privacy and accessibility |
+| `finance-dashboard.html` | 749* | Interactive tool | Expanded metric definitions, example calculations, local storage and backup/privacy explanation |
 | `heloc-calculator.html` | 1,374 | Calculator + guide | Detailed; recheck assumptions, limitations and source freshness |
 | `loan-calculator.html` | 450 | Calculator | Verify amortization, schedules and comparison logic |
-| `monthly-budget.html` | 316 | Planner | Clarify category totals, timing and negative/zero cases |
+| `monthly-budget.html` | 733* | Planner | Expanded budget example, 50/30/20 allocation caveats and month-end review |
 | `monthly-spending-planner.html` | 867* | Planner | Explain transaction history, month changes, privacy and CSV behavior |
 | `mortgage-calculator.html` | 526 | Calculator | Explain taxes, insurance, PMI, HOA and payment assumptions |
 | `mortgage-refinance-calculator.html` | 660 | Calculator | Validate break-even, closing costs and remaining-term comparisons |
 | `net-worth-calculator.html` | 536* | Calculator | Expanded with asset/liability example, double-counting guidance and SEC/FDIC sources in this branch |
 | `paycheck-calculator.html` | 712 | Calculator | Keep Federal + employee FICA-only coverage explicit; state/local taxes excluded |
 | `rent-affordability.html` | 578* | Calculator | Explain gross/net income, recurring housing costs and lender/landlord differences |
-| `rent-vs-buy.html` | 327 | Calculator | Add/verify time horizon, maintenance, transaction and opportunity-cost comparisons |
+| `rent-vs-buy.html` | 744* | Calculator | Expanded seven-year worked scenario, break-even meaning and omitted costs |
 | `retirement-calculator.html` | 731* | Calculator | Add verified source/methodology and explain inflation, risk and employer match |
 | `savings-goal.html` | 538 | Calculator | Verify deposit timing, interest assumptions and goal-date calculation |
 | `student-loan-payoff.html` | 463 | Calculator | Align federal/private limitations and interest assumptions with the guide |
@@ -156,8 +156,8 @@ This recount was run against the current repository sources on 1 December 2026. 
 - 40 HTML files total: 39 public HTML files plus one Search Console verification file. Of the public files, `index.html` canonicalizes to the root, leaving 38 canonical public URLs.
 - Public page groups remain: 1 homepage, 9 guides, 23 calculators/planners/tools and 6 trust/policy pages.
 - After the current branch's expansions, the remaining pages under approximately 300 extracted main words include `contact.html` (207) and `terms.html` (237). These are trust pages, so do not inflate them with article copy; review whether their disclosures, navigation and contact route are complete. Other remaining tool pages should be prioritized by missing functionality explanation and usefulness, not just count.
-- The ten pages expanded in the current branch now measure approximately 463–867 words using the same extraction method: Credit Card Payoff, Compound Interest, Debt-to-Income, Emergency Fund, Net Worth, Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability and Monthly Spending Planner. Recount after merge and browser verification.
-- Next content batch: Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner; then review remaining calculator and guide pages for gaps in methods, sources, limitations and user journeys.
+- The fourteen pages expanded across PRs #99 and #100 measure approximately 463–867 words using the same extraction method: Credit Card Payoff, Compound Interest, Debt-to-Income, Emergency Fund, Net Worth, Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability, Monthly Spending Planner, Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner. Counts marked with * were measured on review branches and are now merged for the first ten; the latest four are still pending PR #100.
+- Next content batch after PR #100: audit Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan, Mortgage, Savings Goal, Mortgage Refinance, Paycheck and HELOC tools against their actual code and primary sources. Review guide pages for missing topic-specific depth, but do not pad pages already complete. Trust pages should receive disclosure/navigation/contact checks, not arbitrary extra paragraphs.
 - For each tool page, add only the most useful missing elements: plain-language input definitions, calculation method, worked example checked against the actual JavaScript, interpretation, edge cases/limitations, authoritative sources where claims need support, and contextual internal links.
 - Trust pages are not to be inflated to arbitrary article lengths. Their job is accurate disclosure, contactability, transparency and navigation.
 - Guides should be evaluated for topic completeness and distinctiveness, not forced to a fixed word count. Where a guide already answers its reader's question comprehensively, preserve it rather than padding.
@@ -180,3 +180,13 @@ This recount was run against the current repository sources on 1 December 2026. 
 - Added Monthly Spending Planner workflow, a worked explanation of budget remaining vs net cash flow, local-storage/privacy/back-up behavior and month-end checklist. Checked the copy against the actual localStorage, CSV and JSON import/export code.
 - Updated the counts above for all five pages. These figures are measured on this branch, not main, until merge.
 - Remaining work order: Rent vs Buy, Finance Dashboard, Monthly Budget, Cash-Flow Planner; then remaining page-specific source, trust and accuracy review.
+
+
+### PR #100 content expansion — 2026-12-01
+
+- Added a checked seven-year Rent vs Buy example from the tool's default assumptions: approximately $203,969 renter cost versus $173,783 buyer net cost, $119,817 estimated sale proceeds, and modeled break-even in year five. Caveats include opportunity cost, taxes, inflation, omitted expenses and the simplified PMI estimate.
+- Added Finance Dashboard metric definitions and examples ($1,300 monthly cash flow; $14,600 net worth), clarified category/expense reconciliation and documented localStorage, non-encryption, backup and restore limitations.
+- Added Monthly Budget example ($3,500 take-home, $2,350 expenses, $500 savings/debt, $650 remainder) and editable 50/30/20 grouping explanation.
+- Added Cash-Flow Planner timing example showing a $130 interim balance below a $250 buffer before a paycheck arrives, plus recurring-date rules and forecast limitations.
+- Current review-branch counts: Rent vs Buy 744; Finance Dashboard 749; Monthly Budget 733; Cash-Flow Planner 796 approximate visible main words.
+- PR #100 is open; Browser QA and mobile/desktop Lighthouse are required before merge.
