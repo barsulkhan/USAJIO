@@ -465,3 +465,9 @@ No AdSense application/review request has been submitted. This work does not gua
 
 
 - [x] Reviewed homepage hero trust/quality wording and replaced unsupported “Trusted” / “Reliable & Accurate” superlatives with factual descriptions of the tools, visible assumptions and plain-language educational content.
+
+
+- [x] Phase 3 source/code audit batch: Credit Card Payoff, Compound Interest, Debt-to-Income and Emergency Fund calculators checked against `script.js`; formulas, worked examples, limits, caveats and official source links matched.
+- [x] Independently recomputed worked examples: Credit Card Payoff (31 months; $1,634.71 interest; $6,134.71 total), Compound Interest ($17,175.24 future value), DTI (38.3%) and Emergency Fund (66 months).
+- [x] Refreshed the four reviewed dates to December 2, 2026 after substantive review.
+- [ ] Live browser visual review and latest-head CI/deployment remain separate gates.
