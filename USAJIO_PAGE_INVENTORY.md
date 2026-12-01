@@ -282,3 +282,9 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Audited the visible explanations and worked examples against the current source logic for Credit Utilization, Credit Card Minimum Payment, Retirement Savings, Rent Affordability, Monthly Spending Planner, Monthly Budget Planner, Weekly Cash Flow Planner and Finance Dashboard.
 - Verified formulas, rounding/guardrails, recurrence and timing assumptions, browser-local storage/backup behavior and stated exclusions. No formula/content discrepancy requiring edits was found in these pages during this pass, except the Retirement Calculator's current 2027 catch-up limit wording, updated in PR #106.
 - This is source inspection only; latest-head Browser QA/Lighthouse and live visual review are separate acceptance gates.
+
+
+### Homepage claims review — 2026-12-02
+- Removed unsupported “Trusted Personal Finance Hub” and “Reliable & Accurate” claims from the homepage hero.
+- Replaced with “Practical Personal Finance Tools & Guides”, “Clear Assumptions & Limits” and “Plain-Language Education”, which describe the actual site offering without implying independent certification or guaranteed accuracy.
+- Browser QA test fixture was also aligned to the Student Loan Guide's December 2, 2026 review date.
