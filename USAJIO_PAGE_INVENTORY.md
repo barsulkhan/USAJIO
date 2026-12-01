@@ -309,3 +309,9 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Fixed the handler in finance-workspace.js: drawChart → renderChart (commit 8164291499eee89d2da477abbe7640b450cdb349).
 - Latest-head Browser QA #271 (46716948995) and Lighthouse Mobile/Desktop #238 (46716948938) were automatically queued for the fix commit.
 - Status remains pending those checks, visual review, merge and deployment verification. Prior-head Lighthouse success does not satisfy the latest-head gate.
+
+
+### Finance Workspace trust-navigation QA correction — 2026-12-02
+- Latest Browser QA #274 passed the Finance Workspace encrypted vault, income/budget/goal/debt flow, ciphertext-only storage, lock/unlock and responsive checks; it then failed the repository's trust-navigation audit because the new page did not link all six trust/policy pages.
+- Added a visible six-link site-information footer outside the vault/app shell and responsive styling. Commits: `5fb4a3e52b670ac73a22f161d01d49d2bd325a1f` and `d76d85050a8b7f64dd6e1079f5395af7ba3fcd39`.
+- Latest-head CI must rerun on the new PR head before merge.
