@@ -127,9 +127,9 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `auto-loan-calculator.html` | 518 | Calculator | Explain amount financed, APR, term and cost assumptions |
 | `cash-flow-planner.html` | 382 | Planner | Explain forecast, date timing, data storage and empty/error states |
 | `compound-interest.html` | 463* | Calculator | Expanded with frequency/contribution timing, example and SEC sources in this branch |
-| `credit-card-minimum-payment.html` | 274 | Calculator | Explain issuer-specific minimum formulas and interest/fee limits |
+| `credit-card-minimum-payment.html` | 639* | Calculator | Explain issuer-specific minimum formulas and interest/fee limits |
 | `credit-card-payoff.html` | 464* | Calculator | Expanded with worked payoff, daily-interest caveat and CFPB sources in this branch |
-| `credit-utilization.html` | 255 | Calculator | Explain per-card vs aggregate use, reporting timing and score-model caveats |
+| `credit-utilization.html` | 595* | Calculator | Explain per-card vs aggregate use, reporting timing and score-model caveats |
 | `debt-payoff.html` | 460 | Calculator | Check amortization, extra-payment and multiple-debt assumptions |
 | `debt-to-income.html` | 511* | Calculator | Expanded with worked DTI example and CFPB source in this branch |
 | `emergency-fund.html` | 544* | Calculator | Expanded with target/timeline example, savings safety and CFPB/FDIC/NCUA sources in this branch |
@@ -137,14 +137,14 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `heloc-calculator.html` | 1,374 | Calculator + guide | Detailed; recheck assumptions, limitations and source freshness |
 | `loan-calculator.html` | 450 | Calculator | Verify amortization, schedules and comparison logic |
 | `monthly-budget.html` | 316 | Planner | Clarify category totals, timing and negative/zero cases |
-| `monthly-spending-planner.html` | 261 | Planner | Explain transaction history, month changes, privacy and CSV behavior |
+| `monthly-spending-planner.html` | 867* | Planner | Explain transaction history, month changes, privacy and CSV behavior |
 | `mortgage-calculator.html` | 526 | Calculator | Explain taxes, insurance, PMI, HOA and payment assumptions |
 | `mortgage-refinance-calculator.html` | 660 | Calculator | Validate break-even, closing costs and remaining-term comparisons |
 | `net-worth-calculator.html` | 536* | Calculator | Expanded with asset/liability example, double-counting guidance and SEC/FDIC sources in this branch |
 | `paycheck-calculator.html` | 712 | Calculator | Keep Federal + employee FICA-only coverage explicit; state/local taxes excluded |
-| `rent-affordability.html` | 224 | Calculator | Explain gross/net income, recurring housing costs and lender/landlord differences |
+| `rent-affordability.html` | 578* | Calculator | Explain gross/net income, recurring housing costs and lender/landlord differences |
 | `rent-vs-buy.html` | 327 | Calculator | Add/verify time horizon, maintenance, transaction and opportunity-cost comparisons |
-| `retirement-calculator.html` | 276 | Calculator | Add verified source/methodology and explain inflation, risk and employer match |
+| `retirement-calculator.html` | 731* | Calculator | Add verified source/methodology and explain inflation, risk and employer match |
 | `savings-goal.html` | 538 | Calculator | Verify deposit timing, interest assumptions and goal-date calculation |
 | `student-loan-payoff.html` | 463 | Calculator | Align federal/private limitations and interest assumptions with the guide |
 | `google4a4795e5c7c03eae.html` | 3 | Verification | Preserve exact verification token; exclude from content assessment |
@@ -155,9 +155,9 @@ This recount was run against the current repository sources on 1 December 2026. 
 
 - 40 HTML files total: 39 public HTML files plus one Search Console verification file. Of the public files, `index.html` canonicalizes to the root, leaving 38 canonical public URLs.
 - Public page groups remain: 1 homepage, 9 guides, 23 calculators/planners/tools and 6 trust/policy pages.
-- The current low-word-count triage candidates (under approximately 300 extracted main words) are `rent-affordability.html` (224), `terms.html` (237), `credit-utilization.html` (255), `monthly-spending-planner.html` (261), `credit-card-minimum-payment.html` (274) and `retirement-calculator.html` (276). This is not an automatic instruction to add paragraphs: inspect whether each tool itself already delivers substantial value and what explanation is genuinely missing.
-- The five pages expanded in the current branch move from approximately 159–216 words to 463–544 words using the same extraction method: Credit Card Payoff, Compound Interest, Debt-to-Income, Emergency Fund and Net Worth. Recount after merge and browser verification.
-- Next content batch: Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability and Monthly Spending Planner. Then review Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner.
+- After the current branch's expansions, the remaining pages under approximately 300 extracted main words include `contact.html` (207) and `terms.html` (237). These are trust pages, so do not inflate them with article copy; review whether their disclosures, navigation and contact route are complete. Other remaining tool pages should be prioritized by missing functionality explanation and usefulness, not just count.
+- The ten pages expanded in the current branch now measure approximately 463–867 words using the same extraction method: Credit Card Payoff, Compound Interest, Debt-to-Income, Emergency Fund, Net Worth, Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability and Monthly Spending Planner. Recount after merge and browser verification.
+- Next content batch: Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner; then review remaining calculator and guide pages for gaps in methods, sources, limitations and user journeys.
 - For each tool page, add only the most useful missing elements: plain-language input definitions, calculation method, worked example checked against the actual JavaScript, interpretation, edge cases/limitations, authoritative sources where claims need support, and contextual internal links.
 - Trust pages are not to be inflated to arbitrary article lengths. Their job is accurate disclosure, contactability, transparency and navigation.
 - Guides should be evaluated for topic completeness and distinctiveness, not forced to a fixed word count. Where a guide already answers its reader's question comprehensively, preserve it rather than padding.
@@ -169,3 +169,14 @@ This recount was run against the current repository sources on 1 December 2026. 
 - Google Search Central explicitly says there is no preferred word count. Its self-assessment emphasizes original analysis, completeness, substantial value, trust, accuracy and people-first purpose: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - Finance pages are YMYL topics, so source quality, accuracy, scope, clear limitations and trustworthy presentation matter particularly. Do not fabricate author credentials or claim professional review.
 - No word-count threshold, number of articles or content change guarantees AdSense approval. The site should not be submitted until the complete readiness preflight is done and the owner approves.
+
+
+### Second calculator/tool expansion — 2026-12-01 (PR #99 branch, QA pending)
+
+- Added a source-backed worked example and explanation to Credit Utilization (16.7% total example; $800 paydown to a 10% scenario), including per-card vs aggregate and reporting-time caveats.
+- Added a minimum-payment scenario to Credit Card Minimum Payment ($5,000 at 24% APR with 3%/25-dollar-floor assumptions: 224 months, $8,414.02 modeled interest), with issuer variation explained from CFPB's 2025 market report.
+- Added Retirement Calculator example ($25,000 current + $500/month for 25 years at hypothetical 6%: ~$445,441 nominal; ~$212,745 in today's dollars at 3% inflation), clarified the simplified match input and added current 2026/2027 IRS contribution-limit references.
+- Added Rent Affordability example comparing the selected 30% gross-income guideline with cash-flow capacity; explained extra move-in/lease costs and why percentages are not universal standards.
+- Added Monthly Spending Planner workflow, a worked explanation of budget remaining vs net cash flow, local-storage/privacy/back-up behavior and month-end checklist. Checked the copy against the actual localStorage, CSV and JSON import/export code.
+- Updated the counts above for all five pages. These figures are measured on this branch, not main, until merge.
+- Remaining work order: Rent vs Buy, Finance Dashboard, Monthly Budget, Cash-Flow Planner; then remaining page-specific source, trust and accuracy review.
