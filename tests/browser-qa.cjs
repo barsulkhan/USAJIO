@@ -864,6 +864,53 @@ const server = http.createServer((req,res) => {
     await page.setViewportSize({width:1365,height:900});
     console.log('PASS: monthly planner budget vs actual calculations, income/expense CRUD, search, CSV export, monthly history, browser-local persistence and 320px layout.');
 
+    // Finance Workspace: encrypted vault, core entry flows, ciphertext-only persistence, lock/unlock and mobile layout.
+    await page.goto('http://127.0.0.1:4173/finance-workspace.html');
+    await page.waitForLoadState('networkidle');
+    await page.waitForFunction(()=>document.querySelector('#vault-pass')?.autocomplete==='new-password');
+    await page.locator('#vault-pass').fill('qa-workspace-passphrase-2026');
+    await page.locator('#vault-confirm').fill('qa-workspace-passphrase-2026');
+    await page.locator('#vault-ack').check();
+    await page.locator('#vault-submit').click();
+    await page.waitForFunction(()=>!document.querySelector('#app')?.hidden,{timeout:10000});
+    await page.locator('[data-open-form="transaction"]').first().click();
+    await page.locator('#entry-form [name="description"]').fill('QA Salary Entry');
+    await page.locator('[name="type"]').selectOption('income');
+    await page.locator('[name="amount"]').fill('4200');
+    await page.locator('[name="category"]').selectOption('Salary');
+    await page.locator('[name="date"]').fill(await page.evaluate(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}));
+    await page.locator('#save-entry').click();
+    await page.waitForFunction(()=>document.querySelector('#metric-income')?.textContent.includes('4,200'),null,{timeout:15000}).catch(async error=>{const diag=await page.evaluate(()=>({income:document.querySelector('#metric-income')?.textContent,modalHidden:document.querySelector('#modal')?.hidden,formVisible:!!document.querySelector('#entry-form'),toast:document.querySelector('#toast')?.textContent,formType:document.querySelector('#entry-form')?.checkValidity(),transactions:document.querySelector('#transaction-rows')?.innerText,appHidden:document.querySelector('#app')?.hidden}));throw new Error('Finance Workspace transaction did not update income metric: '+JSON.stringify({diag,browserErrors:errors.slice(-12),cause:error.message}));});
+    await page.locator('[data-open-form="budget"]').first().click();
+    await page.locator('[name="category"]').selectOption('Groceries');
+    await page.locator('[name="limit"]').fill('500');
+    await page.locator('#save-entry').click();
+    await page.locator('[data-open-form="goal"]').first().click();
+    await page.locator('[name="name"]').fill('QA Emergency Fund');
+    await page.locator('[name="target"]').fill('3000');
+    await page.locator('[name="saved"]').fill('500');
+    await page.locator('#save-entry').click();
+    await page.locator('[data-view="debts"]').click();
+    await page.locator('[data-open-form="debt"]').first().click();
+    await page.locator('[name="name"]').fill('QA Card');
+    await page.locator('[name="balance"]').fill('1200');
+    await page.locator('[name="apr"]').fill('19.9');
+    await page.locator('[name="payment"]').fill('100');
+    await page.locator('#save-entry').click();
+    await page.waitForFunction(()=>document.querySelector('#metric-debt')?.textContent.includes('1,200'),{timeout:10000});
+    const stored=await page.evaluate(async()=>new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const tx=req.result.transaction('vault');const r=tx.objectStore('vault').get('primary');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)};req.onerror=()=>reject(req.error)}));
+    if(!stored||stored.algorithm!=='AES-GCM'||JSON.stringify(stored).includes('QA Salary Entry'))throw new Error('Finance Workspace data was not stored as encrypted ciphertext');
+    await page.setViewportSize({width:375,height:812});
+    if(await page.evaluate(()=>document.documentElement.scrollWidth)>375)throw new Error('Finance Workspace overflows a 375px viewport');
+    await page.locator('#lock-avatar').click();
+    await page.locator('#vault-pass').fill('qa-workspace-passphrase-2026');
+    await page.locator('#vault-submit').click();
+    await page.waitForSelector('#app:not([hidden])');
+    await page.waitForFunction(()=>document.querySelector('#metric-income')?.textContent.includes('4,200'),{timeout:10000});
+    await page.evaluate(()=>indexedDB.deleteDatabase('usajio-private-workspace'));
+    await page.setViewportSize({width:1365,height:900});
+    console.log('PASS: Finance Workspace encrypted vault, income/budget/goal/debt flows, ciphertext-only storage, lock/unlock persistence and 375px responsive layout.');
+
     // Crawl every public HTML page and verify all local links, fragments and sitemap entries.
     const allHtmlFiles=fs.readdirSync(root).filter(name=>name.endsWith('.html')).sort();
     // Google Search Console ownership files are verification endpoints, not indexable site pages.

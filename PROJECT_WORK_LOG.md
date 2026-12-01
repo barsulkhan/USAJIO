@@ -818,3 +818,72 @@ For every future task, append:
 - [ ] Finance Workspace remains pending: PR #80 is stale/unmergeable; syntax fix commit `5f1375dbec640536b998c7e2fa579d089289be24` has no verified CI. Port selectively to a fresh branch from current main, fix stale test fixtures, and require Browser QA + Lighthouse Mobile + Lighthouse Desktop before merge.
 - [ ] Owner actions remain: decide a real public contact route and maintainer/editor identity; purchase/connect custom domain before sitemap migration; create/use a separate USAJIO GA4 property; review and approve AdSense submission only after full preflight.
 - Next task: inspect PR #80 changed files against current main, then create a clean Finance Workspace PR.
+
+
+### 2026-12-01 — Finance Workspace selectively ported from PR #80 onto current main
+- Status: In progress; fresh branch prepared, validation and PR review pending.
+- Current main base: `64800992ff7f28d0ef037dbe89851abfb48c5623`.
+- New branch: `feature/finance-workspace-current-main-2026-12-01`.
+- Compared PR #80's 10 changed paths against current main. `credit-utilization.html` and its `script.js` logic are already present on current main and were deliberately not copied. Existing homepage content, main QA fixture and current site assets were retained where already current.
+- Ported the Finance Workspace page, JavaScript, CSS and product roadmap; added the homepage workspace promotion, sitemap route, and Lighthouse Mobile/Desktop URL entries.
+- JavaScript source inspection confirms `renderInsight()` now terminates the final conditional string assignment before updating `#insight-copy`; the old PR #80 syntax fix is carried forward, but not yet CI-certified.
+- Browser QA is based on current main's `tests/browser-qa.cjs`, preserving its up-to-date guide review-date fixtures rather than replacing it with the stale PR #80 test file. Added end-to-end checks for vault creation, income/budget/goal/debt flows, AES-GCM ciphertext-only persistence, lock/unlock restoration and 375px layout.
+- Validation so far: compared PR #80 against current main; inspected ported source and current test/Lighthouse configuration; verified prior PR #104 Pages deployment run #46662405528 completed successfully. No new Browser QA or Lighthouse run has yet been performed.
+- PR #105 opened: https://github.com/barsulkhan/USAJIO/pull/105.
+- Latest PR head at this handoff: `cf318682faf315a8c68d408cb12f61c47eda3ffc`; GitHub currently reports it mergeable.
+- Merge/deployment: not performed.
+- Follow-up: wait for Browser QA #267 and Lighthouse Mobile/Desktop #234, then inspect latest-head results and complete visual Browser QA; merge only after all required gates pass.
+
+
+#### Finance Workspace QA iteration — first run #262
+- Browser QA #262 failed at the new Finance Workspace test because `[name="description"]` matched the meta-description and transaction input. Existing calculator known-answer, privacy, prior workspace dashboard, responsive and keyboard checks had passed before the new test reached this locator.
+- Scoped the transaction description selector to `#entry-form [name="description"]`; added a source comment marking the `renderInsight()` statement boundary that carries forward the PR #80 syntax fix.
+- The failure is recorded, not counted as a pass. A new head commit triggers a fresh Browser QA and Lighthouse Mobile/Desktop run before any merge decision.
+
+
+#### Finance Workspace QA iteration — run #265
+- The second Browser QA run passed all existing suites and progressed through the workspace transaction entry, then failed because the test asserted the income metric immediately after the Save click. The UI's submit handler awaits encryption and IndexedDB persistence asynchronously.
+- Updated the fixture to wait up to 10 seconds for income/debt metric updates and to generate the transaction date from the browser's local calendar date, avoiding UTC/local-month boundary mismatch.
+- Await a fresh Browser QA and both Lighthouse variants for the new head before considering merge.
+
+
+#### Latest run handoff — 2026-12-01
+- PR #105 head: `cf318682faf315a8c68d408cb12f61c47eda3ffc`; open, mergeable at last check.
+- Browser QA run #267 is in progress.
+- Lighthouse performance audit run #234 is in progress with separate Desktop and Mobile jobs.
+- Earlier Browser QA runs #262 and #265 failed at the new test fixture (first selector ambiguity; then assertion timing after async encrypted save). Both causes were corrected and explicitly recorded; neither run is represented as passing.
+- Latest fixture uses `#entry-form [name="description"]`, browser-local date construction, and bounded waits for income/debt metric updates after asynchronous persistence.
+- Do not merge until all three checks pass on this latest head, then perform visual Browser QA and verify Pages deployment after merge.
+
+
+### 2026-12-02 — Finance Workspace Browser QA failure triage
+- Latest completed Browser QA run #268 (`46714954808`) failed in the new Finance Workspace transaction flow: the monthly income metric did not reach the expected $4,200 within the assertion window (test line 883). All earlier calculator, privacy, responsive, and monthly planner checks in that run passed.
+- Inspected the workflow log and exact test source. This is a functional QA failure, not a selector failure; the transaction assertion lacked diagnostic context. Updated the test to wait with the correct Playwright options signature and capture the metric, modal state, toast, form validity, transaction table, app visibility, and recent browser errors if the assertion fails.
+- Diagnostic commit: `2f96f722689159703a878c9f7011ef14e1fb667f`.
+- Fresh validation for that commit: Browser QA run #269 (`46715770082`), Lighthouse Mobile/Desktop run #236 (`46715769912`); at handoff both were still in progress. Do not reuse earlier-head results as validation for a newer commit.
+- PR #105 remains open and mergeable; no merge or deployment has been performed. Next: inspect run #269 failure diagnostics or success, then address the underlying behavior before proceeding to merge gates.
+
+
+### 2026-12-02 — Finance Workspace runtime defect fixed; fresh CI queued
+- Browser QA run #270 (46715875331) completed and exposed the actual runtime exception: ReferenceError: drawChart is not defined in openApp(). The workspace chart renderer is named renderChart(); the resize listener referenced a nonexistent function. The transaction had been saved (toast confirmed), but openApp() threw before the initial render completed, leaving the income metric at $0.00.
+- [x] Corrected the resize listener from drawChart to renderChart in finance-workspace.js.
+- Fix commit: 8164291499eee89d2da477abbe7640b450cdb349.
+- Fresh latest-head workflows automatically queued: Browser QA run #271 (46716948995) and Lighthouse Mobile/Desktop run #238 (46716948938) on head 8164291499eee89d2da477abbe7640b450cdb349.
+- Earlier Lighthouse Mobile and Desktop jobs for the prior head completed successfully, but are not substituted for the latest-head required gates.
+- [ ] Await and inspect all three latest-head checks; fix any further failures; complete visual browser review; merge only after all gates pass; verify Pages deployment and live route separately.
+- PR #105 remains open; no merge or deployment has been performed.
+
+
+### 2026-12-02 — Finance Workspace trust-navigation QA correction
+- Browser QA run #274 on head `3a50328e1890fef94ad3b7c678e2309397b18c82` passed the new encrypted-vault transaction flow, storage, lock/unlock and 375px responsive checks, then failed the site-wide trust-navigation audit because Finance Workspace lacked the six policy links.
+- [x] Added About, Contact, Privacy, Terms, Disclaimer and Editorial Policy links in a visible site-information footer outside the vault/app shell so the links remain available before and after vault unlock.
+- [x] Added responsive footer styling in `finance-workspace.css`.
+- Commits: HTML `5fb4a3e52b670ac73a22f161d01d49d2bd325a1f`; CSS `d76d85050a8b7f64dd6e1079f5395af7ba3fcd39`.
+- [ ] New latest-head Browser QA and Lighthouse Mobile/Desktop are required; no prior-head result is reused. No merge or deployment.
+
+
+### 2026-12-02 — Finance Workspace Lighthouse accessibility follow-up
+- [x] Reviewed Lighthouse output for PR #105 head `1897635cdf577be085f53a47a0b4e7ba3ac28190`: Mobile and Desktop Performance/Best Practices/SEO were strong; Finance Workspace Accessibility scored 94 on both form factors. The Lighthouse log did not expose individual failing audit IDs, so no single cause is claimed.
+- [x] Independently inspected text-color declarations in `finance-workspace.css` and calculated WCAG contrast ratios. Several muted/secondary text colors were below 4.5:1 on light surfaces (including `#9ba5b5`, `#9aa4b4`, `#8792a4`, `#77839a`, and low-contrast green/red/purple text accents).
+- [x] Darkened light-surface text tokens and accent text colors while preserving the light/dark card distinction; CSS commits `b4c3c6a30f5d5e49ac16ebab46c55844ecab3262` and `502432b31fa1f2ebdf2d705588eb6c9f9abef268`.
+- [ ] Fresh latest-head Browser QA and Lighthouse Mobile/Desktop must complete before deciding whether the contrast change improved the score. No result is assumed from the earlier head.
