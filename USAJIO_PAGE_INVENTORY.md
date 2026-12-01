@@ -296,3 +296,12 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Debt-to-Income: inputs/aggregation, gross-income denominator, ratio rounding and educational-only thresholds checked; $2,300 / $6,000 = 38.3%. CFPB DTI source verified.
 - Emergency Fund: goal, gap and no-interest contribution timeline checked; example recomputes to 66 months. CFPB, FDIC and NCUA references verified.
 - All four pages now show Last reviewed: December 2, 2026. Source inspection only; live browser/visual QA remains pending.
+
+
+## Phase 3 calculator audit update — 2026-12-02
+The following four calculator pages have now received a source/code audit against the current implementation and an independent worked-example recomputation on the PR #106 branch:
+- Auto Loan Calculator — fixed-rate monthly amortization, extra-payment payoff loop, amount financed, display-only currency selection; example: $553.11 payment / $5,186.81 interest / $33,186.81 total.
+- Mortgage Calculator — down-payment principal, P&I amortization, annual tax and insurance monthly allocation, HOA addition and explicit PMI/MIP/ownership-cost exclusions; example monthly total $2,269.79.
+- Loan Calculator — cent-rounded amortization schedule, extra principal, final payment and CSV/print assumptions; example $1,880.67 interest, or $1,626.43 with $25 extra monthly.
+- Paycheck Calculator — 2026 IRS Publication 15-T annual percentage method schedules and W-4 adjustments, SSA wage base and employee FICA rates; example gross $2,000 biweekly, Social Security $124 and Medicare $29.
+Visible review dates refreshed to December 2, 2026 after review. These are source/code checks, not live visual QA or external lender/payroll certification.
