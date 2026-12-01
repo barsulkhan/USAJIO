@@ -313,3 +313,10 @@ Visible review dates refreshed to December 2, 2026 after review. These are sourc
 - Mortgage Refinance — verified payment schedules, break-even and net-interest-savings calculations; default $6,000-cost example break-even 34 months and modeled net savings $47,033.43.
 - Student Loan Payoff — verified fixed-payment monthly-interest model and federal-loan daily-accrual caveat; default example 106 months and $6,567.46 interest.
 - Refreshed visible review dates to December 2, 2026. The Debt Payoff default inputs were corrected to match the published example. Source/code audit is not live visual QA or lender/servicer certification.
+
+
+## Phase 3 calculator audit update — 2026-12-02 (batch 5)
+- Rent vs. Buy — verified monthly mortgage amortization, rent/home growth, ownership costs, sale proceeds, break-even year and exclusions. Default seven-year scenario matches: $203,969 rent cost, $173,783 buyer net cost, $119,817 estimated sale proceeds, break-even year 5.
+- Savings Goal — verified no-interest monthly contribution formula and zero-gap handling; $5,000 target, $500 saved, 18 months = $250/month.
+- Net Worth — verified assets-minus-liabilities aggregation and anti-double-counting caveats; $313,000 assets − $215,000 liabilities = $98,000.
+- Refreshed the three visible review dates to December 2, 2026. Source/code and arithmetic checks do not replace live visual QA.
