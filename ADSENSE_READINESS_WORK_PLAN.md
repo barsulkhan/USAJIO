@@ -417,3 +417,9 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Added current Federal Student Aid SAVE borrower transition FAQs and IDR FAQs; refreshed review date to December 1, 2026.
 - [x] Recounted the guide at approximately 1,279 visible main words.
 - [ ] Recheck this fast-changing federal program information at each content review; borrowers must verify eligibility and deadlines in their own StudentAid.gov Dashboard and with their servicer.
+
+
+#### IRS 2027 retirement-limit refresh
+
+- [x] Updated the Retirement Planning Guide with the IRS-announced $25,500 employee 401(k) elective-deferral limit for 2027, up from $24,500 for 2026; retained catch-up and plan-specific caveats.
+- [x] Added the November 12, 2026 IRS announcement link and refreshed the inventory count.
