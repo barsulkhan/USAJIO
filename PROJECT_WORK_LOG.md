@@ -828,3 +828,6 @@ For every future task, append:
 - [x] Source evidence: Federal Student Aid SAVE FAQ (published October 2026) and IDR FAQ (published August 2026), checked December 2, 2026; IRS 2027 retirement limit remains $25,500 per IR-2026-136 and Notice 2026-66.
 - [ ] Browser QA, latest-head Lighthouse Mobile/Desktop, visual review, merge and Pages deployment remain pending for this separate content PR.
 - No calculator logic changed. No AdSense application or approval claim.
+
+
+- [x] Added current 2027 retirement-plan catch-up limits to Retirement Savings Calculator: $8,500 generally for eligible participants age 50+ in most 401(k), 403(b) and governmental 457 plans; $11,750 for eligible ages 60–63. Clarified these are additional to the regular $25,500 elective-deferral limit and remain subject to plan terms/eligibility. Updated review date to December 2, 2026. IRS IR-2026-136 checked.
