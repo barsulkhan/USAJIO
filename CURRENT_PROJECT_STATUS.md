@@ -347,3 +347,9 @@
 - Found and corrected a Debt Payoff default APR mismatch: the $2,500 debt is now 12% and the $5,000 debt 24%, aligning the default form with the worked example. Snowball/Avalanche example now reproduces 38 months/$2,886.21 and 37 months/$2,548.22 respectively.
 - HELOC, refinance and student-loan examples independently recomputed and matched page copy. Four review dates refreshed to December 2, 2026.
 - These edits trigger new latest-head QA/Lighthouse runs; do not use prior-head passes as release evidence. Keep PRs unmerged until gates pass.
+
+
+## 2026-12-02 — remaining calculator content audit
+- Completed Phase 3 audit batch 5 on PR #106: Rent vs. Buy, Savings Goal and Net Worth. Independently recomputed the published examples; all matched implementation and copy.
+- Refreshed the three visible review dates to December 2, 2026. All calculator pages in the current inventory have now received a source/code audit pass across the documented batches; this is not live visual certification.
+- The Debt Payoff sample-input mismatch correction and batches 3–5 require latest-head Browser QA and Lighthouse Mobile/Desktop before merge.
