@@ -270,3 +270,9 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Added explicit account-specific eligibility/servicer confirmation caveats and updated review date to December 2, 2026.
 - Source references: https://studentaid.gov/articles/faqs-idr-plan/ and https://studentaid.gov/articles/save/ (checked December 2, 2026).
 - Source-level word count estimate after update: 1456; not an AdSense word-count target. Browser QA, Lighthouse, visual review, merge and deployment are pending.
+
+
+### Retirement Savings Calculator — 2027 contribution-limit refresh (2026-12-02)
+- Added the 2027 age-50+ catch-up limit of $8,500 for most 401(k), 403(b) and governmental 457 plans and the higher $11,750 limit for eligible participants ages 60–63. Clarifies these amounts are additional to the regular $25,500 elective-deferral limit, subject to plan terms and eligibility.
+- Updated review date to December 2, 2026; official source: IRS IR-2026-136 and Notice 2026-66.
+- Browser QA and Lighthouse Mobile/Desktop pending on PR #106's latest head; no deployment claimed.
