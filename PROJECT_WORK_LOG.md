@@ -744,3 +744,39 @@ For every future task, append:
 - [ ] PR #100 Browser QA and mobile/desktop Lighthouse pending; do not merge until latest-head checks pass.
 - [ ] Next audit queue: Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan, Mortgage, Savings Goal, Mortgage Refinance, Paycheck and HELOC. Review content quality and calculation/source accuracy; do not pad pages to a word target.
 - No live visual QA claim and no AdSense approval claim.
+
+
+### 2026-12-01 — PR #100 merged; PR #101 eight-page calculator batch
+
+- [x] Merged PR #100 as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`.
+- [x] Latest-head Browser QA #46571931453 passed; Lighthouse mobile/desktop #46571931455 passed.
+- [ ] GitHub Pages deployment for PR #100 is pending verification.
+- [x] Updated `rent-vs-buy.html`, `finance-dashboard.html`, `monthly-budget.html` and `cash-flow-planner.html` with formula-matched examples, privacy/forecast explanations and CFPB sources.
+- [x] Opened PR #101 with eight further calculator/tool page expansions:
+  - Loan Calculator: $10,000 at 7% for five years; $25 extra per month reduces modeled term from 60 to 53 months and interest from $1,880.67 to $1,626.43.
+  - Debt Payoff: $2,500 at 12% plus $5,000 at 24%, $275 total monthly budget; snowball 38 months / $2,886.21 interest vs avalanche 37 months / $2,548.22.
+  - Student Loan Payoff: $25,000 at 5.5% with $300 payment; 106 months / $6,567.46 modeled interest, with daily-interest and federal/private limitations.
+  - Auto Loan: $28,000 at 6.9% for 60 months; $553.11 payment, $5,186.81 interest and $33,186.81 total payments.
+  - Mortgage: $350,000 price, 20% down, 6.5% over 30 years; $1,769.79 principal/interest plus $350 tax and $150 insurance = $2,269.79 modeled monthly total.
+  - Savings Goal: $5,000 target less $500 saved over 18 months = $250 monthly.
+  - Mortgage Refinance: $280,000 at 7.25% vs 6.25%, 25 years and $6,000 costs; $176.79 monthly reduction, 34-month payment break-even and $47,033.43 simplified net interest savings.
+  - Paycheck: $52,000 salary paid biweekly = $2,000 gross; employee Social Security $124 and Medicare $29 before federal income-tax withholding and any other deductions.
+- [x] Recounted these eight pages: approximately 760–1,089 visible main-content words after expansion.
+- [ ] Latest-head Browser QA and Lighthouse mobile/desktop for PR #101 remain pending.
+- No calculator logic changed. No live visual QA or AdSense approval claim.
+
+
+### 2026-12-01 — Federal Student Aid repayment rule refresh
+
+- [x] Rechecked Student Loan Guide against current Federal Student Aid SAVE borrower FAQs and IDR FAQs (published/updated October 2026).
+- [x] Expanded section 3 with current plan eligibility distinctions for pre-/post-July 1, 2026 disbursements, Tiered Standard, RAP, Parent PLUS exclusions, IBR/ICR/PAYE eligibility, ICR/PAYE sunset by July 1, 2028 and SAVE transition notice deadlines.
+- [x] Added current FSA primary-source links and updated review date to December 1, 2026.
+- [x] Recounted Student Loan Guide at ~1,279 visible main words.
+- [ ] Re-run PR #101 Browser QA and Lighthouse on latest head; guide update is included in PR #101 and remains unmerged.
+
+
+### 2026-12-01 — Retirement Planning Guide 2027 IRS limit update
+
+- [x] Added the IRS-announced 2027 employee 401(k) elective-deferral limit of $25,500, up from $24,500 in 2026, with catch-up and plan-specific caveats.
+- [x] Added direct IRS announcement link and updated page inventory count to ~485 visible main words.
+- [ ] Included in PR #101; latest-head Browser QA and Lighthouse must pass before merge.

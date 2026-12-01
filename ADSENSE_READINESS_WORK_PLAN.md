@@ -392,3 +392,34 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Checked examples against current JavaScript formulas and local-storage/export behavior; no calculation code changed.
 - [ ] Browser QA and Lighthouse mobile/desktop must pass on the latest PR head.
 - [ ] After merge, continue the remaining calculator/tool code-and-source audits: Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan, Mortgage, Savings Goal, Mortgage Refinance, Paycheck and HELOC.
+
+
+### PR #100 merged — housing and budgeting tools (2026-12-01)
+
+- [x] Merged PR #100 as `5d0d6380e42ef80a82fbe8454720af91a2db0b67`.
+- [x] Latest-head Browser QA #46571931453 passed.
+- [x] Lighthouse mobile/desktop #46571931455 passed.
+- [ ] Verify GitHub Pages deployment for the PR #100 merge SHA before marking deploy complete.
+
+### PR #101 — eight further calculators
+
+- [x] Opened PR #101: https://github.com/barsulkhan/USAJIO/pull/101.
+- [x] Added worked examples and caveats to Loan Calculator, Debt Payoff, Student Loan Payoff, Auto Loan Calculator, Mortgage Calculator, Savings Goal, Mortgage Refinance and Paycheck Calculator.
+- [x] Independently checked examples against JavaScript and current official sources.
+- [ ] Browser QA and Lighthouse mobile/desktop pending on the latest PR #101 head.
+- [ ] After PR #101, the only calculator/tool page without a new expansion is the already substantial HELOC calculator/guide; review source freshness and accuracy rather than padding.
+- [ ] Then review the nine guides and six trust/policy pages for source accuracy, disclosure completeness, navigation and contact route; do not add arbitrary filler.
+
+
+#### Federal Student Aid 2026 repayment-rule refresh
+
+- [x] Updated the Student Loan Guide with current official distinctions for pre-/post-July 1, 2026 disbursements, Tiered Standard, RAP, eligible legacy IDR plans, Parent PLUS exclusions, the ICR/PAYE sunset by July 1, 2028 and SAVE transition notices.
+- [x] Added current Federal Student Aid SAVE borrower transition FAQs and IDR FAQs; refreshed review date to December 1, 2026.
+- [x] Recounted the guide at approximately 1,279 visible main words.
+- [ ] Recheck this fast-changing federal program information at each content review; borrowers must verify eligibility and deadlines in their own StudentAid.gov Dashboard and with their servicer.
+
+
+#### IRS 2027 retirement-limit refresh
+
+- [x] Updated the Retirement Planning Guide with the IRS-announced $25,500 employee 401(k) elective-deferral limit for 2027, up from $24,500 for 2026; retained catch-up and plan-specific caveats.
+- [x] Added the November 12, 2026 IRS announcement link and refreshed the inventory count.
