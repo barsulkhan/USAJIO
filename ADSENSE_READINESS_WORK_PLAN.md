@@ -442,3 +442,5 @@ No AdSense application/review request has been submitted. This work does not gua
 - [x] Added employer-match example and IRS 2027 retirement limits/catch-up details.
 - [x] Aligned Student Loan Guide SAVE status wording with current Federal Student Aid FAQ.
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass before merge.
+
+- [x] HELOC Calculator: clarified that monthly fee is included in displayed phase payments, while upfront and annual fees appear only in the separate total-cost estimate; refreshed the visible-content count to ~1,703.
