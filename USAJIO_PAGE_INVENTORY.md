@@ -287,3 +287,11 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Browser QA #265 passed all existing suites and entered the workspace transaction flow, then failed at the immediate income-metric assertion after clicking Save.
 - The form handler performs asynchronous AES-GCM encryption and IndexedDB persistence; Playwright's click completion does not await that async event handler. Replaced immediate assertions with explicit bounded waits for the rendered income/debt metrics and made the test date use the browser's local calendar date.
 - This is a QA synchronization correction; the runtime flow is not yet marked passed until the rerun succeeds.
+
+
+### Finance Workspace latest validation handoff — 2026-12-01
+- PR: [#105](https://github.com/barsulkhan/USAJIO/pull/105), latest known head `cf318682faf315a8c68d408cb12f61c47eda3ffc`, currently open and reported mergeable.
+- Browser QA run #267: **in progress**.
+- Lighthouse Desktop and Mobile run #234: **both in progress**.
+- Previous QA runs #262 and #265 failed for documented fixture/timing issues; neither is counted as a pass. Latest run #267 includes the scoped description selector, local-date fixture and bounded waits for encrypted IndexedDB-backed UI updates.
+- Merge and deployment remain blocked until all three checks pass on the latest PR head and visual Browser QA is completed.
