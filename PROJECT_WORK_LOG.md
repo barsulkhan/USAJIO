@@ -648,3 +648,18 @@ For every future task, append:
 - PR #93 run #46489468423 failed after the Playwright callback fix, but the failure was a second independent test-maintenance issue: `tests/browser-qa.cjs` still expected the seven guide review dates to be 22 Nov 2026. The seven guides had been reviewed and updated to 1 Dec 2026.
 - PR #94 run #46489683557 hit the same stale assertion. Updated `expectedGuideReviewDate` in both PR branches: seven reviewed guides expect 1 Dec 2026, Student Loan remains 24 Nov 2026, and Cash-Flow Budget remains 22 Nov 2026.
 - New runs: PR #93 browser QA #46490065001; PR #94 browser QA #46490075337; PR #94 Lighthouse desktop/mobile #46490075182. These were in progress at log time; no pass/merge claim.
+
+
+
+### 2026-12-01 — CI passed; PR #93 and PR #94 merged
+- [x] Checked the three requested GitHub Actions runs:
+  - PR #93 Browser QA #46490065001 — completed, conclusion `success`, head `c8f4114cc7ceaf15626c36d8af41d1bbda0b2cfd`.
+  - PR #94 Browser QA #46490075337 — completed, conclusion `success`, head `65091b29b0776d45b5b64168c296fbcdacb3f2fa`.
+  - PR #94 Lighthouse #46490075182 — completed, conclusion `success`; both mobile and desktop jobs passed on the same PR #94 head.
+- [x] Verified the PR head check-runs before merging. PR #93 had the successful `browser-qa` check; PR #94 had successful `browser-qa`, `lighthouse (mobile)` and `lighthouse (desktop)` checks.
+- [x] Squash-merged PR #93 with expected head SHA. Merge commit: `898f62ed6f6b3a830dd6cf99a919ab001131116b`.
+- [x] Rechecked PR #94 head and its three successful checks after PR #93 changed main, then squash-merged with expected head SHA. Merge commit: `63c051d4e2a74be47d9d45ad0c7ac4fcb4776ee8`.
+- [x] Confirmed current `main` points to `63c051d4e2a74be47d9d45ad0c7ac4fcb4776ee8`.
+- [ ] Latest Pages deployment for that exact main commit is queued: run #46564188884. An earlier deployment for PR #93 merge commit #46564173330 was cancelled after PR #94 merged; wait for the latest run and verify its deployed build SHA.
+- [ ] Live browser/HTTP verification of the GitHub Pages content remains separate from workflow success and is not yet claimed.
+- Note: the supplied `USAJIO_new_chat_handoff.txt` was not present at the repository root (404). Used the repository's `RESUME_SYSTEM.md`, current status, work log, AdSense plan and Issue #85 as the durable handoff sources; no prior completed work was repeated.
