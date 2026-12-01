@@ -122,7 +122,7 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `debt-payoff-guide.html` | 514 | Guide | Check payoff comparison and hardship guidance |
 | `emergency-fund-guide.html` | 722 | Guide | PR #97 merged and deployed; added variable-income, transfer-safety and insured-account guidance |
 | `mortgage-basics-guide.html` | 476 | Guide | Check complete housing-cost and Loan Estimate comparison examples |
-| `retirement-planning-guide.html` | 471 | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
+| `retirement-planning-guide.html` | 485* | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
 | `student-loan-guide.html` | 1,279* | Guide | Updated with current RAP/Tiered Standard, July 2026 disbursement and SAVE transition details from Federal Student Aid |
 | `auto-loan-calculator.html` | 786* | Calculator | Explain amount financed, APR, term and cost assumptions |
 | `cash-flow-planner.html` | 796* | Planner | Expanded with timing example, safety-buffer interpretation and forecast limitations |
@@ -206,3 +206,9 @@ This recount was run against the current repository sources on 1 December 2026. 
 - Added the October 2026 Federal Student Aid SAVE borrower FAQs and current IDR FAQs as primary sources.
 - Updated the review date to December 1, 2026. Approximate visible main content is now 1,279 words.
 - This is a high-change policy area; recheck official FSA guidance before any future annual review or before giving borrower-specific eligibility information.
+
+
+### Retirement Planning Guide — 2027 IRS limit refresh
+
+- Updated the US 401(k) limit note: $24,500 for 2026 and $25,500 for 2027, with catch-up/plan-specific caveats and a direct IRS announcement link.
+- Current visible main-content count: approximately 485 words.
