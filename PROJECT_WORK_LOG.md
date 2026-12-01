@@ -808,3 +808,13 @@ For every future task, append:
 - No calculator logic changed; no live visual QA or AdSense approval claim.
 
 - [x] HELOC Calculator: clarified payment-output fee inclusion: entered monthly fee is included in the displayed phase payment; upfront and annual fees are included in the separate total-cost estimate, not spread into monthly installments. Recounted page at ~1,703 visible main words.
+
+
+### 2026-12-01 — Session close / verified handoff
+- [x] Confirmed PR #104 merge commit: `f1862e6a7087733e78503183d0810e60069696c8`.
+- [x] Confirmed latest-head Browser QA, Lighthouse Mobile and Lighthouse Desktop passed for PR #104.
+- [x] Confirmed GitHub Pages deployment run #46662405528 completed with conclusion `success` for main SHA `f1862e6a7087733e78503183d0810e60069696c8`.
+- [x] Updated the page inventory with current completed/pending status and exact next task.
+- [ ] Finance Workspace remains pending: PR #80 is stale/unmergeable; syntax fix commit `5f1375dbec640536b998c7e2fa579d089289be24` has no verified CI. Port selectively to a fresh branch from current main, fix stale test fixtures, and require Browser QA + Lighthouse Mobile + Lighthouse Desktop before merge.
+- [ ] Owner actions remain: decide a real public contact route and maintainer/editor identity; purchase/connect custom domain before sitemap migration; create/use a separate USAJIO GA4 property; review and approve AdSense submission only after full preflight.
+- Next task: inspect PR #80 changed files against current main, then create a clean Finance Workspace PR.
