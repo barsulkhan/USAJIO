@@ -115,14 +115,14 @@ This recount was run against the current repository sources on 1 December 2026. 
 | `terms.html` | 237 | Trust | Review completeness and consistency |
 | `disclaimer.html` | 515 | Trust | Recheck scope and all product disclaimers |
 | `editorial.html` | 446 | Trust | Ensure stated review process is actually followed |
-| `auto-financing-guide.html` | 443 | Guide | Add deeper offer-comparison/contract scenarios only where they add distinct value |
-| `budgeting-guide.html` | 561 | Guide | Add irregular-income and plan-vs-actual case if not duplicative |
+| `auto-financing-guide.html` | 593 | Guide | Add deeper offer-comparison/contract scenarios only where they add distinct value |
+| `budgeting-guide.html` | 648 | Guide | Add irregular-income and plan-vs-actual case if not duplicative |
 | `cash-flow-budget-guide.html` | 1,009 | Guide | Stronger depth; fact-check every example and source |
 | `credit-score-guide.html` | 632 | Guide | Verify model caveats, report review and dispute steps |
 | `debt-payoff-guide.html` | 514 | Guide | Check payoff comparison and hardship guidance |
 | `emergency-fund-guide.html` | 722 | Guide | PR #97 merged and deployed; added variable-income, transfer-safety and insured-account guidance |
-| `mortgage-basics-guide.html` | 476 | Guide | Check complete housing-cost and Loan Estimate comparison examples |
-| `retirement-planning-guide.html` | 485* | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
+| `mortgage-basics-guide.html` | 630 | Guide | Check complete housing-cost and Loan Estimate comparison examples |
+| `retirement-planning-guide.html` | 642 | Guide | Verify assumptions, risk, fees, inflation and current IRS limits |
 | `student-loan-guide.html` | 1,279* | Guide | Updated with current RAP/Tiered Standard, July 2026 disbursement and SAVE transition details from Federal Student Aid |
 | `auto-loan-calculator.html` | 786* | Calculator | Explain amount financed, APR, term and cost assumptions |
 | `cash-flow-planner.html` | 796* | Planner | Expanded with timing example, safety-buffer interpretation and forecast limitations |
@@ -157,7 +157,7 @@ This recount was run against the current repository sources on 1 December 2026. 
 - Public page groups remain: 1 homepage, 9 guides, 23 calculators/planners/tools and 6 trust/policy pages.
 - After the current branch's expansions, the remaining pages under approximately 300 extracted main words include `contact.html` (207) and `terms.html` (237). These are trust pages, so do not inflate them with article copy; review whether their disclosures, navigation and contact route are complete. Other remaining tool pages should be prioritized by missing functionality explanation and usefulness, not just count.
 - The twenty-two calculator/tool pages expanded across PRs #99–#101 measure approximately 463–1,089 words using the same extraction method. The Student Loan Guide was also updated with current 2026 federal repayment-plan details and now measures approximately 1,279 words. PRs #99 and #100 (14 pages) are merged to `main`; the eight pages in PR #101 are still pending. The only unexpanded calculator/tool page is `heloc-calculator.html` (1,374 words), which is already substantial and should receive accuracy/source-freshness review rather than padding. Counts marked with * were measured on review branches; 14 are merged and eight are pending PR #101.
-- Next content batch after PR #101: audit the HELOC calculator/guide for current source freshness and calculation assumptions, then conduct a page-by-page accuracy/source/internal-link review of all nine guides and six trust/policy pages. Do not pad the already substantial HELOC page or trust pages; only make changes where a specific reader-facing gap is found.
+- PR #102 is reviewing the HELOC example and updated complete inventory. The next guide batch adds targeted depth to Auto Financing, Budgeting, Mortgage Basics and Retirement Planning; the remaining guides receive source/accuracy review, not arbitrary padding.
 - For each tool page, add only the most useful missing elements: plain-language input definitions, calculation method, worked example checked against the actual JavaScript, interpretation, edge cases/limitations, authoritative sources where claims need support, and contextual internal links.
 - Trust pages are not to be inflated to arbitrary article lengths. Their job is accurate disclosure, contactability, transparency and navigation.
 - Guides should be evaluated for topic completeness and distinctiveness, not forced to a fixed word count. Where a guide already answers its reader's question comprehensively, preserve it rather than padding.
@@ -212,3 +212,12 @@ This recount was run against the current repository sources on 1 December 2026. 
 
 - Updated the US 401(k) limit note: $24,500 for 2026 and $25,500 for 2027, with catch-up/plan-specific caveats and a direct IRS announcement link.
 - Current visible main-content count: approximately 485 words.
+
+
+### PR #103 — Four guide improvements based on reader gaps (2026-12-01)
+
+- `auto-financing-guide.html` (593 words): added a worked negative-equity trade-in example ($18,000 payoff vs $15,000 trade-in value = $3,000 negative equity) and linked CFPB guidance on rolling an old balance into a new loan.
+- `budgeting-guide.html` (648 words): replaced a repetitive second monthly-budget example with a practical variable-income example, using four months of pay and showing how to allocate a stronger-month surplus without making fixed commitments based on peak income.
+- `mortgage-basics-guide.html` (630 words): added a full monthly housing-cost example including property tax, insurance, mortgage insurance and HOA; clarified the CFPB five-year Loan Estimate comparison.
+- `retirement-planning-guide.html` (642 words): added an employer-match worked example and 2027 IRA/401(k) limits, including catch-up limits and eligibility caveats, with current IRS source.
+- These changes are on a review branch and are not yet live. They add practical guidance rather than text for its own sake.
