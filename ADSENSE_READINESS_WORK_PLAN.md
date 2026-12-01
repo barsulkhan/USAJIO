@@ -423,3 +423,14 @@ No AdSense application/review request has been submitted. This work does not gua
 
 - [x] Updated the Retirement Planning Guide with the IRS-announced $25,500 employee 401(k) elective-deferral limit for 2027, up from $24,500 for 2026; retained catch-up and plan-specific caveats.
 - [x] Added the November 12, 2026 IRS announcement link and refreshed the inventory count.
+
+
+### 2026-12-01 — PR #103: targeted guide content improvements
+
+- [x] Auto Financing Guide: added negative-equity trade-in example and CFPB primary-source link.
+- [x] Budgeting Guide: replaced repetitive example with a practical variable-income month and surplus-allocation scenario.
+- [x] Mortgage Basics Guide: added an all-in monthly housing-cost example and CFPB five-year Loan Estimate comparison method.
+- [x] Retirement Planning Guide: added employer-match example and IRS 2027 IRA/401(k) limits/catch-up details.
+- [x] Recounted the four pages at approximately 593, 648, 630 and 642 visible main words respectively.
+- [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass before merge.
+- [ ] Continue the remaining five guide pages with source/accuracy/link checks; expand only where a specific reader need is not yet covered.
