@@ -288,3 +288,11 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Removed unsupported “Trusted Personal Finance Hub” and “Reliable & Accurate” claims from the homepage hero.
 - Replaced with “Practical Personal Finance Tools & Guides”, “Clear Assumptions & Limits” and “Plain-Language Education”, which describe the actual site offering without implying independent certification or guaranteed accuracy.
 - Browser QA test fixture was also aligned to the Student Loan Guide's December 2, 2026 review date.
+
+
+### Calculator source audit batch 2 — 2026-12-02
+- Credit Card Payoff: formula/guardrails and worked example checked against `script.js`; example recomputes to 31 months, $1,634.71 interest, $6,134.71 total. CFPB card-interest source links verified.
+- Compound Interest: equivalent monthly-rate formula and month-end deposits checked; example recomputes to $17,175.24. SEC Investor.gov references verified.
+- Debt-to-Income: inputs/aggregation, gross-income denominator, ratio rounding and educational-only thresholds checked; $2,300 / $6,000 = 38.3%. CFPB DTI source verified.
+- Emergency Fund: goal, gap and no-interest contribution timeline checked; example recomputes to 66 months. CFPB, FDIC and NCUA references verified.
+- All four pages now show Last reviewed: December 2, 2026. Source inspection only; live browser/visual QA remains pending.
