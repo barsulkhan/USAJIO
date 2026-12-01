@@ -698,3 +698,33 @@ For every future task, append:
 - [x] PR #95 merged (squash) as `214fbcdebae6e5400166d4bfbf3a1a6ca9b7f334`.
 - [x] Changes are editorial deduplication/clarification across auto-financing, credit-score, emergency-fund, mortgage and retirement guides; no calculator logic changed.
 - [ ] Pages run #46568776639 is queued for the merge commit. Verify it completes successfully and then inspect live URLs.
+
+
+### 2026-12-01 — Fresh content recount and first five calculator-page expansions (QA pending)
+
+- Recounted all 40 HTML files on current main using approximate visible text within `<main>`, excluding scripts, styles, header, navigation and footer. Reconciled 39 public HTML files plus one Search Console verification file; `index.html` canonicalizes to the root, leaving 38 canonical public URLs.
+- Added the fresh page-by-page count, editorial signals and remaining improvement order to `USAJIO_PAGE_INVENTORY.md` on the content branch. Counts are triage indicators, not a target or Google/AdSense threshold. The count method includes tool form labels, controls, disclaimers and other text in `<main>`.
+- Research basis: official AdSense Help says unique/relevant content and good user experience matter; Google Search Central explicitly says there is no preferred word count and recommends original, complete, trustworthy, accurate people-first content. References: https://support.google.com/adsense/answer/7299563 ; https://support.google.com/adsense/answer/81904 ; https://developers.google.com/search/docs/fundamentals/creating-helpful-content .
+- Expanded five calculator pages on branch `content/page-depth-audit-and-calculator-expansion-2026-12-01`:
+  - `credit-card-payoff.html`: added a checked $4,500 / 24.99% APR / $200 monthly-payment example (about 31 months, $1,634.71 modeled interest), daily-balance caveat, exclusions and CFPB sources.
+  - `compound-interest.html`: added a checked $1,000 initial + $100 month-end for 10 years at hypothetical 5% monthly compounding example (about $17,175.24 future value, $13,000 contributions, $4,175.24 modeled growth), input interpretation, inflation/risk caveats and SEC Investor.gov sources.
+  - `debt-to-income.html`: added a $2,300 monthly debt / $6,000 gross income example (38.3%), included/excluded expense explanation, lender-specific caveat and CFPB source.
+  - `emergency-fund.html`: added a $1,800 × 6-month target ($10,800), $1,000 current reserve, $9,800 gap and 66-month/$150 monthly illustration; variable-income, transfer-safety, access and insured-deposit guidance with CFPB/FDIC/NCUA sources.
+  - `net-worth-calculator.html`: added a $313,000 assets − $215,000 liabilities = $98,000 example, valuation-date and double-counting checklist, illiquidity caveat and SEC/FDIC sources.
+- Re-read the corresponding `script.js` handlers to ensure the examples describe the implemented assumptions (monthly APR/12 model, month-end contributions and compounding conversion, DTI formula, emergency fund no-interest timeline and net-worth sum).
+- Recomputed the five examples independently. Fresh branch counts after additions: Credit Card Payoff 464, Compound Interest 463, DTI 511, Emergency Fund 544 and Net Worth 536 approximate visible main words.
+- [ ] Browser QA and Lighthouse mobile/desktop pending; PR not yet opened at this log point. Do not merge or deploy before checks pass.
+- [ ] Next calculator content batch: Credit Utilization, Credit Card Minimum Payment, Retirement Calculator, Rent Affordability and Monthly Spending Planner; then Rent vs Buy, Finance Dashboard, Monthly Budget and Cash-Flow Planner.
+- No AdSense review request, no claim of approval, no calculator logic changes and no production deployment made in this batch.
+
+
+### 2026-12-01 — Second calculator/tool expansion added to PR #99 (QA pending)
+
+- Expanded `credit-utilization.html`: $2,000 combined balance / $12,000 total limits = 16.7%; at a 10% comparison target, modeled paydown is $800. Added per-card/aggregate explanation, timing and scoring-model caveats, and CFPB links.
+- Expanded `credit-card-minimum-payment.html`: $5,000 balance, 24% APR, 3% of interest-inclusive balance, $25 floor. First payment is $153; under monthly APR/12 and cent-rounding assumptions, payoff is 224 months, modeled interest $8,414.02, total paid $13,414.02. Added CFPB report/statement sources and issuer-variation limitations.
+- Expanded `retirement-calculator.html`: default $25,000 balance + $500 month-end monthly contribution for 25 years at hypothetical 6% gives ~$445,441 nominal, $175,000 total contributions and ~$270,441 modeled growth; 3% inflation produces ~$212,745 today's-dollar estimate. Clarified the simplified employer-match percentage and added IRS 2026/2027 contribution-limit sources.
+- Expanded `rent-affordability.html`: with sample values, cash available for rent/utilities is $2,400, cash-flow rent limit after $200 utilities is $2,200, 30% gross-income guideline is $1,800, and suggested rent is the lower $1,800; about $400 remains after listed costs and rent.
+- Expanded `monthly-spending-planner.html`: added workflow, example separating $900 net cash flow from $300 budget remaining, localStorage data/privacy explanation, CSV/JSON backup behavior and month-end reconciliation checklist.
+- Checked the five pages against the current JavaScript implementations and relevant official sources (CFPB, SEC/Investor.gov, IRS, FDIC/NCUA as applicable). No application logic changed.
+- Updated `USAJIO_PAGE_INVENTORY.md`, `ADSENSE_READINESS_WORK_PLAN.md` and this work log on the same review branch. Latest page counts: Credit Utilization 595; Credit Card Minimum Payment 639; Retirement Calculator 731; Rent Affordability 578; Monthly Spending Planner 867 approximate visible main words.
+- [ ] Latest-head Browser QA and Lighthouse mobile/desktop remain pending; do not merge until all pass.
