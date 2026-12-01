@@ -780,3 +780,17 @@ For every future task, append:
 - [x] Added the IRS-announced 2027 employee 401(k) elective-deferral limit of $25,500, up from $24,500 in 2026, with catch-up and plan-specific caveats.
 - [x] Added direct IRS announcement link and updated page inventory count to ~485 visible main words.
 - [ ] Included in PR #101; latest-head Browser QA and Lighthouse must pass before merge.
+
+
+### 2026-12-01 — PR #101 merged; HELOC and full inventory review
+
+- [x] Confirmed PR #101 merge commit `93fff80a19b10605e335735aa2a237b389e520b6`.
+- [x] Latest-head Browser QA #46573641499 passed.
+- [x] Latest-head Lighthouse Mobile/Desktop #46573641479 passed.
+- [x] GitHub Pages deployment #46575086227 completed successfully.
+- [x] Audited `heloc-calculator.html` formula and fee assumptions; page already had substantial risk, comparison, FAQ and source content, so added one default scenario instead of filler.
+- [x] Added default example: $50,000 balance, 8.5% rate, 10-year interest-only draw and 20-year repayment; $354.17 draw payment, $433.91 repayment payment, $79.74 shock, $499.19 at hypothetical 10.5% repayment rate.
+- [x] Verified modeled interest/fees: $42,500 draw interest + $54,138.79 repayment interest + $3,750 fees = $100,388.79. Clarified fee-timing assumptions and corrected official CFPB September 2026 HELOC booklet URL.
+- [x] Recounted all 40 HTML files: 39 public pages and one verification file. Approximate visible main words are in `USAJIO_PAGE_INVENTORY.md`; counts exclude navigation/header/footer/scripts/styles.
+- [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop for PR #102 pending.
+- [ ] Next: review nine money guides and six trust/policy pages for source freshness, completeness, links and disclosures. No arbitrary word-count padding.
