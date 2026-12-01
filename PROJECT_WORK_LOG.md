@@ -673,3 +673,13 @@ For every future task, append:
 - [x] Re-fetched repository source for homepage, Finance Dashboard and all seven updated Money Guide pages; each exists on main and returned its current blob SHA.
 - [ ] Tried opening the public GitHub Pages homepage and changed routes, but the available web reader reported the URLs inaccessible. Do not interpret this as a site failure; separate live HTTP/browser verification remains unknown.
 - Deployment workflow evidence: https://github.com/barsulkhan/USAJIO/actions/runs/46564257880
+
+
+
+### 2026-12-01 — Money Guide content audit and PR #95
+- [x] Continued source/content review after PR #94. Checked five recently expanded guides and identified repeated examples that restated the same calculation without adding a new reader outcome.
+- [x] Opened PR #95 to consolidate repeated examples in Auto Financing, Credit Score, Emergency Fund, Mortgage Basics and Retirement Planning; retained unique numerical context, caveats and checklists. Removed a duplicate CFPB emergency-fund URL presented as two separate sources.
+- [x] Recomputed key illustrative figures independently: $25,000 at 7% APR gives $495.03/60 months and $426.23/72 months; $300,000 at 6.5%/30 years gives $1,896.20 monthly P&I; $200 monthly for 360 months at 5% nominal compounded monthly gives about $166,451.73.
+- [x] Cross-checked relevant CFPB auto-loan comparison and credit-report dispute guidance, and current Federal Student Aid guidance for 2026 repayment-plan dates/SAVE status.
+- [ ] PR #95 Browser QA run #221 is in progress; Lighthouse run #188 is queued. Await results before merge.
+- [ ] Public Pages workflow #46564802818 succeeded for main SHA `7f6c7c47136e934f722e24c6a71f94d9b644097b`; live URL visual/HTTP inspection still not available.
