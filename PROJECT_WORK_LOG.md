@@ -862,3 +862,13 @@ For every future task, append:
 - Diagnostic commit: `2f96f722689159703a878c9f7011ef14e1fb667f`.
 - Fresh validation for that commit: Browser QA run #269 (`46715770082`), Lighthouse Mobile/Desktop run #236 (`46715769912`); at handoff both were still in progress. Do not reuse earlier-head results as validation for a newer commit.
 - PR #105 remains open and mergeable; no merge or deployment has been performed. Next: inspect run #269 failure diagnostics or success, then address the underlying behavior before proceeding to merge gates.
+
+
+### 2026-12-02 — Finance Workspace runtime defect fixed; fresh CI queued
+- Browser QA run #270 (46715875331) completed and exposed the actual runtime exception: ReferenceError: drawChart is not defined in openApp(). The workspace chart renderer is named renderChart(); the resize listener referenced a nonexistent function. The transaction had been saved (toast confirmed), but openApp() threw before the initial render completed, leaving the income metric at $0.00.
+- [x] Corrected the resize listener from drawChart to renderChart in finance-workspace.js.
+- Fix commit: 8164291499eee89d2da477abbe7640b450cdb349.
+- Fresh latest-head workflows automatically queued: Browser QA run #271 (46716948995) and Lighthouse Mobile/Desktop run #238 (46716948938) on head 8164291499eee89d2da477abbe7640b450cdb349.
+- Earlier Lighthouse Mobile and Desktop jobs for the prior head completed successfully, but are not substituted for the latest-head required gates.
+- [ ] Await and inspect all three latest-head checks; fix any further failures; complete visual browser review; merge only after all gates pass; verify Pages deployment and live route separately.
+- PR #105 remains open; no merge or deployment has been performed.
