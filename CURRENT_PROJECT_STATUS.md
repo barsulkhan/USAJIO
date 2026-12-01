@@ -340,3 +340,10 @@
 - PR #106 content/quality: Browser QA passed on the prior latest head `a2f40b6a505b7a4bb185fdc8782607ce75b5122c`; Lighthouse Mobile/Desktop were in progress at last check. A new Phase 3 audit batch now refreshes Auto Loan, Mortgage, Loan and Paycheck Calculator review dates and project documentation; new latest-head CI must pass after these commits.
 - Audited and independently recomputed all four worked examples; formulas and visible limitations matched the implementation. Paycheck 2026 schedules matched IRS Publication 15-T and FICA parameters matched SSA.
 - Next: verify latest PR #106 CI, continue remaining unaudited calculator pages, and keep both PRs unmerged until their required release gates pass. No live deployment or AdSense submission is claimed.
+
+
+## 2026-12-02 — additional calculator audit and correction
+- Completed another Phase 3 batch on PR #106: Debt Payoff, HELOC, Mortgage Refinance and Student Loan Payoff.
+- Found and corrected a Debt Payoff default APR mismatch: the $2,500 debt is now 12% and the $5,000 debt 24%, aligning the default form with the worked example. Snowball/Avalanche example now reproduces 38 months/$2,886.21 and 37 months/$2,548.22 respectively.
+- HELOC, refinance and student-loan examples independently recomputed and matched page copy. Four review dates refreshed to December 2, 2026.
+- These edits trigger new latest-head QA/Lighthouse runs; do not use prior-head passes as release evidence. Keep PRs unmerged until gates pass.
