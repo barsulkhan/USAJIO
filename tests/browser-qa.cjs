@@ -54,7 +54,7 @@ const server = http.createServer((req,res) => {
     if(await page.locator('.guidance-card').count()!==2) throw new Error('Guidance seed catalog should contain two reviewed sources');
     if(await page.locator('.guidance-card:visible').count()!==2) throw new Error('Guidance should initially show both reviewed sources');
     await page.locator('#guidance-topic').selectOption('bills');
-    if(await page.locator('.guidance-card:visible').count()!==1) throw new Error('Bill timing matcher should return only the CFPB toolkit');
+    if(await page.locator('.guidance-card:visible').count()!==2) throw new Error('Bill/cash-flow topic should include both the CFPB toolkit and Federal Reserve household evidence');
     if(!(await page.locator('#guidance-match-status').innerText()).includes('bill timing')) throw new Error('Guidance matcher should explain the bill-topic match');
     await page.locator('#guidance-topic').selectOption('fraud');
     if(await page.locator('.guidance-card:visible').count()!==0 || await page.locator('#guidance-empty').isHidden()) throw new Error('Unmatched guidance topic should show an honest empty state');
