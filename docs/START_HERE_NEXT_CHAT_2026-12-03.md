@@ -29,9 +29,9 @@
 ### PR #107 — Public Guidance Center foundation
 - Open, Draft, not merged: https://github.com/barsulkhan/USAJIO/pull/107
 - Branch: `feat/public-guidance-action-center`
-- Latest observed head: `00f159545cf935f9713bf20cf25ede2f8cf9ee67`
-- Current change is documentation/planning, not a live feature.
-- Browser QA run https://github.com/barsulkhan/USAJIO/actions/runs/46955556275 and performance audit https://github.com/barsulkhan/USAJIO/actions/runs/46955556561 were in progress at the time of this handoff. Recheck exact head and results before any merge.
+- Latest observed head at first audit: `00f159545cf935f9713bf20cf25ede2f8cf9ee67`; subsequent handoff/test commits are on the same branch. Re-fetch current HEAD before continuing.
+- The branch now includes the first Public Guidance page (`guidance.html`), styles (`guidance.css`), deterministic topic matcher (`guidance.js`), homepage navigation/promo edits, browser QA additions, and the supporting specifications/research/handoff docs. It is still unmerged and therefore not part of the verified `main` deployment.
+- Browser QA run https://github.com/barsulkhan/USAJIO/actions/runs/46955556275 failed on a matcher assertion: the Federal Reserve SHED card is correctly tagged for bill/cash-flow context, but the test expected only the CFPB card. The test was updated to expect both reviewed sources; this is a test expectation correction, not a change to the matching logic. New runs for the handoff commit were in progress: Browser QA https://github.com/barsulkhan/USAJIO/actions/runs/46955742752 and performance audit https://github.com/barsulkhan/USAJIO/actions/runs/46955742457. Recheck current branch HEAD and exact run results before any merge.
 - The PR contains source policy, product requirements, MVP plan and tool-to-guidance mapping. The mapping explicitly preserves all existing calculators, planners and Cashflow Collision Radar; official guidance is a supporting, contextual evidence layer only.
 
 ## Repository audit — current product surface
