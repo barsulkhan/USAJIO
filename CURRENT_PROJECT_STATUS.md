@@ -1,14 +1,40 @@
 # USAJIO — বর্তমান কাজের অবস্থা ও পরবর্তী চ্যাট হ্যান্ডঅফ
-সর্বশেষ আপডেট: 2026-11-29
+সর্বশেষ আপডেট: 2026-12-02
 
-এই ফাইলটি নতুন চ্যাটে প্রথমে পড়তে হবে। বিস্তারিত ঐতিহাসিক কাজ, commit, validation ও source notes-এর জন্য `PROJECT_WORK_LOG.md` এবং অগ্রাধিকার/চেকলিস্টের জন্য Issue #85 পড়ুন। আগের কাজ পুনরায় করবেন না।
+## সর্বশেষ যাচাইকৃত হ্যান্ডঅফ — 2026-12-02
 
-## Repository
-- GitHub: https://github.com/barsulkhan/USAJIO
-- Live site: https://barsulkhan.github.io/USAJIO/
-- Roadmap: https://github.com/barsulkhan/USAJIO/issues/85
-- Work log: https://github.com/barsulkhan/USAJIO/blob/main/PROJECT_WORK_LOG.md
-- Previous handoff: https://github.com/barsulkhan/USAJIO/blob/main/NEXT_CHAT_HANDOFF.md
+**Main baseline:** PR #105 ও #106 main-এর `64800992ff7f28d0ef037dbe89851abfb48c5623` থেকে তৈরি। কোনোটিই এখনও merge হয়নি; production deployment পরিবর্তন করা হয়নি।
+
+### Open PRs and current gates
+
+- **Finance Workspace PR #105:** https://github.com/barsulkhan/USAJIO/pull/105
+  - Latest head: `0b18c7f1b8aefefa484036eefe01ce28908ae503`.
+  - Browser QA #290 passed on the contrast-adjusted code head `502432b31fa1f2ebdf2d705588eb6c9f9abef268`; latest-head Browser QA #291 is still in progress after a docs-only handoff update.
+  - Lighthouse Mobile/Desktop #257 (contrast-adjusted code head) and #258 (latest docs head) are still in progress.
+  - GitHub reports mergeable. **Do not merge yet:** rendered visual review of the PR branch is not completed. The current GitHub integration exposes source, logs and Lighthouse results but no rendered PR preview/screenshot capture. No Pages deployment has been performed.
+  - Fixes include the `renderChart()` resize callback, six-link visible site-information footer, and darker text/accent colors after Lighthouse Accessibility 94 indicated a contrast concern. Earlier Lighthouse on the pre-contrast head had Performance/Best Practices/SEO at 100 for the workspace route; Accessibility was 94.
+- **Finance content / AdSense quality PR #106:** https://github.com/barsulkhan/USAJIO/pull/106
+  - Latest head: `1d354a657defd97c1d5793715f7e0c2f7c2cfcb6`.
+  - Browser QA #288 passed. Lighthouse Mobile/Desktop #255 are still in progress.
+  - Content changes: Student Loan Guide now covers current IDR discharge tax treatment and the temporary 1-percentage-point federal autopay reduction; Retirement Calculator includes 2027 catch-up limits ($8,500 general age 50+, $11,750 eligible ages 60–63); homepage unsupported “Trusted” and “Reliable & Accurate” claims were replaced with factual wording.
+  - The stale Student Loan Guide review-date test fixture was updated to December 2, 2026. Work log, page inventory, AdSense plan and current-status handoff were refreshed on the branch.
+- **No merge, production deployment, AdSense submission or approval claim** for either PR.
+
+### AdSense / content-quality progress
+
+- Ten priority guide pages and six trust/policy pages have been source-structure reviewed. Sampled current official CFPB/FTC/Federal Student Aid/IRS destinations were opened; this is not a complete external-link crawl or live visual certification.
+- Formula/copy cross-check completed for Credit Utilization, Credit Card Minimum Payment, Retirement Savings, Rent Affordability, Monthly Spending Planner, Monthly Budget Planner, Weekly Cash Flow Planner and Finance Dashboard. No formula mismatch found in that batch.
+- Homepage unsupported trust/accuracy superlatives removed in PR #106.
+- Owner-dependent items remain: custom-domain purchase/connection; real public contact channel; truthful maintainer/editor identity; final AdSense submission decision. Do not invent or change these.
+- AdSense readiness is **not complete** and approval is not guaranteed.
+
+### Exact next actions
+
+1. Inspect PR #105 latest-head Browser QA #291 and Lighthouse #257/#258; fix any failures and inspect the contrast score changes.
+2. Keep PR #105 unmerged until rendered visual review is genuinely available; automated QA/Lighthouse are not substitutes for that review.
+3. Inspect PR #106 Lighthouse #255; Browser QA #288 already passed on the latest head. Fix any failure and rerun on newest head.
+4. After required gates pass, review each PR diff separately. For any merge, verify GitHub Pages deployment and public route before claiming production status.
+5. Continue remaining page-by-page content/source audits and complete AdSense preflight only after all phases and owner decisions are resolved.
 
 ## আজকের প্রধান কাজ — Paycheck Calculator MVP: MERGED
 - PR #91: https://github.com/barsulkhan/USAJIO/pull/91
@@ -307,3 +333,23 @@
 - [x] Lighthouse mobile + desktop passed: https://github.com/barsulkhan/USAJIO/actions/runs/46565046815
 - [x] Merge commit: `214fbcdebae6e5400166d4bfbf3a1a6ca9b7f334`.
 - [ ] Latest Pages run #46568776639 is queued for this exact main commit. Previous main deployment #46565116019 succeeded for SHA `c950b74e49f73f7e0f1378a5c8c22f41847ebbd4`, before PR #95. Verify the newer run before claiming this revision is deployed.
+
+
+## 2026-12-02 — latest calculator audit handoff
+- PR #105 Finance Workspace: latest-head Browser QA, Lighthouse Mobile and Lighthouse Desktop passed on `0b18c7f1b8aefefa484036eefe01ce28908ae503`. Still do not merge until a genuine rendered visual review is completed; current GitHub connector cannot provide a PR preview screenshot.
+- PR #106 content/quality: Browser QA passed on the prior latest head `a2f40b6a505b7a4bb185fdc8782607ce75b5122c`; Lighthouse Mobile/Desktop were in progress at last check. A new Phase 3 audit batch now refreshes Auto Loan, Mortgage, Loan and Paycheck Calculator review dates and project documentation; new latest-head CI must pass after these commits.
+- Audited and independently recomputed all four worked examples; formulas and visible limitations matched the implementation. Paycheck 2026 schedules matched IRS Publication 15-T and FICA parameters matched SSA.
+- Next: verify latest PR #106 CI, continue remaining unaudited calculator pages, and keep both PRs unmerged until their required release gates pass. No live deployment or AdSense submission is claimed.
+
+
+## 2026-12-02 — additional calculator audit and correction
+- Completed another Phase 3 batch on PR #106: Debt Payoff, HELOC, Mortgage Refinance and Student Loan Payoff.
+- Found and corrected a Debt Payoff default APR mismatch: the $2,500 debt is now 12% and the $5,000 debt 24%, aligning the default form with the worked example. Snowball/Avalanche example now reproduces 38 months/$2,886.21 and 37 months/$2,548.22 respectively.
+- HELOC, refinance and student-loan examples independently recomputed and matched page copy. Four review dates refreshed to December 2, 2026.
+- These edits trigger new latest-head QA/Lighthouse runs; do not use prior-head passes as release evidence. Keep PRs unmerged until gates pass.
+
+
+## 2026-12-02 — remaining calculator content audit
+- Completed Phase 3 audit batch 5 on PR #106: Rent vs. Buy, Savings Goal and Net Worth. Independently recomputed the published examples; all matched implementation and copy.
+- Refreshed the three visible review dates to December 2, 2026. All calculator pages in the current inventory have now received a source/code audit pass across the documented batches; this is not live visual certification.
+- The Debt Payoff sample-input mismatch correction and batches 3–5 require latest-head Browser QA and Lighthouse Mobile/Desktop before merge.

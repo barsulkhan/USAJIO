@@ -322,3 +322,61 @@ Resume with Finance Workspace: inspect current main and PR #80 changed-file list
 - Source contrast inspection found several muted/small text colors below WCAG 4.5:1 on light surfaces. Darkened muted and accent text colors in `finance-workspace.css`; preserved text on dark cards.
 - CSS commits: `b4c3c6a30f5d5e49ac16ebab46c55844ecab3262`, `502432b31fa1f2ebdf2d705588eb6c9f9abef268`.
 - Await fresh latest-head Browser QA and Lighthouse to assess the change; no new score/pass is claimed.
+
+
+### Student Loan Guide — current federal rule refresh (2026-12-02)
+- Added Federal Student Aid's current IDR discharge tax caveat: balances discharged on/after January 1, 2026 may be treated as federal taxable income and likely state taxable income; PSLF has different federal treatment. State rules vary.
+- Added the temporary federal autopay 1-percentage-point interest-rate reduction through June 30, 2028 for eligible borrowers enrolled by December 31, 2026 or already enrolled.
+- Added explicit account-specific eligibility/servicer confirmation caveats and updated review date to December 2, 2026.
+- Source references: https://studentaid.gov/articles/faqs-idr-plan/ and https://studentaid.gov/articles/save/ (checked December 2, 2026).
+- Source-level word count estimate after update: 1456; not an AdSense word-count target. Browser QA, Lighthouse, visual review, merge and deployment are pending.
+
+
+### Retirement Savings Calculator — 2027 contribution-limit refresh (2026-12-02)
+- Added the 2027 age-50+ catch-up limit of $8,500 for most 401(k), 403(b) and governmental 457 plans and the higher $11,750 limit for eligible participants ages 60–63. Clarifies these amounts are additional to the regular $25,500 elective-deferral limit, subject to plan terms and eligibility.
+- Updated review date to December 2, 2026; official source: IRS IR-2026-136 and Notice 2026-66.
+- Browser QA and Lighthouse Mobile/Desktop pending on PR #106's latest head; no deployment claimed.
+
+
+### Calculator/tool implementation cross-check — 2026-12-02
+- Audited the visible explanations and worked examples against the current source logic for Credit Utilization, Credit Card Minimum Payment, Retirement Savings, Rent Affordability, Monthly Spending Planner, Monthly Budget Planner, Weekly Cash Flow Planner and Finance Dashboard.
+- Verified formulas, rounding/guardrails, recurrence and timing assumptions, browser-local storage/backup behavior and stated exclusions. No formula/content discrepancy requiring edits was found in these pages during this pass, except the Retirement Calculator's current 2027 catch-up limit wording, updated in PR #106.
+- This is source inspection only; latest-head Browser QA/Lighthouse and live visual review are separate acceptance gates.
+
+
+### Homepage claims review — 2026-12-02
+- Removed unsupported “Trusted Personal Finance Hub” and “Reliable & Accurate” claims from the homepage hero.
+- Replaced with “Practical Personal Finance Tools & Guides”, “Clear Assumptions & Limits” and “Plain-Language Education”, which describe the actual site offering without implying independent certification or guaranteed accuracy.
+- Browser QA test fixture was also aligned to the Student Loan Guide's December 2, 2026 review date.
+
+
+### Calculator source audit batch 2 — 2026-12-02
+- Credit Card Payoff: formula/guardrails and worked example checked against `script.js`; example recomputes to 31 months, $1,634.71 interest, $6,134.71 total. CFPB card-interest source links verified.
+- Compound Interest: equivalent monthly-rate formula and month-end deposits checked; example recomputes to $17,175.24. SEC Investor.gov references verified.
+- Debt-to-Income: inputs/aggregation, gross-income denominator, ratio rounding and educational-only thresholds checked; $2,300 / $6,000 = 38.3%. CFPB DTI source verified.
+- Emergency Fund: goal, gap and no-interest contribution timeline checked; example recomputes to 66 months. CFPB, FDIC and NCUA references verified.
+- All four pages now show Last reviewed: December 2, 2026. Source inspection only; live browser/visual QA remains pending.
+
+
+## Phase 3 calculator audit update — 2026-12-02
+The following four calculator pages have now received a source/code audit against the current implementation and an independent worked-example recomputation on the PR #106 branch:
+- Auto Loan Calculator — fixed-rate monthly amortization, extra-payment payoff loop, amount financed, display-only currency selection; example: $553.11 payment / $5,186.81 interest / $33,186.81 total.
+- Mortgage Calculator — down-payment principal, P&I amortization, annual tax and insurance monthly allocation, HOA addition and explicit PMI/MIP/ownership-cost exclusions; example monthly total $2,269.79.
+- Loan Calculator — cent-rounded amortization schedule, extra principal, final payment and CSV/print assumptions; example $1,880.67 interest, or $1,626.43 with $25 extra monthly.
+- Paycheck Calculator — 2026 IRS Publication 15-T annual percentage method schedules and W-4 adjustments, SSA wage base and employee FICA rates; example gross $2,000 biweekly, Social Security $124 and Medicare $29.
+Visible review dates refreshed to December 2, 2026 after review. These are source/code checks, not live visual QA or external lender/payroll certification.
+
+
+## Phase 3 calculator audit update — 2026-12-02 (batch 4)
+- Debt Payoff — checked single-debt and multi-debt payoff logic, minimum-payment handling, budget rollover and strategy ordering. Corrected reversed APR defaults so the live sample matches the worked example: $2,500 Personal loan at 12%, $5,000 Credit card A at 24%; Snowball 38 months/$2,886.21 interest; Avalanche 37 months/$2,548.22.
+- HELOC — verified draw/repayment payment logic, fee timing, stress scenario and CLTV estimate; default worked total $100,388.79 interest plus fees.
+- Mortgage Refinance — verified payment schedules, break-even and net-interest-savings calculations; default $6,000-cost example break-even 34 months and modeled net savings $47,033.43.
+- Student Loan Payoff — verified fixed-payment monthly-interest model and federal-loan daily-accrual caveat; default example 106 months and $6,567.46 interest.
+- Refreshed visible review dates to December 2, 2026. The Debt Payoff default inputs were corrected to match the published example. Source/code audit is not live visual QA or lender/servicer certification.
+
+
+## Phase 3 calculator audit update — 2026-12-02 (batch 5)
+- Rent vs. Buy — verified monthly mortgage amortization, rent/home growth, ownership costs, sale proceeds, break-even year and exclusions. Default seven-year scenario matches: $203,969 rent cost, $173,783 buyer net cost, $119,817 estimated sale proceeds, break-even year 5.
+- Savings Goal — verified no-interest monthly contribution formula and zero-gap handling; $5,000 target, $500 saved, 18 months = $250/month.
+- Net Worth — verified assets-minus-liabilities aggregation and anti-double-counting caveats; $313,000 assets − $215,000 liabilities = $98,000.
+- Refreshed the three visible review dates to December 2, 2026. Source/code and arithmetic checks do not replace live visual QA.
