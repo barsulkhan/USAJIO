@@ -176,7 +176,7 @@ At the end of each session report:
 
 ## Current next task
 
-Phase 0 inventory is complete. Continue Phase 1 with Editorial Policy, About, Financial Disclaimer and Terms, and resolve the owner decision on a dedicated email or functional contact form. Do not submit AdSense yet.
+Phase 2 and Phase 3 source audits are underway. Continue the remaining calculator/tool page-by-page review, then complete the site-wide source/link and live visual QA passes. Finance Workspace PR #105 and content/source refresh PR #106 must each pass latest-head Browser QA plus Lighthouse Mobile/Desktop before merge. Keep owner-dependent contact identity, custom-domain and AdSense submission decisions blocked for owner approval; do not submit AdSense yet.
 
 
 ### 2026-11-30 — Phase 1 trust-page review batch 2: Editorial, About, Disclaimer and Terms
@@ -444,3 +444,53 @@ No AdSense application/review request has been submitted. This work does not gua
 - [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass before merge.
 
 - [x] HELOC Calculator: clarified that monthly fee is included in displayed phase payments, while upfront and annual fees appear only in the separate total-cost estimate; refreshed the visible-content count to ~1,703.
+
+
+### 2026-12-02 — Phase 2 source freshness: Student Loan Guide follow-up
+- [x] Rechecked the Federal Student Aid SAVE and IDR FAQs against the current guide.
+- [x] Updated student-loan guide with the current tax treatment caveat for IDR discharges on/after January 1, 2026, distinguishing PSLF federal tax treatment and warning that state rules vary.
+- [x] Added the temporary 1-percentage-point federal autopay interest-rate reduction available to eligible borrowers enrolled by December 31, 2026 (or already enrolled), through June 30, 2028; directs readers to confirm account eligibility with servicer.
+- [x] Review date refreshed to December 2, 2026; word count tracked as a diagnostic only.
+- [ ] This content-only branch still requires Browser QA, Lighthouse Mobile/Desktop, visual review, merge and deployment verification.
+
+
+- [x] Retirement Calculator current-rule update: added the 2027 general catch-up limit ($8,500) and special age-60–63 catch-up limit ($11,750), in addition to the $25,500 regular elective-deferral limit; clarified eligibility/plan caveats and updated the review date. Checked against IRS IR-2026-136 and Notice 2026-66.
+
+
+### 2026-12-02 — Phase 3 calculator/tool audit batch
+- [x] Audited Credit Utilization, Credit Card Minimum Payment, Retirement Savings, Rent Affordability, Monthly Spending Planner, Monthly Budget Planner, Weekly Cash Flow Planner and Finance Dashboard copy against their current JavaScript implementations.
+- [x] Worked examples, calculation descriptions, storage/backup behavior and stated limitations matched the inspected code. No formula change was needed.
+- [x] Retirement Savings Calculator's 2027 catch-up contribution guidance was refreshed in PR #106.
+- [ ] Remaining calculator audits, live visual QA and current-head CI/deployment evidence remain open.
+
+
+- [x] Reviewed homepage hero trust/quality wording and replaced unsupported “Trusted” / “Reliable & Accurate” superlatives with factual descriptions of the tools, visible assumptions and plain-language educational content.
+
+
+- [x] Phase 3 source/code audit batch: Credit Card Payoff, Compound Interest, Debt-to-Income and Emergency Fund calculators checked against `script.js`; formulas, worked examples, limits, caveats and official source links matched.
+- [x] Independently recomputed worked examples: Credit Card Payoff (31 months; $1,634.71 interest; $6,134.71 total), Compound Interest ($17,175.24 future value), DTI (38.3%) and Emergency Fund (66 months).
+- [x] Refreshed the four reviewed dates to December 2, 2026 after substantive review.
+- [ ] Live browser visual review and latest-head CI/deployment remain separate gates.
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 3
+- [x] Auto Loan, Mortgage, Loan and Paycheck Calculator page copy/examples checked against current source code and official source material.
+- [x] Recomputed the four visible worked examples independently; all published rounded values matched the implemented calculation paths.
+- [x] Paycheck Calculator's 2026 federal withholding schedules cross-checked against IRS Publication 15-T (2026); Social Security wage base/rate cross-checked against SSA. State/local withholding remains explicitly excluded and must not be presented as zero.
+- [x] Refreshed the four page review dates and Paycheck tax-year source-review note to December 2, 2026.
+- [ ] Live visual QA, latest-head CI and deployment remain separate release gates. No AdSense application or approval claim.
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 4
+- [x] Debt Payoff, HELOC, Mortgage Refinance and Student Loan Payoff page copy and examples checked against implementation and authoritative source material.
+- [x] Recomputed the four worked examples. Corrected a real Debt Payoff default-input mismatch (the two APRs were reversed relative to the documented example) and rechecked Snowball/Avalanche outputs after correction.
+- [x] Verified HELOC fee timing and stress scenario, refinance break-even/full-term interest comparison, and Student Loan Payoff's simplified monthly-interest model and federal-plan exclusions.
+- [x] Refreshed the four visible review dates to December 2, 2026.
+- [ ] Latest-head Browser QA and Lighthouse Mobile/Desktop must pass after these changes; live visual QA and deployment remain separate gates.
+
+
+### 2026-12-02 — Phase 3 calculator audit batch 5
+- [x] Rent vs. Buy, Savings Goal and Net Worth pages checked against their current JavaScript implementations and visible assumptions.
+- [x] Recomputed all three worked examples; outputs match page copy and limitations are stated.
+- [x] Refreshed all three visible review dates to December 2, 2026.
+- [ ] Latest-head Browser QA/Lighthouse and live visual QA remain release gates.
