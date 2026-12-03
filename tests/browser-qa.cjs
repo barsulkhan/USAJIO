@@ -872,11 +872,13 @@ const server = http.createServer((req,res) => {
     await page.goto('http://127.0.0.1:4173/finance-workspace.html');
     await page.waitForLoadState('networkidle');
     await page.waitForFunction(()=>document.querySelector('#vault-pass')?.autocomplete==='new-password');
+    if(await page.locator('main:visible').count()!==1)throw new Error('Locked Finance Workspace should expose exactly one main landmark');
     await page.locator('#vault-pass').fill('qa-workspace-passphrase-2026');
     await page.locator('#vault-confirm').fill('qa-workspace-passphrase-2026');
     await page.locator('#vault-ack').check();
     await page.locator('#vault-submit').click();
     await page.waitForFunction(()=>!document.querySelector('#app')?.hidden,{timeout:10000}).catch(async error=>{const diag=await page.evaluate(()=>({gateHidden:document.querySelector('#vault-gate')?.hidden,appHidden:document.querySelector('#app')?.hidden,toast:document.querySelector('#toast')?.textContent,formValid:document.querySelector('#vault-form')?.checkValidity()}));throw new Error('Finance Workspace vault creation failed: '+JSON.stringify({diag,errors:errors.slice(-15),cause:error.message}));});
+    if(await page.locator('main:visible').count()!==1)throw new Error('Unlocked Finance Workspace should expose exactly one main landmark');
     await page.locator('[data-open-form="transaction"]').first().click();
     await page.locator('#entry-form [name="description"]').fill('QA Salary Entry');
     await page.locator('[name="type"]').selectOption('income');
