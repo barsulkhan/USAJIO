@@ -155,3 +155,17 @@ Public Guidance remains optional and separate:
 4. Slice 4: add adjustable expense what-if controls and baseline comparison.
 5. Slice 5: add optional Public Guidance context, only for reviewed matches.
 6. Slice 6: full regression, accessibility, responsive, privacy and performance QA.
+
+## 9. Implemented Workspace slice (2026-12-03)
+
+The first integrated UI slice is now present on the Radar feature branch:
+- Workspace navigation and Radar view.
+- Scheduled event create/edit/delete, with fixed/adjustable classification.
+- Explicit opening balance, start date and reserve-buffer form.
+- 30-day daily table and contiguous pressure-window explanations.
+- What-if comparison for reducing/shifting adjustable expenses.
+- Optional `scheduledItems` and `radarConfig` fields normalized into the existing encrypted Workspace state.
+- Older encrypted vault state and backups without Radar fields are normalized to empty/default Radar values; the restore path re-saves through the existing encrypted vault.
+- Browser QA has coverage for the integrated workflow, but the latest exact-head checks remain pending until confirmed.
+
+This does not constitute release approval. Manual accessibility review, backup fixture coverage for a genuine pre-Radar encrypted backup, and exact-head CI/Lighthouse completion remain release gates.
