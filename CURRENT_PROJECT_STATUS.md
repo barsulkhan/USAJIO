@@ -384,3 +384,9 @@
 - Both PRs remain Draft/unmerged. Exact-head Lighthouse Mobile/Desktop and Browser QA were in progress at last check. No production readiness, merge or deployment is claimed.
 - Retain all existing calculators, Weekly Cash Flow Planner, Finance Workspace and all roadmap commitments. Public Guidance remains a supplemental layer only.
 - Physical Android/TalkBack QA, manual live-route review, final diff/security review, GA4 runtime/consent verification, Search Console sitemap/indexing reconciliation, owner support/contact decisions and final AdSense preflight remain open. Domain purchase and paid services require explicit owner approval.
+
+
+### 2026-12-03 — Owner-shared GA4 Realtime screenshot (observational evidence)
+- Owner shared a photo of the Google Analytics property labelled “USAJIO” showing Realtime overview: 1,658 active users in the last 30 minutes, 73 active users in the last 5 minutes, 1,820 page_view event count, and 89 views for “Monthly Spending Planner | USAJIO” in the visible cards.
+- This is evidence that the displayed GA4 property is receiving realtime activity. It is not yet proof of 1,658 unique human visitors, organic/search traffic, conversions, or that the in-progress Radar/Guidance PRs caused the activity. Possible internal/test traffic, bot traffic, duplicated tags or measurement configuration still need to be ruled out.
+- Follow-up verification: inspect Realtime traffic source, page titles/paths, event names and geography; confirm the measurement ID belongs to the dedicated USAJIO property and page_view fires once per page; compare with DebugView and the 24–48 hour acquisition reports. Keep the original screenshot as owner-held evidence; do not treat a photograph as an export of raw GA4 data.
