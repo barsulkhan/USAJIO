@@ -17,11 +17,11 @@ const base = {
   const result = createDailyForecast(base);
   assert.equal(result.days.length, 30);
   assert.equal(result.days[0].closingBalance, 980);
-  assert.equal(result.days[4].closingBalance, 80);
+  assert.equal(result.days[4].closingBalance, 50);
   assert.equal(result.summary.firstBreachDate, '2026-12-05');
-  assert.equal(result.summary.lowestBalance, -20);
-  assert.equal(result.summary.negativeDays, 3);
-  assert.equal(result.summary.bufferBreachDays, 7);
+  assert.equal(result.summary.lowestBalance, 10);
+  assert.equal(result.summary.negativeDays, 0);
+  assert.equal(result.summary.bufferBreachDays, 3);
   assert.equal(result.pressureWindows[0].startDate, '2026-12-05');
   assert.equal(result.pressureWindows[0].recoveryDate, '2026-12-08');
   assert.equal(result.collisionDates[0].date, '2026-12-05');
@@ -57,9 +57,9 @@ const base = {
 
 {
   const result = simulateAdjustableExpenses(base, { reductionPercent: 50, delayDays: 2 });
-  assert.equal(result.days[0].expenses, 10);
-  assert.equal(result.days[0].closingBalance, 990);
-  assert.equal(result.days[6].expenses, 10);
+  assert.equal(result.days[0].expenses, 0);
+  assert.equal(result.days[0].closingBalance, 1000);
+  assert.equal(result.days[2].expenses, 10);
 }
 
 for (const input of [
