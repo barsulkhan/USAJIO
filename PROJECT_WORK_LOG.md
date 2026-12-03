@@ -988,3 +988,9 @@ For every future task, append:
 - Updated Radar session handoff and copied the start-here handoff onto this feature branch so a future session has one current entry point.
 - Both PRs #107 and #108 remain Draft/unmerged. No exact-head green CI, production readiness, merge or deployment is claimed until fresh results and manual gates are verified.
 - Preserved existing calculators, Weekly Cash Flow Planner, Finance Workspace and the full roadmap. Public Guidance remains optional and supplemental.
+
+
+### 2026-12-03 — Owner-shared GA4 Realtime screenshot (observational evidence)
+- Owner shared a photo of the Google Analytics property labelled “USAJIO” showing Realtime overview: 1,658 active users in the last 30 minutes, 73 active users in the last 5 minutes, 1,820 page_view event count, and 89 views for “Monthly Spending Planner | USAJIO” in the visible cards.
+- This is evidence that the displayed GA4 property is receiving realtime activity. It is not yet proof of 1,658 unique human visitors, organic/search traffic, conversions, or that the in-progress Radar/Guidance PRs caused the activity. Possible internal/test traffic, bot traffic, duplicated tags or measurement configuration still need to be ruled out.
+- Follow-up verification: inspect Realtime traffic source, page titles/paths, event names and geography; confirm the measurement ID belongs to the dedicated USAJIO property and page_view fires once per page; compare with DebugView and the 24–48 hour acquisition reports. Keep the original screenshot as owner-held evidence; do not treat a photograph as an export of raw GA4 data.
