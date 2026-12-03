@@ -46,6 +46,23 @@ const server = http.createServer((req,res) => {
     if(!home.ok()) throw new Error('Homepage did not load');
     const homeCards=await page.locator('.tool-card a[href]').count();
     if(homeCards<12) throw new Error('Homepage calculator navigation links missing: '+homeCards);
+    if(await page.locator('.nav a[href="guidance.html"]').count()!==1) throw new Error('Homepage Public Guidance navigation link missing');
+    const guidance=await page.goto('http://127.0.0.1:4173/guidance.html');
+    if(!guidance || !guidance.ok()) throw new Error('Public Guidance page failed to load');
+    await page.waitForLoadState('networkidle');
+    await auditA11y('guidance.html');
+    if(await page.locator('.guidance-card').count()!==2) throw new Error('Guidance seed catalog should contain two reviewed sources');
+    if(await page.locator('.guidance-card:visible').count()!==2) throw new Error('Guidance should initially show both reviewed sources');
+    await page.locator('#guidance-topic').selectOption('bills');
+    if(await page.locator('.guidance-card:visible').count()!==2) throw new Error('Bill/cash-flow topic should include both the CFPB toolkit and Federal Reserve household evidence');
+    if(!(await page.locator('#guidance-match-status').innerText()).includes('bill timing')) throw new Error('Guidance matcher should explain the bill-topic match');
+    await page.locator('#guidance-topic').selectOption('fraud');
+    if(await page.locator('.guidance-card:visible').count()!==0 || await page.locator('#guidance-empty').isHidden()) throw new Error('Unmatched guidance topic should show an honest empty state');
+    await page.locator('#guidance-topic').selectOption('all');
+    if(await page.locator('.guidance-card:visible').count()!==2) throw new Error('Guidance matcher should restore all sources');
+    console.log('PASS: Public Guidance source cards, deterministic topic matching, empty state and accessibility.');
+    const homeAgain=await page.goto('http://127.0.0.1:4173/index.html');
+    if(!homeAgain || !homeAgain.ok()) throw new Error('Homepage failed after Guidance tests');
     const directHomeCards=await page.locator('#calculators .tool-grid > .tool-card').count();
     if(directHomeCards!==21) throw new Error('Homepage must show 20 separate calculator cards; found '+directHomeCards);
 
