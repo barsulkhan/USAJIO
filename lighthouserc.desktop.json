@@ -27,7 +27,8 @@
         "http://localhost:4173/credit-utilization.html",
         "http://localhost:4173/finance-dashboard.html",
         "http://localhost:4173/monthly-spending-planner.html",
-        "http://localhost:4173/finance-workspace.html"
+        "http://localhost:4173/finance-workspace.html",
+        "http://localhost:4173/guidance.html"
       ],
       "numberOfRuns": 1,
       "settings": {
