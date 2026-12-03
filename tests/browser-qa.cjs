@@ -1002,7 +1002,9 @@ const server = http.createServer((req,res) => {
     console.log('PASS: Cashflow Radar 30-day projection, exact reserve breach/recovery, editable schedules, adjustable what-if, encrypted persistence, lock/unlock, 375px layout and legacy vault normalization.');
     const manualQa=fs.readFileSync(path.join(root,'docs/ANDROID_TALKBACK_MANUAL_QA.md'),'utf8');
     if(!manualQa.includes('## 8. Cashflow Collision Radar')||!manualQa.includes('## 9. Public Guidance'))throw new Error('Manual Android/TalkBack checklist is missing Radar or Guidance coverage');
-    console.log('PASS: Physical Android/TalkBack manual checklist includes Radar and supplemental Guidance workflows.');
+    const workspaceSource=fs.readFileSync(path.join(root,'finance-workspace.js'),'utf8');
+    if(/class="radar-type '\+x\\.type\+'"/.test(workspaceSource))throw new Error('Radar event type is interpolated unsafely into an HTML class attribute');
+    console.log('PASS: Physical Android/TalkBack checklist coverage and safe Radar event-type rendering.');
 
     // Crawl every public HTML page and verify all local links, fragments and sitemap entries.
     const allHtmlFiles=fs.readdirSync(root).filter(name=>name.endsWith('.html')).sort();
