@@ -960,9 +960,29 @@ const server = http.createServer((req,res) => {
     if(!/QA Radar Rent/.test(await page.locator('#radar-items').innerText()))throw new Error('Radar schedule did not persist after lock/unlock');
     await page.setViewportSize({width:375,height:812});
     if(await page.evaluate(()=>document.documentElement.scrollWidth)>375)throw new Error('Cashflow Radar overflows a 375px viewport');
-    await page.evaluate(()=>indexedDB.deleteDatabase('usajio-private-workspace'));
+    // Legacy encrypted vault compatibility: restore a pre-Radar state with no optional Radar keys.
+    await page.evaluate(async(pass)=>{
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+      const legacy={currency:'USD',transactions:[],budgets:[],goals:[],debts:[]};
+      const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(legacy)));
+      const record={version:1,algorithm:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:310000,salt:Array.from(salt),iv:Array.from(iv),ciphertext:Array.from(new Uint8Array(cipher)),updatedAt:new Date().toISOString()};
+      await new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const tx=req.result.transaction('vault','readwrite');tx.objectStore('vault').put(record,'primary');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)};req.onerror=()=>reject(req.error)});
+    },'qa-legacy-radar-passphrase-2026');
+    await page.reload();
+    await page.locator('#vault-pass').fill('qa-legacy-radar-passphrase-2026');
+    await page.locator('#vault-submit').click();
+    await page.waitForSelector('#app:not([hidden])');
+    await page.locator('[data-view="radar"]').click();
+    if(await page.locator('#radar-items').innerText().then(x=>x.trim())!=='No scheduled items yet. Add expected income or an upcoming bill.')throw new Error('Legacy encrypted vault did not normalize empty Radar schedules');
+    if(await page.locator('#radar-opening').inputValue()!=='')throw new Error('Legacy vault should require a fresh, explicit opening balance');
+    await page.locator('#radar-opening').fill('500');
+    await page.locator('#radar-settings button[type="submit"]').click();
+    const migrated=await page.evaluate(async()=>new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const r=req.result.transaction('vault').objectStore('vault').get('primary');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)};req.onerror=()=>reject(req.error)}));
+    if(!migrated||JSON.stringify(migrated).includes('scheduledItems'))throw new Error('Migrated legacy vault was not encrypted');
     await page.setViewportSize({width:1365,height:900});
-    console.log('PASS: Cashflow Radar 30-day daily projection, exact reserve breach/recovery, adjustable what-if, encrypted vault persistence, lock/unlock and 375px layout.');
+    console.log('PASS: Cashflow Radar 30-day projection, exact reserve breach/recovery, editable schedules, adjustable what-if, encrypted persistence, lock/unlock, 375px layout and legacy vault normalization.');
 
     // Crawl every public HTML page and verify all local links, fragments and sitemap entries.
     const allHtmlFiles=fs.readdirSync(root).filter(name=>name.endsWith('.html')).sort();
