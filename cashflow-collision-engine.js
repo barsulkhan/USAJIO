@@ -101,7 +101,7 @@
       window.collisionDates=[...new Set(window.collisionDates)];
     });
     const collisionDates=pressureWindows.flatMap(window=>window.collisionDates.map(date=>({date,windowStart:window.startDate,windowEnd:window.endDate,events:(byDate.get(date)||[]).filter(x=>x.type==="expense")})));
-    const recovery=firstBreachDate?pressureWindows.find(x=>x.startDate===firstBreachDate)?.recoveryDate:null:null;
+    const recovery=firstBreachDate?pressureWindows.find(x=>x.startDate===firstBreachDate)?.recoveryDate:null;
     return {
       startDate:isoDate(startDate),endDate:isoDate(endDate),horizonDays,
       summary:{startingBalance:fromCents(startCents),endingBalance:fromCents(balanceCents),lowestBalance:fromCents(lowestCents),lowestDate,negativeDays,bufferBreachDays,firstBreachDate,recoveryDate:recovery},
