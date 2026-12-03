@@ -1,10 +1,13 @@
 require('./cashflow-collision-engine.test.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const http = require('node:http');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
+new vm.Script(fs.readFileSync(path.join(root,'finance-workspace.js'),'utf8'),{filename:'finance-workspace.js'});
+new vm.Script(fs.readFileSync(path.join(root,'cashflow-collision-engine.js'),'utf8'),{filename:'cashflow-collision-engine.js'});
 const pages = [
   'compound-interest.html','loan-calculator.html','monthly-budget.html',
   'savings-goal.html','emergency-fund.html','debt-payoff.html',
@@ -873,7 +876,7 @@ const server = http.createServer((req,res) => {
     await page.locator('#vault-confirm').fill('qa-workspace-passphrase-2026');
     await page.locator('#vault-ack').check();
     await page.locator('#vault-submit').click();
-    await page.waitForFunction(()=>!document.querySelector('#app')?.hidden,{timeout:10000});
+    await page.waitForFunction(()=>!document.querySelector('#app')?.hidden,{timeout:10000}).catch(async error=>{const diag=await page.evaluate(()=>({gateHidden:document.querySelector('#vault-gate')?.hidden,appHidden:document.querySelector('#app')?.hidden,toast:document.querySelector('#toast')?.textContent,formValid:document.querySelector('#vault-form')?.checkValidity()}));throw new Error('Finance Workspace vault creation failed: '+JSON.stringify({diag,errors:errors.slice(-15),cause:error.message}));});
     await page.locator('[data-open-form="transaction"]').first().click();
     await page.locator('#entry-form [name="description"]').fill('QA Salary Entry');
     await page.locator('[name="type"]').selectOption('income');
