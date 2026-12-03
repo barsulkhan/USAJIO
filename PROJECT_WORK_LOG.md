@@ -953,3 +953,18 @@ For every future task, append:
 - [x] Net Worth: checked aggregation of five asset inputs minus five liability inputs, non-negative input validation and finite-result guard. Recomputed assets $313,000 less liabilities $215,000 = $98,000; matches page copy. Confirmed double-counting guidance and the distinction between net worth and available cash are explicit.
 - [x] Refreshed the three pages' visible review dates to December 2, 2026.
 - This is a source/code and arithmetic review, not live visual certification or an independent appraisal/account reconciliation.
+
+
+### 2026-12-03 — Cashflow Collision Radar kickoff, audit and engine slice
+- Status: In progress; first deterministic engine slice committed to Draft PR #108.
+- Baseline: `main` HEAD `4199f9210a7b7b8ad6ec8eba1f1db87a5ba512ab`; PR #105 (Workspace) and #106 (content refresh) are merged. Pages deployment run #268 succeeded for this main HEAD.
+- Files: `docs/cashflow-collision-radar/EXISTING_TOOLS_AUDIT_2026-12-03.md`, `COMPETITIVE_RESEARCH_2026-12-03.md`, `PRODUCT_DESIGN_MVP.md`, `cashflow-collision-engine.js`, `tests/cashflow-collision-engine.test.cjs`, `tests/browser-qa.cjs`.
+- Research: public official feature/help pages for Quicken Simplifi, Monarch Money and YNAB reviewed; source URLs and limitations recorded. No logged-in hands-on competitor test claimed.
+- Audit: existing weekly planner, encrypted Workspace vault, current data model, roadmap, and integration/privacy constraints reviewed. Existing tools and all roadmap tracks are retained.
+- Implementation: pure 30-day-capable daily balance engine with integer-cent arithmetic, daily/weekly/biweekly/monthly recurrence, month-end/leap-year handling, reserve-pressure windows, collision dates, recovery timing and adjustable-expense scenario simulation.
+- Test: local Node.js v22 unit run passed after correcting a recovery-expression syntax error and adjusting the leap-year fixture to include the March 31 boundary. Exact run output: `PASS: Cashflow Collision Radar engine known answers, recurrence, reserve windows, recovery and validation.`
+- CI: Browser QA and Performance Audit were triggered for PR #108; initial Browser QA on SHA `06ed36bc4dc0bf40918d6a72b4b1ac439709dff7` failed on the syntax error, which was corrected. New runs on later PR heads are pending/in progress; do not count them as passed until inspected.
+- PR: https://github.com/barsulkhan/USAJIO/pull/108 (Draft; not merged).
+- Related dependency fix: PR #107's Guidance topic filter used `display:flex` on cards, overriding the browser's default `[hidden]` behavior. Added explicit hidden-state CSS on its branch at commit `7389aa344bb8a77f66ef3f59164fd3894fdfebc7`; fresh Browser QA/Performance runs are pending.
+- Follow-up: inspect exact-head CI for PR #108 and PR #107; then implement backward-compatible optional Radar fields in the existing encrypted vault, add Workspace Radar UI and event CRUD, and complete full regression/accessibility/privacy QA.
+- Limitations: no Radar UI or vault schema changes yet; no live visual QA, physical Android/TalkBack QA, merge, or deployment verification.
