@@ -1,9 +1,13 @@
+require('./cashflow-collision-engine.test.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const http = require('node:http');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
+new vm.Script(fs.readFileSync(path.join(root,'finance-workspace.js'),'utf8'),{filename:'finance-workspace.js'});
+new vm.Script(fs.readFileSync(path.join(root,'cashflow-collision-engine.js'),'utf8'),{filename:'cashflow-collision-engine.js'});
 const pages = [
   'compound-interest.html','loan-calculator.html','monthly-budget.html',
   'savings-goal.html','emergency-fund.html','debt-payoff.html',
@@ -28,6 +32,7 @@ const server = http.createServer((req,res) => {
   const accessibilityFindings=[];
   try {
     const page = await browser.newPage({viewport:{width:1365,height:900}});
+  await page.route(/google-analytics\.com|googletagmanager\.com/i, route => route.abort());
     page.on('pageerror',e=>errors.push('pageerror: '+e.message));
     page.on('console',m=>{if(m.type()==='error') errors.push('console: '+m.text());});
     page.on('response',r=>{if(r.status()>=400) errors.push('HTTP '+r.status()+' '+r.url());});
@@ -651,6 +656,7 @@ const server = http.createServer((req,res) => {
 
     // Net Worth privacy regression: entered amounts must stay in this browser tab.
     const privacyPage=await browser.newPage({viewport:{width:390,height:844}});
+        await privacyPage.route(/google-analytics\.com|googletagmanager\.com/i, route => route.abort());
     const privacyLeaks=[];
     const privateValues=['87654321','76543210','65432109','54321098','43210987','32109876','21098765','10987654','99887766','88776655'];
     await privacyPage.addInitScript(()=>{
@@ -868,11 +874,13 @@ const server = http.createServer((req,res) => {
     await page.goto('http://127.0.0.1:4173/finance-workspace.html');
     await page.waitForLoadState('networkidle');
     await page.waitForFunction(()=>document.querySelector('#vault-pass')?.autocomplete==='new-password');
+    if(await page.locator('main:visible').count()!==1)throw new Error('Locked Finance Workspace should expose exactly one main landmark');
     await page.locator('#vault-pass').fill('qa-workspace-passphrase-2026');
     await page.locator('#vault-confirm').fill('qa-workspace-passphrase-2026');
     await page.locator('#vault-ack').check();
     await page.locator('#vault-submit').click();
-    await page.waitForFunction(()=>!document.querySelector('#app')?.hidden,{timeout:10000});
+    await page.waitForFunction(()=>!document.querySelector('#app')?.hidden,{timeout:10000}).catch(async error=>{const diag=await page.evaluate(()=>({gateHidden:document.querySelector('#vault-gate')?.hidden,appHidden:document.querySelector('#app')?.hidden,toast:document.querySelector('#toast')?.textContent,formValid:document.querySelector('#vault-form')?.checkValidity()}));throw new Error('Finance Workspace vault creation failed: '+JSON.stringify({diag,errors:errors.slice(-15),cause:error.message}));});
+    if(await page.locator('main:visible').count()!==1)throw new Error('Unlocked Finance Workspace should expose exactly one main landmark');
     await page.locator('[data-open-form="transaction"]').first().click();
     await page.locator('#entry-form [name="description"]').fill('QA Salary Entry');
     await page.locator('[name="type"]').selectOption('income');
@@ -910,6 +918,97 @@ const server = http.createServer((req,res) => {
     await page.evaluate(()=>indexedDB.deleteDatabase('usajio-private-workspace'));
     await page.setViewportSize({width:1365,height:900});
     console.log('PASS: Finance Workspace encrypted vault, income/budget/goal/debt flows, ciphertext-only storage, lock/unlock persistence and 375px responsive layout.');
+
+    // Cashflow Collision Radar: encrypted schedule persistence, daily collisions, recovery and what-if scenarios.
+    await page.goto('http://127.0.0.1:4173/finance-workspace.html');
+    await page.locator('#vault-pass').fill('qa-radar-passphrase-2026');
+    await page.locator('#vault-confirm').fill('qa-radar-passphrase-2026');
+    await page.locator('#vault-ack').check();
+    await page.locator('#vault-submit').click();
+    await page.waitForSelector('#app:not([hidden])');
+    await page.locator('[data-view="radar"]').click();
+    const radarStart=await page.locator('#radar-start').inputValue();
+    const radarDate=(offset)=>{const d=new Date(radarStart+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)};
+    await page.locator('#radar-opening').fill('1000');
+    await page.locator('#radar-buffer').fill('300');
+    await page.locator('#radar-settings button[type="submit"]').click();
+    async function addRadarItem(name,type,amount,offset,flexibility){
+      await page.locator('[data-open-form="scheduled"]').click();
+      await page.locator('#form-fields [name="name"]').fill(name);
+      await page.locator('#form-fields [name="type"]').selectOption(type);
+      await page.locator('#form-fields [name="amount"]').fill(String(amount));
+      await page.locator('#form-fields [name="nextDate"]').fill(radarDate(offset));
+      await page.locator('#form-fields [name="frequency"]').selectOption('once');
+      await page.locator('#form-fields [name="flexibility"]').selectOption(flexibility);
+      await page.locator('#save-entry').click();
+    }
+    await addRadarItem('QA Radar Groceries','expense',40,2,'adjustable');
+    await addRadarItem('QA Radar Rent','expense',850,3,'fixed');
+    await addRadarItem('QA Radar Paycheck','income',900,7,'fixed');
+    await page.locator('[data-edit-scheduled]').first().click();
+    await page.locator('#form-fields [name="name"]').fill('QA Radar Grocery Estimate');
+    await page.locator('#save-entry').click();
+    await page.waitForFunction(()=>document.querySelector('#radar-items')?.innerText.includes('QA Radar Grocery Estimate'),{timeout:10000});
+    if(!/QA Radar Grocery Estimate/.test(await page.locator('#radar-items').innerText()))throw new Error('Radar scheduled item edit did not persist');
+    if(await page.locator('#radar-days tr').count()!==30)throw new Error('Radar should render 30 daily forecast rows');
+    const radarSummary=await page.locator('#radar-summary').innerText();
+    if(!radarSummary.includes(radarDate(3)))throw new Error('Radar did not identify the exact reserve breach date: '+radarSummary);
+    const radarPressure=await page.locator('#radar-pressure').innerText();
+    if(!radarPressure.includes(radarDate(7)))throw new Error('Radar did not show the recovery date: '+radarPressure);
+    await page.locator('#radar-reduction').selectOption('100');
+    const scenarioText=await page.locator('#radar-scenario-result').innerText();
+    if(!scenarioText.includes('+$40.00'))throw new Error('Radar what-if did not isolate adjustable expenses: '+scenarioText);
+    const radarVault=await page.evaluate(async()=>new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const tx=req.result.transaction('vault');const r=tx.objectStore('vault').get('primary');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)};req.onerror=()=>reject(req.error)}));
+    if(!radarVault||radarVault.algorithm!=='AES-GCM'||JSON.stringify(radarVault).includes('QA Radar Rent'))throw new Error('Radar schedule data was not encrypted in the existing vault');
+    await page.locator('#lock-avatar').click();
+    await page.locator('#vault-pass').fill('qa-radar-passphrase-2026');
+    await page.locator('#vault-submit').click();
+    await page.waitForSelector('#app:not([hidden])');
+    await page.locator('[data-view="radar"]').click();
+    if(!/QA Radar Rent/.test(await page.locator('#radar-items').innerText()))throw new Error('Radar schedule did not persist after lock/unlock');
+    await page.setViewportSize({width:375,height:812});
+    if(await page.evaluate(()=>document.documentElement.scrollWidth)>375)throw new Error('Cashflow Radar overflows a 375px viewport');
+    // Legacy encrypted vault compatibility: restore a pre-Radar state with no optional Radar keys.
+    await page.evaluate(async(pass)=>{
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+      const legacy={currency:'USD',transactions:[],budgets:[],goals:[],debts:[]};
+      const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(legacy)));
+      const record={version:1,algorithm:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:310000,salt:Array.from(salt),iv:Array.from(iv),ciphertext:Array.from(new Uint8Array(cipher)),updatedAt:new Date().toISOString()};
+      await new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const tx=req.result.transaction('vault','readwrite');tx.objectStore('vault').put(record,'primary');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)};req.onerror=()=>reject(req.error)});
+    },'qa-legacy-radar-passphrase-2026');
+    await page.reload();
+    await page.locator('#vault-pass').fill('qa-legacy-radar-passphrase-2026');
+    await page.locator('#vault-submit').click();
+    await page.waitForSelector('#app:not([hidden])');
+    await page.locator('[data-view="radar"]').click();
+    if(await page.locator('#radar-items').innerText().then(x=>x.trim())!=='No scheduled items yet. Add expected income or an upcoming bill.')throw new Error('Legacy encrypted vault did not normalize empty Radar schedules');
+    if(await page.locator('#radar-opening').inputValue()!=='')throw new Error('Legacy vault should require a fresh, explicit opening balance');
+    await page.locator('#radar-opening').fill('500');
+    await page.locator('#radar-settings button[type="submit"]').click();
+    const migrated=await page.evaluate(async()=>new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const r=req.result.transaction('vault').objectStore('vault').get('primary');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)};req.onerror=()=>reject(req.error)}));
+    if(!migrated||JSON.stringify(migrated).includes('scheduledItems'))throw new Error('Migrated legacy vault was not encrypted');
+    const legacyBackup=await page.evaluate(async(pass)=>{
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+      const legacy={currency:'USD',transactions:[],budgets:[],goals:[],debts:[]};
+      const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(legacy)));
+      return {version:1,algorithm:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:310000,salt:Array.from(salt),iv:Array.from(iv),ciphertext:Array.from(new Uint8Array(cipher)),updatedAt:new Date().toISOString()};
+    },'qa-legacy-backup-passphrase-2026');
+    page.once('dialog',dialog=>dialog.accept('qa-legacy-backup-passphrase-2026'));
+    await page.locator('#restore-file').setInputFiles({name:'legacy-workspace-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacyBackup))});
+    await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('restored successfully'));
+    await page.locator('[data-view="radar"]').click();
+    if(await page.locator('#radar-opening').inputValue()!=='')throw new Error('Legacy encrypted backup restore did not require fresh Radar assumptions');
+    await page.setViewportSize({width:1365,height:900});
+    console.log('PASS: Cashflow Radar 30-day projection, exact reserve breach/recovery, editable schedules, adjustable what-if, encrypted persistence, lock/unlock, 375px layout and legacy vault normalization.');
+    const manualQa=fs.readFileSync(path.join(root,'docs/ANDROID_TALKBACK_MANUAL_QA.md'),'utf8');
+    if(!manualQa.includes('## 8. Cashflow Collision Radar')||!manualQa.includes('## 9. Public Guidance'))throw new Error('Manual Android/TalkBack checklist is missing Radar or Guidance coverage');
+    const workspaceSource=fs.readFileSync(path.join(root,'finance-workspace.js'),'utf8');
+    if(/class="radar-type '\+x\.type\+'"/.test(workspaceSource))throw new Error('Radar event type is interpolated unsafely into an HTML class attribute');
+    console.log('PASS: Physical Android/TalkBack checklist coverage and safe Radar event-type rendering.');
 
     // Crawl every public HTML page and verify all local links, fragments and sitemap entries.
     const allHtmlFiles=fs.readdirSync(root).filter(name=>name.endsWith('.html')).sort();

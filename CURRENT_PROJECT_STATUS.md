@@ -353,3 +353,48 @@
 - Completed Phase 3 audit batch 5 on PR #106: Rent vs. Buy, Savings Goal and Net Worth. Independently recomputed the published examples; all matched implementation and copy.
 - Refreshed the three visible review dates to December 2, 2026. All calculator pages in the current inventory have now received a source/code audit pass across the documented batches; this is not live visual certification.
 - The Debt Payoff sample-input mismatch correction and batches 3–5 require latest-head Browser QA and Lighthouse Mobile/Desktop before merge.
+
+
+## 2026-12-03 — Verified repository state and Cashflow Collision Radar kickoff
+
+- Current verified `main` HEAD: `4199f9210a7b7b8ad6ec8eba1f1db87a5ba512ab`.
+- PR #105 Personal Finance Workspace: merged; Workspace implementation is on main.
+- PR #106 finance content refresh: merged.
+- PR #107 Public Guidance foundation: open Draft, not merged. Latest observed PR head before its current CSS fix: `f196c7f942b20a1863add618e96bbd4d30973751`. Browser QA failed because the author CSS `.guidance-card{display:flex}` overrode the browser's default hidden-attribute display behavior. Added explicit `[hidden]` CSS on the PR branch at `7389aa344bb8a77f66ef3f59164fd3894fdfebc7`; fresh exact-head checks are pending.
+- PR #80 is an older open Workspace branch; PR #105 is the merged source of truth. Do not merge PR #80 over the current Workspace.
+- New Radar branch: `feat/cashflow-collision-radar-2026-12-03`.
+- New Draft PR #108: https://github.com/barsulkhan/USAJIO/pull/108.
+- Added source-level audit, competitor research (Quicken Simplifi, Monarch Money, YNAB), MVP design and a deterministic daily engine with unit tests.
+- Local Node.js v22 unit tests passed after correcting the first CI-discovered syntax issue and the leap-year test horizon.
+- PR #108 Browser QA and Performance Audit must still pass on the exact final head. No Workspace UI/schema integration, merge or deployment is claimed.
+- Preserve every existing calculator, Weekly Cash Flow Planner, Private Finance Workspace and roadmap commitment. Public Guidance remains an optional supporting evidence layer.
+
+- **Workspace integration added (2026-12-03):** Finance Workspace now has a Cashflow Radar view, scheduled-event add/edit/delete, explicit opening-balance/start-date/reserve assumptions, a 30-day daily table, reserve-pressure windows, exact recovery dates and adjustable-expense what-if comparison.
+- Radar schedules and configuration are optional fields in the existing decrypted state and are encrypted on save in the existing AES-GCM IndexedDB vault. Legacy state is normalized with empty schedule/default Radar config; restore path normalizes older encrypted backups and re-saves using the same vault key. Historical transactions are not imported as future schedules.
+- Added Browser QA coverage for 30-day output, collision/recovery dates, editable schedules, scenario delta, ciphertext-only storage, lock/unlock persistence and 375px layout. Latest exact-head Browser QA and Lighthouse checks are pending; do not claim the UI slice passed until checks complete.
+
+
+## 2026-12-03 — remaining work inventory and latest QA corrections
+
+- Read the original start-here handoff (from PR #107 branch), current project status, work log, page inventory, Workspace roadmap, master project plan, Android/TalkBack manual checklist, research/QA log, AdSense readiness work plan, Search Console/indexing tracker, Radar design/audit/competitor research and open roadmap issue #85.
+- Added `docs/REMAINING_WORK_FIELD_READINESS_2026-12-03.md` with the ordered release gates for PR #108 Radar and PR #107 Public Guidance, broader Workspace roadmap, accessibility, privacy, GA4, Search Console, owner-dependent tasks and AdSense readiness.
+- Radar QA on head `d07dc77...` had passed all prior calculator, weekly planner, existing Workspace, privacy, responsive and keyboard checks, then failed at the immediate edit assertion. The assertion raced the asynchronous encrypted save; changed to wait for the edited item to appear on head `720ed215...`. Exact-head rerun #47030167750 must be inspected before claiming pass.
+- PR #107 axe on head `a6022bc...` found three muted text nodes at 4.49:1. Darkened muted text tokens to `#58677b` on head `e86fefb...`; exact-head Browser QA #47030201457 and Lighthouse #47030201447 must confirm the result.
+- Fixed malformed CSV export newline and pre-Radar encrypted backup normalization in earlier commits. Workspace/engine JavaScript source compilation passed in the working session.
+- Both PRs remain Draft/unmerged. Exact-head Lighthouse Mobile/Desktop and Browser QA were in progress at last check. No production readiness, merge or deployment is claimed.
+- Retain all existing calculators, Weekly Cash Flow Planner, Finance Workspace and all roadmap commitments. Public Guidance remains a supplemental layer only.
+- Physical Android/TalkBack QA, manual live-route review, final diff/security review, GA4 runtime/consent verification, Search Console sitemap/indexing reconciliation, owner support/contact decisions and final AdSense preflight remain open. Domain purchase and paid services require explicit owner approval.
+
+
+### 2026-12-03 — Owner-shared GA4 Realtime screenshot (observational evidence)
+- Owner shared a photo of the Google Analytics property labelled “USAJIO” showing Realtime overview: 1,658 active users in the last 30 minutes, 73 active users in the last 5 minutes, 1,820 page_view event count, and 89 views for “Monthly Spending Planner | USAJIO” in the visible cards.
+- This is evidence that the displayed GA4 property is receiving realtime activity. It is not yet proof of 1,658 unique human visitors, organic/search traffic, conversions, or that the in-progress Radar/Guidance PRs caused the activity. Possible internal/test traffic, bot traffic, duplicated tags or measurement configuration still need to be ruled out.
+- Follow-up verification: inspect Realtime traffic source, page titles/paths, event names and geography; confirm the measurement ID belongs to the dedicated USAJIO property and page_view fires once per page; compare with DebugView and the 24–48 hour acquisition reports. Keep the original screenshot as owner-held evidence; do not treat a photograph as an export of raw GA4 data.
+
+
+### 2026-12-03 — GA4 test-traffic exclusion
+- Owner reports that the GA4 Realtime spike appears while website implementation/automated checks are running and stops when work pauses. This strongly suggests at least part of the displayed activity is generated by QA/performance testing; do not report it as genuine audience growth.
+- Source inspection confirmed production HTML loads GA4 measurement ID `G-6ZY3F20JDH`. Browser QA explicitly tolerated GA4 collection requests in its privacy request check, and Lighthouse ran against the GA-enabled site without a telemetry block. Thus CI test sessions could be counted by the USAJIO property.
+- Added Playwright route interception to abort requests to `google-analytics.com` and `googletagmanager.com` in the main and privacy test pages. Added Lighthouse CI `blockedUrlPatterns` for those domains in both mobile and desktop configs. This prevents automated QA/performance runs from sending test pageviews to GA4 while leaving production visitor tracking unchanged.
+- JavaScript syntax compilation for the updated Browser QA script passed. Exact-head CI must still confirm the updated interception and Lighthouse config. Also verify with GA4 DebugView/Realtime after CI runs; a short delay in the Realtime report is normal.
+- Owner screenshot's displayed counts (1,658 active users/30 min, 73 active users/5 min, 1,820 page_view events and 89 Monthly Spending Planner views) are preserved as a visual observation only, not validated visitor totals.
