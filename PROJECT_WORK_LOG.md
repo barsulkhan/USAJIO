@@ -977,3 +977,14 @@ For every future task, append:
 - Added Browser QA covering the Radar UI, daily forecast, exact breach/recovery dates, edit flow, scenario delta, ciphertext-only persistence, lock/unlock and mobile width.
 - Current PR head at time of log: `aab8f0ff673850b4042492f24a5a373f0f96453e`. Browser QA and Lighthouse Mobile/Desktop checks for this exact head are queued; inspect before claiming completion.
 - Existing transactions, budgets, savings goals, debts, calculators, Weekly Cash Flow Planner and roadmap remain in place. Public Guidance remains supplemental.
+
+
+### 2026-12-03 — remaining-work audit and release-gate corrections
+- Read the original start-here handoff, project status/work log, page inventory, Workspace roadmap, master plan, Android/TalkBack checklist, research/QA log, AdSense work plan, indexing tracker and open roadmap issue #85.
+- Added `docs/REMAINING_WORK_FIELD_READINESS_2026-12-03.md` to consolidate current release gates, outstanding Workspace roadmap items, manual accessibility/privacy work, owner-dependent analytics/indexing decisions and AdSense preflight.
+- Fixed Radar Browser QA's edit assertion race by waiting for the encrypted save/render to complete before checking the changed item. New head: `720ed215822c5c9dde33223eb48122e34e6c3d04`; exact-head Browser QA run #47030167750 pending at time of log.
+- Fixed three borderline Public Guidance contrast results (4.49:1) by darkening muted text tokens to `#58677b`. New head: `e86fefb31bbeb0c02a64148843b89612c9f3aa83`; exact-head Browser QA/Lighthouse runs #47030201457/#47030201447 pending at time of log.
+- Earlier Radar fixes: malformed CSV export newline corrected; legacy encrypted backup restore normalizes pre-Radar data and re-saves through the existing AES-GCM vault. JavaScript syntax compilation passed in the working session.
+- Updated Radar session handoff and copied the start-here handoff onto this feature branch so a future session has one current entry point.
+- Both PRs #107 and #108 remain Draft/unmerged. No exact-head green CI, production readiness, merge or deployment is claimed until fresh results and manual gates are verified.
+- Preserved existing calculators, Weekly Cash Flow Planner, Finance Workspace and the full roadmap. Public Guidance remains optional and supplemental.
