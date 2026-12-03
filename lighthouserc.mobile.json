@@ -31,7 +31,11 @@
       ],
       "numberOfRuns": 1,
       "settings": {
-        "chromeFlags": "--no-sandbox --headless"
+        "chromeFlags": "--no-sandbox --headless",
+        "blockedUrlPatterns": [
+          "*google-analytics.com/*",
+          "*googletagmanager.com/*"
+        ]
       }
     },
     "assert": {
