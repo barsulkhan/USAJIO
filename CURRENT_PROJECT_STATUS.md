@@ -368,3 +368,7 @@
 - Local Node.js v22 unit tests passed after correcting the first CI-discovered syntax issue and the leap-year test horizon.
 - PR #108 Browser QA and Performance Audit must still pass on the exact final head. No Workspace UI/schema integration, merge or deployment is claimed.
 - Preserve every existing calculator, Weekly Cash Flow Planner, Private Finance Workspace and roadmap commitment. Public Guidance remains an optional supporting evidence layer.
+
+- **Workspace integration added (2026-12-03):** Finance Workspace now has a Cashflow Radar view, scheduled-event add/edit/delete, explicit opening-balance/start-date/reserve assumptions, a 30-day daily table, reserve-pressure windows, exact recovery dates and adjustable-expense what-if comparison.
+- Radar schedules and configuration are optional fields in the existing decrypted state and are encrypted on save in the existing AES-GCM IndexedDB vault. Legacy state is normalized with empty schedule/default Radar config; restore path normalizes older encrypted backups and re-saves using the same vault key. Historical transactions are not imported as future schedules.
+- Added Browser QA coverage for 30-day output, collision/recovery dates, editable schedules, scenario delta, ciphertext-only storage, lock/unlock persistence and 375px layout. Latest exact-head Browser QA and Lighthouse checks are pending; do not claim the UI slice passed until checks complete.
