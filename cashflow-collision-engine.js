@@ -29,13 +29,15 @@
     if(!["income","expense"].includes(item.type)) throw new Error(name+": choose income or expense.");
     const amount=Number(item.amount);
     if(!Number.isFinite(amount)||amount<=0) throw new Error(name+": amount must be greater than zero.");
+    const amountCents=toCents(amount);
+    if(amountCents<1) throw new Error(name+": amount must be at least one cent.");
     const nextDate=parseDate(item.nextDate);
     if(nextDate<startDate) throw new Error(name+": next date must be on or after the forecast start.");
     const frequency=item.frequency||"once";
     if(!["once","daily","weekly","biweekly","monthly"].includes(frequency)) throw new Error(name+": recurrence frequency is not supported.");
     const flexibility=item.flexibility||"fixed";
     if(!["fixed","adjustable"].includes(flexibility)) throw new Error(name+": flexibility must be fixed or adjustable.");
-    return {id:String(item.id||"item-"+(index+1)),name,type:item.type,amountCents:toCents(amount),nextDate,frequency,flexibility};
+    return {id:String(item.id||"item-"+(index+1)),name,type:item.type,amountCents,nextDate,frequency,flexibility};
   };
   const expandItems=(items,startDate,endDate)=>{
     const byDate=new Map();
@@ -67,7 +69,9 @@
     if(!Number.isFinite(reserveBuffer)||reserveBuffer<0) throw new Error("Reserve buffer must be zero or greater.");
     const startCents=toCents(startingBalance),bufferCents=toCents(reserveBuffer);
     const endDate=addDays(startDate,horizonDays-1);
-    const items=(input.items||[]).map((item,index)=>normalizeItem(item,index,startDate,endDate));
+    const rawItems=input.items===undefined?[]:input.items;
+    if(!Array.isArray(rawItems)) throw new Error("Scheduled items must be a list.");
+    const items=rawItems.map((item,index)=>normalizeItem(item,index,startDate,endDate));
     const byDate=expandItems(items,startDate,endDate);
     let balanceCents=startCents,lowestCents=startCents,lowestDate=isoDate(startDate),negativeDays=0,bufferBreachDays=0,firstBreachDate=null;
     const days=[];
