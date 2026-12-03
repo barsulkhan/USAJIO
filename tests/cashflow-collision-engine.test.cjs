@@ -37,7 +37,7 @@ const base = {
 
 {
   const result = createDailyForecast({
-    startDate: '2028-01-31', startingBalance: 500, reserveBuffer: 0, horizonDays: 60,
+    startDate: '2028-01-31', startingBalance: 500, reserveBuffer: 0, horizonDays: 61,
     items: [{ name: 'Leap-year bill', type: 'expense', amount: 10, nextDate: '2028-01-31', frequency: 'monthly' }]
   });
   assert.deepEqual(result.days.filter(x => x.expenses).map(x => x.date), ['2028-01-31','2028-02-29','2028-03-31']);
