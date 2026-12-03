@@ -968,3 +968,12 @@ For every future task, append:
 - Related dependency fix: PR #107's Guidance topic filter used `display:flex` on cards, overriding the browser's default `[hidden]` behavior. Added explicit hidden-state CSS on its branch at commit `7389aa344bb8a77f66ef3f59164fd3894fdfebc7`; fresh Browser QA/Performance runs are pending.
 - Follow-up: inspect exact-head CI for PR #108 and PR #107; then implement backward-compatible optional Radar fields in the existing encrypted vault, add Workspace Radar UI and event CRUD, and complete full regression/accessibility/privacy QA.
 - Limitations: no Radar UI or vault schema changes yet; no live visual QA, physical Android/TalkBack QA, merge, or deployment verification.
+
+### 2026-12-03 — Radar Workspace UI and encrypted-vault integration
+- Added a Cashflow Collision Radar view inside the existing Finance Workspace; no separate page or unencrypted database.
+- Added manual scheduled-event create/edit/delete for income and expenses, one-time/daily/weekly/biweekly/monthly recurrence, and fixed/adjustable classification.
+- Added explicit opening balance, forecast start date and reserve buffer configuration, 30-day daily projection, pressure windows, event-day explanation, recovery date and adjustable-expense what-if.
+- Added backward-compatible state normalization for older encrypted vaults and backup restores. New Radar data is saved through the existing AES-GCM encrypted record and is not stored in localStorage.
+- Added Browser QA covering the Radar UI, daily forecast, exact breach/recovery dates, edit flow, scenario delta, ciphertext-only persistence, lock/unlock and mobile width.
+- Current PR head at time of log: `aab8f0ff673850b4042492f24a5a373f0f96453e`. Browser QA and Lighthouse Mobile/Desktop checks for this exact head are queued; inspect before claiming completion.
+- Existing transactions, budgets, savings goals, debts, calculators, Weekly Cash Flow Planner and roadmap remain in place. Public Guidance remains supplemental.
