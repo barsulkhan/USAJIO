@@ -32,7 +32,7 @@ const server = http.createServer((req,res) => {
   const accessibilityFindings=[];
   try {
     const page = await browser.newPage({viewport:{width:1365,height:900}});
-  await page.route(/google-analytics\\.com|googletagmanager\\.com/i, route => route.abort());
+  await page.route(/google-analytics\.com|googletagmanager\.com/i, route => route.abort());
     page.on('pageerror',e=>errors.push('pageerror: '+e.message));
     page.on('console',m=>{if(m.type()==='error') errors.push('console: '+m.text());});
     page.on('response',r=>{if(r.status()>=400) errors.push('HTTP '+r.status()+' '+r.url());});
@@ -656,7 +656,7 @@ const server = http.createServer((req,res) => {
 
     // Net Worth privacy regression: entered amounts must stay in this browser tab.
     const privacyPage=await browser.newPage({viewport:{width:390,height:844}});
-    await privacyPage.route(/https:\/\/(www\\.)?(google-analytics\\.com|googletagmanager\\.com)\//, route => route.abort());
+        await privacyPage.route(/google-analytics\.com|googletagmanager\.com/i, route => route.abort());
     const privacyLeaks=[];
     const privateValues=['87654321','76543210','65432109','54321098','43210987','32109876','21098765','10987654','99887766','88776655'];
     await privacyPage.addInitScript(()=>{
