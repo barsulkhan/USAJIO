@@ -912,6 +912,54 @@ const server = http.createServer((req,res) => {
     await page.setViewportSize({width:1365,height:900});
     console.log('PASS: Finance Workspace encrypted vault, income/budget/goal/debt flows, ciphertext-only storage, lock/unlock persistence and 375px responsive layout.');
 
+    // Cashflow Collision Radar: encrypted schedule persistence, daily collisions, recovery and what-if scenarios.
+    await page.goto('http://127.0.0.1:4173/finance-workspace.html');
+    await page.locator('#vault-pass').fill('qa-radar-passphrase-2026');
+    await page.locator('#vault-confirm').fill('qa-radar-passphrase-2026');
+    await page.locator('#vault-ack').check();
+    await page.locator('#vault-submit').click();
+    await page.waitForSelector('#app:not([hidden])');
+    await page.locator('[data-view="radar"]').click();
+    const radarStart=await page.locator('#radar-start').inputValue();
+    const radarDate=(offset)=>{const d=new Date(radarStart+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)};
+    await page.locator('#radar-opening').fill('1000');
+    await page.locator('#radar-buffer').fill('300');
+    await page.locator('#radar-settings button[type="submit"]').click();
+    async function addRadarItem(name,type,amount,offset,flexibility){
+      await page.locator('[data-open-form="scheduled"]').click();
+      await page.locator('#form-fields [name="name"]').fill(name);
+      await page.locator('#form-fields [name="type"]').selectOption(type);
+      await page.locator('#form-fields [name="amount"]').fill(String(amount));
+      await page.locator('#form-fields [name="nextDate"]').fill(radarDate(offset));
+      await page.locator('#form-fields [name="frequency"]').selectOption('once');
+      await page.locator('#form-fields [name="flexibility"]').selectOption(flexibility);
+      await page.locator('#save-entry').click();
+    }
+    await addRadarItem('QA Radar Groceries','expense',40,2,'adjustable');
+    await addRadarItem('QA Radar Rent','expense',850,3,'fixed');
+    await addRadarItem('QA Radar Paycheck','income',900,7,'fixed');
+    if(await page.locator('#radar-days tr').count()!==30)throw new Error('Radar should render 30 daily forecast rows');
+    const radarSummary=await page.locator('#radar-summary').innerText();
+    if(!radarSummary.includes(radarDate(3)))throw new Error('Radar did not identify the exact reserve breach date: '+radarSummary);
+    const radarPressure=await page.locator('#radar-pressure').innerText();
+    if(!radarPressure.includes(radarDate(7)))throw new Error('Radar did not show the recovery date: '+radarPressure);
+    await page.locator('#radar-reduction').selectOption('100');
+    const scenarioText=await page.locator('#radar-scenario-result').innerText();
+    if(!scenarioText.includes('+$40.00'))throw new Error('Radar what-if did not isolate adjustable expenses: '+scenarioText);
+    const radarVault=await page.evaluate(async()=>new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const tx=req.result.transaction('vault');const r=tx.objectStore('vault').get('primary');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)};req.onerror=()=>reject(req.error)}));
+    if(!radarVault||radarVault.algorithm!=='AES-GCM'||JSON.stringify(radarVault).includes('QA Radar Rent'))throw new Error('Radar schedule data was not encrypted in the existing vault');
+    await page.locator('#lock-avatar').click();
+    await page.locator('#vault-pass').fill('qa-radar-passphrase-2026');
+    await page.locator('#vault-submit').click();
+    await page.waitForSelector('#app:not([hidden])');
+    await page.locator('[data-view="radar"]').click();
+    if(!/QA Radar Rent/.test(await page.locator('#radar-items').innerText()))throw new Error('Radar schedule did not persist after lock/unlock');
+    await page.setViewportSize({width:375,height:812});
+    if(await page.evaluate(()=>document.documentElement.scrollWidth)>375)throw new Error('Cashflow Radar overflows a 375px viewport');
+    await page.evaluate(()=>indexedDB.deleteDatabase('usajio-private-workspace'));
+    await page.setViewportSize({width:1365,height:900});
+    console.log('PASS: Cashflow Radar 30-day daily projection, exact reserve breach/recovery, adjustable what-if, encrypted vault persistence, lock/unlock and 375px layout.');
+
     // Crawl every public HTML page and verify all local links, fragments and sitemap entries.
     const allHtmlFiles=fs.readdirSync(root).filter(name=>name.endsWith('.html')).sort();
     // Google Search Console ownership files are verification endpoints, not indexable site pages.
