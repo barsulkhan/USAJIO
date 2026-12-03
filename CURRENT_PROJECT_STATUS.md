@@ -353,3 +353,18 @@
 - Completed Phase 3 audit batch 5 on PR #106: Rent vs. Buy, Savings Goal and Net Worth. Independently recomputed the published examples; all matched implementation and copy.
 - Refreshed the three visible review dates to December 2, 2026. All calculator pages in the current inventory have now received a source/code audit pass across the documented batches; this is not live visual certification.
 - The Debt Payoff sample-input mismatch correction and batches 3–5 require latest-head Browser QA and Lighthouse Mobile/Desktop before merge.
+
+
+## 2026-12-03 — Verified repository state and Cashflow Collision Radar kickoff
+
+- Current verified `main` HEAD: `4199f9210a7b7b8ad6ec8eba1f1db87a5ba512ab`.
+- PR #105 Personal Finance Workspace: merged; Workspace implementation is on main.
+- PR #106 finance content refresh: merged.
+- PR #107 Public Guidance foundation: open Draft, not merged. Latest observed PR head before its current CSS fix: `f196c7f942b20a1863add618e96bbd4d30973751`. Browser QA failed because the author CSS `.guidance-card{display:flex}` overrode the browser's default hidden-attribute display behavior. Added explicit `[hidden]` CSS on the PR branch at `7389aa344bb8a77f66ef3f59164fd3894fdfebc7`; fresh exact-head checks are pending.
+- PR #80 is an older open Workspace branch; PR #105 is the merged source of truth. Do not merge PR #80 over the current Workspace.
+- New Radar branch: `feat/cashflow-collision-radar-2026-12-03`.
+- New Draft PR #108: https://github.com/barsulkhan/USAJIO/pull/108.
+- Added source-level audit, competitor research (Quicken Simplifi, Monarch Money, YNAB), MVP design and a deterministic daily engine with unit tests.
+- Local Node.js v22 unit tests passed after correcting the first CI-discovered syntax issue and the leap-year test horizon.
+- PR #108 Browser QA and Performance Audit must still pass on the exact final head. No Workspace UI/schema integration, merge or deployment is claimed.
+- Preserve every existing calculator, Weekly Cash Flow Planner, Private Finance Workspace and roadmap commitment. Public Guidance remains an optional supporting evidence layer.
