@@ -57,3 +57,14 @@ This is intentional: validate the engine before changing the existing encrypted 
 - No bank linking, payment initiation, remote financial-data storage or uncalibrated AI risk score.
 - No merge or production claim before exact-head QA and deployment verification.
 - No paid domain, API, subscription or service without explicit approval.
+
+## Latest implementation update
+
+The Radar feature branch now includes the first Workspace-integrated UI:
+- Existing encrypted vault extended with optional normalized `scheduledItems` and `radarConfig`.
+- Scheduled income/expense event add/edit/delete and recurrence/flexibility choices.
+- Explicit opening balance, start date and reserve buffer.
+- Daily 30-day forecast, collision pressure windows, recovery date and what-if comparison.
+- Browser QA covers the key UI flow and ciphertext-only persistence.
+
+Current branch head when this update was written: `aab8f0ff673850b4042492f24a5a373f0f96453e`. Exact-head Browser QA and Lighthouse results are still pending. Do not merge until they pass and the legacy encrypted backup restore path is verified.
