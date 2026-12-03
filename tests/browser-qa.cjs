@@ -981,6 +981,19 @@ const server = http.createServer((req,res) => {
     await page.locator('#radar-settings button[type="submit"]').click();
     const migrated=await page.evaluate(async()=>new Promise((resolve,reject)=>{const req=indexedDB.open('usajio-private-workspace',1);req.onsuccess=()=>{const r=req.result.transaction('vault').objectStore('vault').get('primary');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)};req.onerror=()=>reject(req.error)}));
     if(!migrated||JSON.stringify(migrated).includes('scheduledItems'))throw new Error('Migrated legacy vault was not encrypted');
+    const legacyBackup=await page.evaluate(async(pass)=>{
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+      const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+      const legacy={currency:'USD',transactions:[],budgets:[],goals:[],debts:[]};
+      const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(legacy)));
+      return {version:1,algorithm:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:310000,salt:Array.from(salt),iv:Array.from(iv),ciphertext:Array.from(new Uint8Array(cipher)),updatedAt:new Date().toISOString()};
+    },'qa-legacy-backup-passphrase-2026');
+    page.once('dialog',dialog=>dialog.accept('qa-legacy-backup-passphrase-2026'));
+    await page.locator('#restore-file').setInputFiles({name:'legacy-workspace-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacyBackup))});
+    await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('restored successfully'));
+    await page.locator('[data-view="radar"]').click();
+    if(await page.locator('#radar-opening').inputValue()!=='')throw new Error('Legacy encrypted backup restore did not require fresh Radar assumptions');
     await page.setViewportSize({width:1365,height:900});
     console.log('PASS: Cashflow Radar 30-day projection, exact reserve breach/recovery, editable schedules, adjustable what-if, encrypted persistence, lock/unlock, 375px layout and legacy vault normalization.');
 
