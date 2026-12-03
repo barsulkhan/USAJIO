@@ -32,7 +32,7 @@ const server = http.createServer((req,res) => {
   const accessibilityFindings=[];
   try {
     const page = await browser.newPage({viewport:{width:1365,height:900}});
-  await page.route(/https:\/\/(www\\.)?(google-analytics\\.com|googletagmanager\\.com)\//, route => route.abort());
+  await page.route(/google-analytics\\.com|googletagmanager\\.com/i, route => route.abort());
     page.on('pageerror',e=>errors.push('pageerror: '+e.message));
     page.on('console',m=>{if(m.type()==='error') errors.push('console: '+m.text());});
     page.on('response',r=>{if(r.status()>=400) errors.push('HTTP '+r.status()+' '+r.url());});
