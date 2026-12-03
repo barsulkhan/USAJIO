@@ -68,6 +68,8 @@ for (const input of [
   { ...base, reserveBuffer: -1 },
   { ...base, horizonDays: 0 },
   { ...base, items: [{ name: 'Bad amount', type: 'expense', amount: 0, nextDate: '2026-12-02' }] },
+  { ...base, items: [{ name: 'Sub-cent amount', type: 'expense', amount: 0.001, nextDate: '2026-12-02' }] },
+  { ...base, items: 'not-an-array' },
   { ...base, items: [{ name: 'Bad date', type: 'expense', amount: 5, nextDate: '2026-13-01' }] },
   { ...base, items: [{ name: 'Bad frequency', type: 'expense', amount: 5, nextDate: '2026-12-02', frequency: 'yearly' }] }
 ]) assert.throws(() => createDailyForecast(input));
