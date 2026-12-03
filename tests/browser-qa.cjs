@@ -944,6 +944,7 @@ const server = http.createServer((req,res) => {
     await page.locator('[data-edit-scheduled]').first().click();
     await page.locator('#form-fields [name="name"]').fill('QA Radar Grocery Estimate');
     await page.locator('#save-entry').click();
+    await page.waitForFunction(()=>document.querySelector('#radar-items')?.innerText.includes('QA Radar Grocery Estimate'),{timeout:10000});
     if(!/QA Radar Grocery Estimate/.test(await page.locator('#radar-items').innerText()))throw new Error('Radar scheduled item edit did not persist');
     if(await page.locator('#radar-days tr').count()!==30)throw new Error('Radar should render 30 daily forecast rows');
     const radarSummary=await page.locator('#radar-summary').innerText();
