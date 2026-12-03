@@ -372,3 +372,15 @@
 - **Workspace integration added (2026-12-03):** Finance Workspace now has a Cashflow Radar view, scheduled-event add/edit/delete, explicit opening-balance/start-date/reserve assumptions, a 30-day daily table, reserve-pressure windows, exact recovery dates and adjustable-expense what-if comparison.
 - Radar schedules and configuration are optional fields in the existing decrypted state and are encrypted on save in the existing AES-GCM IndexedDB vault. Legacy state is normalized with empty schedule/default Radar config; restore path normalizes older encrypted backups and re-saves using the same vault key. Historical transactions are not imported as future schedules.
 - Added Browser QA coverage for 30-day output, collision/recovery dates, editable schedules, scenario delta, ciphertext-only storage, lock/unlock persistence and 375px layout. Latest exact-head Browser QA and Lighthouse checks are pending; do not claim the UI slice passed until checks complete.
+
+
+## 2026-12-03 — remaining work inventory and latest QA corrections
+
+- Read the original start-here handoff (from PR #107 branch), current project status, work log, page inventory, Workspace roadmap, master project plan, Android/TalkBack manual checklist, research/QA log, AdSense readiness work plan, Search Console/indexing tracker, Radar design/audit/competitor research and open roadmap issue #85.
+- Added `docs/REMAINING_WORK_FIELD_READINESS_2026-12-03.md` with the ordered release gates for PR #108 Radar and PR #107 Public Guidance, broader Workspace roadmap, accessibility, privacy, GA4, Search Console, owner-dependent tasks and AdSense readiness.
+- Radar QA on head `d07dc77...` had passed all prior calculator, weekly planner, existing Workspace, privacy, responsive and keyboard checks, then failed at the immediate edit assertion. The assertion raced the asynchronous encrypted save; changed to wait for the edited item to appear on head `720ed215...`. Exact-head rerun #47030167750 must be inspected before claiming pass.
+- PR #107 axe on head `a6022bc...` found three muted text nodes at 4.49:1. Darkened muted text tokens to `#58677b` on head `e86fefb...`; exact-head Browser QA #47030201457 and Lighthouse #47030201447 must confirm the result.
+- Fixed malformed CSV export newline and pre-Radar encrypted backup normalization in earlier commits. Workspace/engine JavaScript source compilation passed in the working session.
+- Both PRs remain Draft/unmerged. Exact-head Lighthouse Mobile/Desktop and Browser QA were in progress at last check. No production readiness, merge or deployment is claimed.
+- Retain all existing calculators, Weekly Cash Flow Planner, Finance Workspace and all roadmap commitments. Public Guidance remains a supplemental layer only.
+- Physical Android/TalkBack QA, manual live-route review, final diff/security review, GA4 runtime/consent verification, Search Console sitemap/indexing reconciliation, owner support/contact decisions and final AdSense preflight remain open. Domain purchase and paid services require explicit owner approval.
