@@ -101,3 +101,41 @@ ____________________________________________________________________________
 Mark a section PASS only after completing it on a physical Android device and recording the device/browser/version. File GitHub issues or a separate fix PR for reproducible problems. Re-run the affected automated browser/axe checks after fixes. A clean axe report or keyboard test does **not** by itself prove TalkBack compatibility.
 
 Do not enter real personal financial information during testing. Use made-up test values only.
+
+
+## 8. Cashflow Collision Radar — Finance Workspace (manual test addendum)
+
+Use a test-only passphrase and invented values. Do not enter real financial data. Record the device/browser/version and date in Section 1. The Radar is a planning estimate, not a bank balance.
+
+- [ ] Open the live Finance Workspace route and create/unlock a test vault.
+- [ ] Navigate to Cashflow Collision Radar; the page title and selected navigation state are announced meaningfully.
+- [ ] Opening balance, forecast start date and reserve buffer have persistent visible labels and are announced with role/value.
+- [ ] Save valid assumptions; the updated forecast/status message is announced.
+- [ ] Try missing/invalid assumptions and a scheduled item with invalid name, date or amount; errors are visible and announced.
+- [ ] Add an income event and an expense event; verify each field can be reached, edited and selected with TalkBack and keyboard.
+- [ ] Edit an existing event; confirm the changed name/date/amount is announced and remains after save.
+- [ ] Delete an event; confirm the action is understandable and the list/forecast updates.
+- [ ] Test one-time, daily, weekly, biweekly and monthly schedules with invented dates; confirm displayed dates and daily table rows remain readable.
+- [ ] Verify the daily table has clear column headers and each row exposes date, events, income, expenses, closing balance and reserve gap in a sensible reading order.
+- [ ] Verify same-day inflows/outflows are described as netted together; no intraday payment order is implied.
+- [ ] Trigger a reserve breach and recovery with test values; status is communicated in text, not color alone, with exact dates.
+- [ ] Use the adjustable-expense what-if controls; verify the baseline is unchanged and the result is labeled as an estimate.
+- [ ] Verify fixed/essential events are not silently altered by the what-if controls.
+- [ ] Lock the Workspace; verify the Radar view and decrypted financial values are no longer visible/available.
+- [ ] Unlock again; verify the test schedule persists and remains editable.
+- [ ] Verify 320px, 375px and 200% text zoom do not clip inputs, actions, table values or error messages; landscape orientation recovers.
+- [ ] Confirm keyboard-only tab order, visible focus, Escape/close behavior for dialogs and no focus trap.
+- [ ] Confirm no content is communicated by color, icon, visual position or placeholder alone.
+
+## 9. Public Guidance — supporting page (manual test addendum)
+
+- [ ] Open the Guidance page from its public navigation/promo route; the page clearly describes itself as supplemental and not government-affiliated.
+- [ ] Topic selector has an accessible label and its available options are announced.
+- [ ] Change topic; matched sources update, with empty-state text when no match exists.
+- [ ] Each source card exposes source title, publisher, source date where known, USAJIO review date, why it matches, caveat and external destination in a logical reading order.
+- [ ] External links are clearly identified and do not look like internal calculator actions.
+- [ ] Verify the copy says official sources are educational and the USAJIO tools remain separate; Guidance does not replace the core finance tools.
+- [ ] Check contrast in light/dark display settings, 200% text zoom, 320px/375px widths and landscape.
+- [ ] Verify no card is announced when hidden by the topic filter and keyboard focus does not enter hidden content.
+
+These checks are a prepared checklist only. Do not change any status to PASS until completed on a physical Android device and recorded with the device/browser/TalkBack version and observed results.
